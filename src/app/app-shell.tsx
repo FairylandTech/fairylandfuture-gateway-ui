@@ -1,9 +1,11 @@
+import { LoadingOutlined } from '@ant-design/icons';
 import { App as AntApp, ConfigProvider } from 'antd';
 import enUS from 'antd/locale/en_US';
 import zhCN from 'antd/locale/zh_CN';
 import { Outlet } from 'react-router';
 
 import { SessionGate } from '@/features/auth';
+import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import type { Language } from '@/shared/i18n/language';
 import { useLanguage } from '@/shared/i18n/use-language';
 import { getThemeConfig } from '@/shared/theme/theme-config';
@@ -13,6 +15,14 @@ import { useThemeMode } from '@/shared/theme/use-theme-mode';
 import styles from './app-shell.module.css';
 import { DocumentTitle } from './document-title';
 import { LanguageSync } from './language-sync';
+
+const BUTTON_CONFIG = {
+  // 默认会在两个汉字的按钮文字中间加空格,读屏软件会读成两个字
+  autoInsertSpace: false,
+  // 指定加载图标后按钮直接显示和移除它。默认的图标带离场动画,动画结束的事件丢失时
+  // 隐藏的图标会一直留在按钮里,读屏软件读出“loading 登录”
+  loadingIcon: <LoadingOutlined />,
+};
 
 const ANTD_LOCALES = {
   en: enUS,
@@ -26,13 +36,15 @@ const ANTD_LOCALES = {
 export function AppShell() {
   const language = useLanguage();
   const mode = useThemeMode();
+  const isReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   useDocumentTheme(mode);
+  const themeConfig = getThemeConfig(mode);
   return (
     <ConfigProvider
-      theme={getThemeConfig(mode)}
+      // 系统开启“减少动态效果”时关闭 Ant Design 的动画
+      theme={{ ...themeConfig, token: { ...themeConfig.token, motion: !isReducedMotion } }}
       locale={ANTD_LOCALES[language]}
-      // 默认会在两个汉字的按钮文字中间加空格,读屏软件会读成两个字
-      button={{ autoInsertSpace: false }}
+      button={BUTTON_CONFIG}
     >
       <AntApp className={styles.appShell}>
         <LanguageSync language={language} />
