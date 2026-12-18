@@ -3,7 +3,8 @@
     "healthy": "Healthy",
     "kongUnreachable": "Kong unreachable",
     "outOfSync": "Config out of sync",
-    "label": "System status: {{status}}"
+    "label": "System status: {{status}}",
+    "cardTitle": "System health"
   },
   "page": {
     "title": "System status",
@@ -48,6 +49,7 @@
     "activeUntil": "Active until {{date}}",
     "notIssued": "Not issued yet",
     "retry": "Request again",
-    "retryQueued": "The certificate is being requested again"
+    "retryQueued": "The certificate is being requested again",
+    "notSetShort": "Not set"
   }
 }

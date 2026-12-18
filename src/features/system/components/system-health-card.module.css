@@ -1,0 +1,33 @@
+.card {
+  height: 100%;
+}
+
+.rows {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: var(--ant-margin-sm);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: var(--ant-padding-xs) var(--ant-padding-lg);
+}
+
+.row + .row {
+  border-top: var(--ant-line-width) solid var(--ant-color-split);
+}
+
+.row dt {
+  min-width: 0;
+}
+
+.row dd {
+  flex: none;
+  margin: 0;
+}
+
+.loading {
+  padding: var(--ant-padding-lg);
+}

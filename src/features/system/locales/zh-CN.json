@@ -3,7 +3,8 @@
     "healthy": "运行正常",
     "kongUnreachable": "Kong 无法连接",
     "outOfSync": "配置不一致",
-    "label": "系统状态:{{status}}"
+    "label": "系统状态:{{status}}",
+    "cardTitle": "系统健康"
   },
   "page": {
     "title": "系统状态",
@@ -48,6 +49,7 @@
     "activeUntil": "有效期到 {{date}}",
     "notIssued": "还没有签发",
     "retry": "重新申请",
-    "retryQueued": "正在重新申请证书"
+    "retryQueued": "正在重新申请证书",
+    "notSetShort": "未设置"
   }
 }
