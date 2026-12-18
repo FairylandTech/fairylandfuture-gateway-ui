@@ -3,7 +3,9 @@
 [Fairyland Gateway](https://github.com/FairylandTech/fairyland-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 > [!WARNING]
-> 正在开发。目前完成了骨架(工程和工具链、分层检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、镜像和发布工作流)以及全部页面:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索和插件的预留页面。端到端测试的补充、无障碍和窄屏的检查还在进行。
+> 功能已经全部完成,还没有发布过版本,也还没有与真实的网关联调。
+
+页面:总览、站点(列表、新建,以及详情里的域名与证书、规则与访问控制、版本、访问密钥、设置)、后端、我的 API Key,以及管理员才有的用户、操作日志、系统状态和插件的预留页面。`⌘K` / `Ctrl K` 打开全局搜索。
 
 - 英文在根路径,中文加 `/zh-CN` 前缀,例如 `/sites` 和 `/zh-CN/sites`。
 - 亮色、暗色、跟随系统,选择保存在浏览器里。
@@ -103,22 +105,24 @@ pnpm api:generate
 
 依赖方向只能自上而下:`app → pages → features → shared`。业务模块之间只能引用对方的 `index.ts`;模块内部 `components` 可以用 `api` 和 `model`,`api` 可以用 `model`,`model` 只依赖 `shared/lib`。组件不直接调用请求封装,OpenAPI 生成的类型只在 `api` 层使用。这些约定由 ESLint 的 `boundaries/dependencies` 规则检查,违反时 CI 失败。
 
-分层、命名规范和提交规范的完整说明见 [AGENTS.md](AGENTS.md)。
+命名的要点:目录和文件用 kebab-case,业务模块用复数名词;组件用 PascalCase,一个文件一个对外组件;查询的 hook 叫 `useXxxQuery`,修改的叫 `useXxxMutation`;只用具名导出;界面文案全部放进语言文件,翻译的 key 以模块名为命名空间。分层、命名规范和提交规范的完整说明见 [AGENTS.md](AGENTS.md)。
 
 ## 检查和测试
 
-| 命令                | 内容                                                                  |
-| ------------------- | --------------------------------------------------------------------- |
-| `pnpm lint`         | ESLint:TypeScript、React Hooks、无障碍、分层边界、写死的文案          |
-| `pnpm format:check` | Prettier                                                              |
-| `pnpm typecheck`    | TypeScript                                                            |
-| `pnpm i18n:check`   | 两种语言的 key 完全一致                                               |
-| `pnpm test`         | 单元和组件测试(Vitest、Testing Library,接口用 MSW 模拟)               |
-| `pnpm test:e2e`     | 端到端测试(Playwright),先运行 `pnpm build`。接口用模拟数据,不需要网关 |
-| `pnpm smoke:image`  | 构建镜像,在没有 manager 的情况下启动容器并检查。需要 Docker           |
-| `pnpm check`        | 依次运行以上除端到端测试和镜像以外的检查,以及构建                     |
+| 命令                | 内容                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `pnpm lint`         | ESLint:TypeScript、React Hooks、无障碍、分层边界、写死的文案                                       |
+| `pnpm format:check` | Prettier                                                                                           |
+| `pnpm typecheck`    | TypeScript                                                                                         |
+| `pnpm i18n:check`   | 两种语言的 key 完全一致                                                                            |
+| `pnpm test`         | 单元和组件测试(Vitest、Testing Library,接口用 MSW 模拟)                                            |
+| `pnpm test:e2e`     | 端到端测试(Playwright),先运行 `pnpm build`。接口用模拟数据,不需要网关。包括用 axe 检查 WCAG 2.1 AA |
+| `pnpm smoke:image`  | 构建镜像,在没有 manager 的情况下启动容器并检查。需要 Docker                                        |
+| `pnpm check`        | 依次运行以上除端到端测试和镜像以外的检查,以及构建                                                  |
 
 第一次运行端到端测试前安装浏览器:`pnpm exec playwright install chromium`。
+
+端到端测试覆盖登录和“记住我”、权限、新建站点、增加域名、上传和切换版本、创建 API Key、切换语言和主题、401 后重新登录、全局搜索,登录和新建站点各有一遍中文。无障碍测试用 axe 检查全部页面和主要的对话框,包括亮色、暗色、中文和 390 宽的窄屏,并检查键盘操作。
 
 ## 构建和发布镜像
 
