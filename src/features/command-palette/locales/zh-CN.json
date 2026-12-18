@@ -1,0 +1,54 @@
+{
+  "title": "搜索",
+  "placeholder": "搜索页面、站点、后端、用户,或执行操作",
+  "trigger": {
+    "text": "搜索",
+    "label": "搜索({{shortcut}})"
+  },
+  "groups": {
+    "recent": "最近访问",
+    "pages": "页面",
+    "sites": "站点",
+    "upstreams": "后端",
+    "users": "用户",
+    "actions": "操作"
+  },
+  "pages": {
+    "overview": "总览",
+    "sites": "站点",
+    "upstreams": "后端",
+    "apiKeys": "API Key",
+    "users": "用户",
+    "auditLogs": "操作日志",
+    "plugins": "插件",
+    "system": "系统状态"
+  },
+  "actions": {
+    "newSite": "新建站点",
+    "registerUpstream": "登记后端",
+    "createApiKey": "创建 API Key",
+    "signOut": "退出登录"
+  },
+  "detail": {
+    "domains_other": "{{count, number}} 个域名",
+    "moreDomains": "{{domain}} 等 {{count, number}} 个",
+    "roles": {
+      "ADMIN": "管理员",
+      "USER": "普通用户"
+    },
+    "disabled": "已停用"
+  },
+  "more": {
+    "allSites_other": "在站点列表中查看全部 {{count, number}} 个匹配的站点",
+    "keepTyping_other": "还有 {{count, number}} 个,继续输入以缩小范围"
+  },
+  "noResults": "没有找到“{{query}}”",
+  "loading": "正在加载站点、后端和用户…",
+  "loadFailed": "部分结果加载失败。关闭后重新打开搜索可以重试。",
+  "keys": {
+    "esc": "esc",
+    "navigate": "选择",
+    "open": "进入",
+    "close": "关闭"
+  }
+}

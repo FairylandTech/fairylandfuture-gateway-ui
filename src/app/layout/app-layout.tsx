@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
 
+import { useRecordRecentVisit } from '@/features/command-palette';
+
 import { AppBrand } from './app-brand';
 import { AppHeader } from './app-header';
 import styles from './app-layout.module.css';
@@ -21,6 +23,7 @@ export function AppLayout() {
   const isWide = screens.lg !== false;
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  useRecordRecentVisit();
 
   return (
     <Layout className={styles.appLayout}>

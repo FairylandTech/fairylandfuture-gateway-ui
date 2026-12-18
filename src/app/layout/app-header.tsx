@@ -3,6 +3,7 @@ import { Button, Flex, Grid, Layout } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { useIsAdmin, UserMenu } from '@/features/auth';
+import { CommandPaletteLauncher } from '@/features/command-palette';
 import { SystemHealthIndicator } from '@/features/system';
 import { API_DOCS_URL } from '@/shared/config/app-constants';
 import { LanguageSwitch } from '@/shared/ui/language-switch';
@@ -35,6 +36,7 @@ export function AppHeader({ onOpenNavigation }: AppHeaderProps) {
         <AppBreadcrumbs />
       </Flex>
       <Flex align="center" gap={4}>
+        <CommandPaletteLauncher isCompact={!isWide} />
         {isAdmin ? <SystemHealthIndicator /> : null}
         {isWide ? (
           <Button

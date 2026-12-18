@@ -1,0 +1,57 @@
+{
+  "title": "Search",
+  "placeholder": "Search pages, sites, upstreams, users, or run a command",
+  "trigger": {
+    "text": "Search",
+    "label": "Search ({{shortcut}})"
+  },
+  "groups": {
+    "recent": "Recent",
+    "pages": "Pages",
+    "sites": "Sites",
+    "upstreams": "Upstreams",
+    "users": "Users",
+    "actions": "Actions"
+  },
+  "pages": {
+    "overview": "Overview",
+    "sites": "Sites",
+    "upstreams": "Upstreams",
+    "apiKeys": "API Keys",
+    "users": "Users",
+    "auditLogs": "Audit Logs",
+    "plugins": "Plugins",
+    "system": "System Status"
+  },
+  "actions": {
+    "newSite": "New site",
+    "registerUpstream": "Register upstream",
+    "createApiKey": "Create API key",
+    "signOut": "Sign out"
+  },
+  "detail": {
+    "domains_one": "{{count, number}} domain",
+    "domains_other": "{{count, number}} domains",
+    "moreDomains": "{{domain}} and {{count, number}} more",
+    "roles": {
+      "ADMIN": "Admin",
+      "USER": "User"
+    },
+    "disabled": "Disabled"
+  },
+  "more": {
+    "allSites_one": "Show the matching site in Sites",
+    "allSites_other": "Show all {{count, number}} matching sites in Sites",
+    "keepTyping_one": "{{count, number}} more — keep typing to narrow down",
+    "keepTyping_other": "{{count, number}} more — keep typing to narrow down"
+  },
+  "noResults": "No results for “{{query}}”",
+  "loading": "Loading sites, upstreams and users…",
+  "loadFailed": "Some results couldn’t be loaded. Close and open the search to try again.",
+  "keys": {
+    "esc": "esc",
+    "navigate": "to navigate",
+    "open": "to open",
+    "close": "to close"
+  }
+}

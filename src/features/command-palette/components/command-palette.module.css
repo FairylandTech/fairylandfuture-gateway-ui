@@ -1,0 +1,66 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.input {
+  padding: var(--ant-padding) var(--ant-padding-md);
+  border-bottom: var(--ant-line-width) solid var(--ant-color-split);
+  border-radius: 0;
+}
+
+/* 输入框是面板里一直有焦点的控件,有光标就够了;无边框输入框获得焦点时的外框去掉 */
+.panel .input:focus-within {
+  outline: none;
+}
+
+.searchIcon {
+  margin-right: var(--ant-margin-xs);
+  color: var(--ant-color-text-tertiary);
+}
+
+.results {
+  max-height: min(440px, 60vh);
+  overflow-y: auto;
+  padding: var(--ant-padding-xxs) 0;
+}
+
+.menu :global(.ant-menu-item-extra) {
+  max-width: 60%;
+  overflow: hidden;
+  color: var(--ant-color-text-tertiary);
+  font-size: var(--ant-font-size-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hint {
+  cursor: default;
+}
+
+.empty,
+.status {
+  margin: 0;
+  padding: var(--ant-padding-sm) var(--ant-padding-md);
+}
+
+.footer {
+  padding: var(--ant-padding-xs) var(--ant-padding-md);
+  color: var(--ant-color-text-tertiary);
+  font-size: var(--ant-font-size-sm);
+  border-top: var(--ant-line-width) solid var(--ant-color-split);
+}
+
+.kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 var(--ant-padding-xxs);
+  color: var(--ant-color-text-secondary);
+  font-family: var(--ant-font-family-code);
+  font-size: var(--ant-font-size-sm);
+  line-height: 18px;
+  text-align: center;
+  background: var(--ant-color-fill-quaternary);
+  border: var(--ant-line-width) solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-sm);
+}

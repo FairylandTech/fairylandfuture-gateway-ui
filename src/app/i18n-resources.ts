@@ -2,6 +2,7 @@ import { API_KEYS_LOCALES } from '@/features/api-keys';
 import { AUDIT_LOGS_LOCALES } from '@/features/audit-logs';
 import { AUTH_LOCALES } from '@/features/auth';
 import { CERTIFICATES_LOCALES } from '@/features/certificates';
+import { COMMAND_PALETTE_LOCALES } from '@/features/command-palette';
 import { DASHBOARD_LOCALES } from '@/features/dashboard';
 import { RELEASES_LOCALES } from '@/features/releases';
 import { SITE_KEYS_LOCALES } from '@/features/site-keys';
@@ -23,6 +24,7 @@ export const I18N_RESOURCES = mergeLocaleBundles({
   'audit-logs': AUDIT_LOGS_LOCALES,
   auth: AUTH_LOCALES,
   certificates: CERTIFICATES_LOCALES,
+  'command-palette': COMMAND_PALETTE_LOCALES,
   dashboard: DASHBOARD_LOCALES,
   releases: RELEASES_LOCALES,
   'site-keys': SITE_KEYS_LOCALES,
