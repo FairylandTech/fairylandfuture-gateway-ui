@@ -23,5 +23,34 @@
     "updated": "Upstream {{name}} saved",
     "createFailed": "Couldn’t register the upstream",
     "saveFailed": "Couldn’t save the upstream"
+  },
+  "list": {
+    "title": "Upstreams",
+    "description": "An upstream is a named backend that proxy rules send requests to. It has one or more <code>host:port</code> targets.",
+    "readOnly": "Upstreams are managed by admins. You can pick any of them in the rules of your own sites.",
+    "columns": {
+      "name": "Name",
+      "targets": "Targets",
+      "actions": "Actions"
+    },
+    "usedBy": "Used by {{sites}}",
+    "unused": "Not used by any site",
+    "inUseNote": "An upstream that a site still uses can’t be deleted.",
+    "count_one": "{{count, number}} upstream",
+    "count_other": "{{count, number}} upstreams",
+    "editShort": "Edit",
+    "edit": "Edit upstream {{name}}",
+    "emptyTitle": "No upstreams yet",
+    "emptyDescription": "Register the backend your sites will proxy to. A container that has joined the <code>fairyland-gateway-net</code> network can be registered by its container name.",
+    "emptyDescriptionUser": "Ask an admin to register one.",
+    "errorTitle": "Couldn’t load upstreams"
+  },
+  "delete": {
+    "button": "Delete",
+    "label": "Delete upstream {{name}}",
+    "title": "Delete upstream {{name}}?",
+    "description": "Proxy rules can no longer pick it. This can’t be undone.",
+    "confirm": "Delete",
+    "done": "Upstream {{name}} deleted"
   }
 }

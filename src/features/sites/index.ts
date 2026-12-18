@@ -9,7 +9,7 @@ export { SiteOverview } from './components/site-overview';
 export { SiteRulesForm } from './components/site-rules-form';
 export { SiteSettings } from './components/site-settings';
 export { SitesList } from './components/sites-list';
-export { hasStaticRule, type Site, type SiteRule } from './model/site';
+export { buildUpstreamUsage, hasStaticRule, type Site, type SiteRule } from './model/site';
 export { indexSites, matchSite, type IndexedSite, type SiteMatch } from './model/site-filters';
 
 export const SITES_LOCALES = { en, 'zh-CN': zhCN };

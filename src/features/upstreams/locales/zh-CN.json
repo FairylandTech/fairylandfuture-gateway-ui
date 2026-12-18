@@ -22,5 +22,33 @@
     "updated": "已保存后端 {{name}}",
     "createFailed": "无法登记后端",
     "saveFailed": "无法保存后端"
+  },
+  "list": {
+    "title": "后端",
+    "description": "后端是转发规则把请求交给的服务,有一个或多个 <code>主机:端口</code> 地址。",
+    "readOnly": "后端由管理员登记。你可以在自己站点的规则里选择任何一个后端。",
+    "columns": {
+      "name": "名称",
+      "targets": "地址",
+      "actions": "操作"
+    },
+    "usedBy": "被 {{sites}} 使用",
+    "unused": "没有站点使用",
+    "inUseNote": "站点还在使用的后端不能删除。",
+    "count_other": "{{count, number}} 个后端",
+    "editShort": "修改",
+    "edit": "修改后端 {{name}}",
+    "emptyTitle": "还没有后端",
+    "emptyDescription": "登记站点要转发到的后端。加入 <code>fairyland-gateway-net</code> 网络的容器可以用容器名登记。",
+    "emptyDescriptionUser": "请联系管理员登记。",
+    "errorTitle": "后端加载失败"
+  },
+  "delete": {
+    "button": "删除",
+    "label": "删除后端 {{name}}",
+    "title": "删除后端 {{name}}?",
+    "description": "转发规则不能再选择它,不能恢复。",
+    "confirm": "删除",
+    "done": "已删除后端 {{name}}"
   }
 }

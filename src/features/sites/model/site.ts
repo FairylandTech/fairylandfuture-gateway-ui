@@ -119,3 +119,19 @@ export function summarizeRules(rules: readonly SiteRule[]): RuleSummary {
   }
   return { proxyCount, staticCount, keyRequiredCount, rateLimitedCount };
 }
+
+/** 每个后端被哪些站点使用:后端名称 → 站点名称 */
+export function buildUpstreamUsage(
+  sites: readonly Pick<Site, 'name' | 'rules'>[],
+): Map<string, string[]> {
+  const usage = new Map<string, string[]>();
+  for (const site of sites) {
+    const upstreams = new Set(
+      site.rules.flatMap((rule) => (rule.type === 'PROXY' ? [rule.upstream] : [])),
+    );
+    for (const upstream of upstreams) {
+      usage.set(upstream, [...(usage.get(upstream) ?? []), site.name]);
+    }
+  }
+  return usage;
+}

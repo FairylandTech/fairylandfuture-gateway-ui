@@ -1,0 +1,9 @@
+.alert {
+  margin-bottom: var(--ant-margin);
+}
+
+.table {
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}
