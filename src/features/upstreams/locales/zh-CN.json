@@ -1,0 +1,26 @@
+{
+  "form": {
+    "createTitle": "登记后端",
+    "editTitle": "修改后端 {{name}}",
+    "create": "登记",
+    "save": "保存",
+    "cancel": "取消",
+    "name": "名称",
+    "nameHelp": "小写字母、数字和连字符,最长 63 个字符。",
+    "nameRequired": "请填写后端的名称。",
+    "nameInvalid": "只能包含小写字母、数字和连字符,以字母或数字开头。",
+    "targets": "地址",
+    "targetsHelp": "一行一个 <code>主机:端口</code>。",
+    "targetsCount": "{{count, number}} / {{max}}",
+    "targetsInvalid_other": "{{count, number}} 行格式不正确:{{lines}}",
+    "targetsRequired": "至少填写一个地址。",
+    "targetsFix": "请修正格式不正确的行,地址的格式是 backend:8080。",
+    "targetsTooMany": "一个后端最多 {{max}} 个地址。",
+    "networkHint": "加入 <code>fairyland-gateway-net</code> 网络的容器可以用容器名登记。",
+    "internalHint": "不能登记网关所在服务器的回环地址和其他内部地址。",
+    "created": "已登记后端 {{name}}",
+    "updated": "已保存后端 {{name}}",
+    "createFailed": "无法登记后端",
+    "saveFailed": "无法保存后端"
+  }
+}

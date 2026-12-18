@@ -1,0 +1,11 @@
+{
+  "retry": {
+    "action": "Retry",
+    "retryAt": "Retry at {{time}}",
+    "cooldown": "One retry per domain every 15 minutes",
+    "queued": "Retry queued for {{domain}}",
+    "queuedAll_one": "Retry queued for {{count, number}} failed certificate",
+    "queuedAll_other": "Retry queued for {{count, number}} failed certificates",
+    "all": "Retry all failed ({{count, number}})"
+  }
+}

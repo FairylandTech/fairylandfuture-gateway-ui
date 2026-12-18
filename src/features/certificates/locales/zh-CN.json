@@ -1,0 +1,10 @@
+{
+  "retry": {
+    "action": "重试",
+    "retryAt": "{{time}} 后可重试",
+    "cooldown": "同一个域名 15 分钟内只能重试一次",
+    "queued": "已提交重试:{{domain}}",
+    "queuedAll_other": "已为 {{count, number}} 张失败的证书提交重试",
+    "all": "重试全部失败的证书({{count, number}})"
+  }
+}

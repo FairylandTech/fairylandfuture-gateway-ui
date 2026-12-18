@@ -1,0 +1,27 @@
+{
+  "form": {
+    "createTitle": "Register upstream",
+    "editTitle": "Edit upstream {{name}}",
+    "create": "Register",
+    "save": "Save",
+    "cancel": "Cancel",
+    "name": "Name",
+    "nameHelp": "Lowercase letters, digits and hyphens. Up to 63 characters.",
+    "nameRequired": "Enter a name for the upstream.",
+    "nameInvalid": "Use lowercase letters, digits and hyphens, starting with a letter or digit.",
+    "targets": "Targets",
+    "targetsHelp": "One <code>host:port</code> per line.",
+    "targetsCount": "{{count, number}} / {{max}}",
+    "targetsInvalid_one": "{{count, number}} invalid line: {{lines}}",
+    "targetsInvalid_other": "{{count, number}} invalid lines: {{lines}}",
+    "targetsRequired": "Enter at least one target.",
+    "targetsFix": "Fix the invalid lines. A target looks like backend:8080.",
+    "targetsTooMany": "An upstream can have at most {{max}} targets.",
+    "networkHint": "A container on the <code>fairyland-gateway-net</code> network can be registered by its container name.",
+    "internalHint": "Loopback and other internal addresses of the gateway host can’t be registered.",
+    "created": "Upstream {{name}} registered",
+    "updated": "Upstream {{name}} saved",
+    "createFailed": "Couldn’t register the upstream",
+    "saveFailed": "Couldn’t save the upstream"
+  }
+}

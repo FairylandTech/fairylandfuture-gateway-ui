@@ -1,0 +1,16 @@
+.alert {
+  margin-bottom: var(--ant-margin);
+}
+
+.mono,
+.mono textarea {
+  font-family: var(--ant-font-family-code);
+}
+
+.notes.notes {
+  margin-bottom: 0;
+}
+
+.footer {
+  margin-top: var(--ant-margin-lg);
+}
