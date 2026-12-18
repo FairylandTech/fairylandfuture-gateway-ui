@@ -1,0 +1,27 @@
+.icon {
+  margin-top: var(--ant-margin-xxs);
+  color: var(--ant-color-text-tertiary);
+  font-size: var(--ant-font-size-lg);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  max-width: 840px;
+}
+
+/* 卡片里的小标题:16 / 24,字重 600 */
+.title.title {
+  margin: 0 0 var(--ant-margin-xxs);
+  font-size: var(--ant-font-size-lg);
+  line-height: var(--ant-line-height-lg);
+  font-weight: 600;
+}
+
+.description {
+  margin-bottom: 0;
+}
+
+.mode {
+  height: 100%;
+}

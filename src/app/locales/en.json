@@ -50,10 +50,6 @@
     "description": "Users, audit logs, plugins and system status are open to admins only. Ask an admin if you need something changed here.",
     "backToOverview": "Back to overview"
   },
-  "pending": {
-    "title": "Not built yet",
-    "description": "This page is part of a later step of the console."
-  },
   "crash": {
     "title": "This page stopped working",
     "description": "Something in the console went wrong. Reload the page to try again.",

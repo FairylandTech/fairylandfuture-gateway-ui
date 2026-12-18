@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Plugins",
+    "soon": "Soon",
+    "description": "Reserved for a later release. Nothing can be configured here yet."
+  },
+  "plan": {
+    "title": "What this page will do",
+    "description": "Admins will set the plugins that apply to the whole gateway by default. Every site, and every single rule, can then decide what to do with each default."
+  },
+  "modes": {
+    "inherit": {
+      "title": "Inherit",
+      "description": "Use the gateway default as it is. This is what happens when nothing is set."
+    },
+    "override": {
+      "title": "Override",
+      "description": "Keep the plugin, but with different settings for this site or rule."
+    },
+    "disable": {
+      "title": "Disable",
+      "description": "Turn the plugin off for this site or rule only."
+    }
+  }
+}

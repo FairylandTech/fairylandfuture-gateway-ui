@@ -31,8 +31,6 @@ function lazyPage<Name extends string>(
   return async () => ({ Component: (await load())[name] });
 }
 
-const loadPendingPage = lazyPage(() => import('@/pages/pending-page'), 'PendingPage');
-
 function page(
   path: string | undefined,
   handle: RouteHandle,
@@ -113,7 +111,7 @@ if (FEATURE_FLAGS.plugins) {
     page(
       trimLeadingSlash(ROUTE_PATHS.plugins),
       { titleKey: 'plugins', parents: ADMIN_PARENT },
-      loadPendingPage,
+      lazyPage(() => import('@/pages/plugins-page'), 'PluginsPage'),
     ),
   );
 }

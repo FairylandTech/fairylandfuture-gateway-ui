@@ -4,6 +4,7 @@ import { AUTH_LOCALES } from '@/features/auth';
 import { CERTIFICATES_LOCALES } from '@/features/certificates';
 import { COMMAND_PALETTE_LOCALES } from '@/features/command-palette';
 import { DASHBOARD_LOCALES } from '@/features/dashboard';
+import { PLUGINS_LOCALES } from '@/features/plugins';
 import { RELEASES_LOCALES } from '@/features/releases';
 import { SITE_KEYS_LOCALES } from '@/features/site-keys';
 import { SITES_LOCALES } from '@/features/sites';
@@ -26,6 +27,7 @@ export const I18N_RESOURCES = mergeLocaleBundles({
   certificates: CERTIFICATES_LOCALES,
   'command-palette': COMMAND_PALETTE_LOCALES,
   dashboard: DASHBOARD_LOCALES,
+  plugins: PLUGINS_LOCALES,
   releases: RELEASES_LOCALES,
   'site-keys': SITE_KEYS_LOCALES,
   sites: SITES_LOCALES,

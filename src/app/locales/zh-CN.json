@@ -50,10 +50,6 @@
     "description": "用户、操作日志、插件和系统状态只对管理员开放。需要修改这里的内容时,请联系管理员。",
     "backToOverview": "回到总览"
   },
-  "pending": {
-    "title": "尚未实现",
-    "description": "这个页面在后续的步骤里实现。"
-  },
   "crash": {
     "title": "页面出错了",
     "description": "管理页面遇到了问题。请重新加载页面再试。",
