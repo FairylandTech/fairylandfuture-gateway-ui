@@ -5,6 +5,7 @@ import {
   Col,
   Collapse,
   Flex,
+  Grid,
   Form,
   Input,
   InputNumber,
@@ -53,6 +54,8 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
   const pathName = ['rules', name, 'path'];
   const type: RuleType = rule?.type ?? 'PROXY';
   const upstreams = upstreamsQuery.data ?? [];
+  // 窄屏放不下两个选项,竖着排
+  const isNarrow = Grid.useBreakpoint().sm === false;
 
   // 改了一条规则的路径后,重新检查其他出过错的路径,重复的提示随之消失
   const revalidateOtherPaths = () => {
@@ -105,6 +108,7 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
           </Form.Item>
           <Form.Item name={[name, 'type']} noStyle>
             <Segmented<RuleType>
+              vertical={isNarrow}
               aria-label={`${ruleLabel} · ${t('rules.type')}`}
               options={[
                 {

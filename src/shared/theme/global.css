@@ -38,6 +38,24 @@ textarea.ant-input:focus-visible {
   color: inherit;
 }
 
+/* 窄屏时卡片的标题栏换行:标题完整显示,右侧的说明和按钮放到下一行 */
+@media (max-width: 575px) {
+  .ant-card .ant-card-head .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    row-gap: var(--ant-margin-xxs);
+    padding-block: var(--ant-padding-sm);
+  }
+
+  .ant-card .ant-card-head .ant-card-head-title {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+
+  .ant-card .ant-card-head .ant-card-extra {
+    margin-inline-start: 0;
+  }
+}
+
 /* 菜单选中项的字重 */
 .ant-menu-item-selected {
   font-weight: 500;

@@ -9,10 +9,12 @@ import { useLanguage } from '@/shared/i18n/use-language';
 export interface LanguageSwitchProps {
   /** 顶栏用图标按钮加菜单,登录页用分段控件 */
   variant?: 'menu' | 'segmented';
+  /** 窄屏的顶栏只显示图标 */
+  isCompact?: boolean;
 }
 
 /** 切换语言就是替换地址的语言前缀,路径、查询参数和页面状态保持不变 */
-export function LanguageSwitch({ variant = 'menu' }: LanguageSwitchProps) {
+export function LanguageSwitch({ variant = 'menu', isCompact = false }: LanguageSwitchProps) {
   const { t } = useTranslation();
   const language = useLanguage();
   const location = useLocation();
@@ -57,7 +59,7 @@ export function LanguageSwitch({ variant = 'menu' }: LanguageSwitchProps) {
           // 读屏的名称要包含画面上的文字(当前语言)
           aria-label={t('language.current', { language: t(`language.${language}`) })}
         >
-          {t(`language.${language}`)}
+          {isCompact ? null : t(`language.${language}`)}
         </Button>
       </Tooltip>
     </Dropdown>

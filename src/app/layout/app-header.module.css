@@ -14,6 +14,22 @@
   overflow: hidden;
 }
 
+/* 面包屑只占一行,放不下时末尾显示省略号 */
+.start nav {
+  min-width: 0;
+}
+
+.start :global(.ant-breadcrumb ol) {
+  flex-wrap: nowrap;
+}
+
+.start :global(.ant-breadcrumb li:last-child) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 @media (max-width: 575px) {
   .appHeader {
     padding-inline: var(--ant-padding);

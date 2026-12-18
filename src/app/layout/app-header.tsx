@@ -51,7 +51,7 @@ export function AppHeader({ onOpenNavigation }: AppHeaderProps) {
             {t('header.apiDocs')}
           </Button>
         ) : null}
-        <LanguageSwitch />
+        <LanguageSwitch isCompact={!isWide} />
         <ThemeSwitch />
         <UserMenu />
       </Flex>
