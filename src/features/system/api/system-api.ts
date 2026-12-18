@@ -40,3 +40,12 @@ export async function getSystemStatus(signal?: AbortSignal): Promise<SystemStatu
   });
   return toSystemStatus(response);
 }
+
+/** 立即重试管理域名的证书。15 分钟内尝试过时返回 RETRY_COOLDOWN */
+export async function retryAdminCertificate(): Promise<AdminCertificate> {
+  return toCertificate(
+    await apiRequest<ApiSchemas['CertificateResponse']>('/system/certificate/retry', {
+      method: 'POST',
+    }),
+  );
+}

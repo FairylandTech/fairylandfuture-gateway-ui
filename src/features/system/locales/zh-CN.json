@@ -4,5 +4,50 @@
     "kongUnreachable": "Kong 无法连接",
     "outOfSync": "配置不一致",
     "label": "系统状态:{{status}}"
+  },
+  "page": {
+    "title": "系统状态",
+    "description": "每个站点都依赖的部分。",
+    "refreshedAt": "{{time}} 更新 · 自动刷新",
+    "refresh": "立即刷新",
+    "errorTitle": "系统状态加载失败"
+  },
+  "alerts": {
+    "kongDownTitle": "无法连接 Kong",
+    "kongDownDescription": "Kong 恢复之前不能应用修改。现在做的修改都会回滚并报告失败。",
+    "driftTitle": "Kong 的配置与数据库不一致",
+    "driftDescription": "网关每分钟自动修复一次。如果一直不一致,请检查 Kong 能否连接。"
+  },
+  "kong": {
+    "title": "Kong",
+    "reachable": "网关可以连接 Kong 并应用修改。",
+    "unreachable": "最近一次检查时网关无法连接 Kong。"
+  },
+  "config": {
+    "title": "配置",
+    "inSync": "Kong 使用的配置与数据库里保存的一致。",
+    "outOfSync": "最近一次检查发现了差异,每分钟自动修复一次。",
+    "unknown": "未知",
+    "unknownDescription": "Kong 无法连接时无法比较。"
+  },
+  "acme": {
+    "title": "证书签发",
+    "disabled": "不申请也不续期证书。在服务器上启用签发(.env 的 ACME_TERMS_AGREED)之前,域名只能通过 HTTP 访问。",
+    "authority": "证书机构",
+    "directory": "地址",
+    "stagingWarning": "浏览器不信任测试环境签发的证书,访客打开每个域名都会看到安全警告。"
+  },
+  "admin": {
+    "title": "管理域名",
+    "notSet": "没有设置管理域名,管理 API 只在服务器本机监听。在 .env 里设置 GATEWAY_ADMIN_DOMAIN 后可以从公网访问。",
+    "domain": "域名",
+    "allow": "允许的 IP",
+    "allowEmpty": "空,不限制",
+    "certificate": "证书",
+    "notRequested": "还没有开始申请",
+    "activeUntil": "有效期到 {{date}}",
+    "notIssued": "还没有签发",
+    "retry": "重新申请",
+    "retryQueued": "正在重新申请证书"
   }
 }

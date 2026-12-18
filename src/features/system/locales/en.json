@@ -4,5 +4,50 @@
     "kongUnreachable": "Kong unreachable",
     "outOfSync": "Config out of sync",
     "label": "System status: {{status}}"
+  },
+  "page": {
+    "title": "System status",
+    "description": "The parts of the gateway that every site depends on.",
+    "refreshedAt": "Last refreshed {{time}} · refreshes automatically",
+    "refresh": "Refresh now",
+    "errorTitle": "Couldn’t load system status"
+  },
+  "alerts": {
+    "kongDownTitle": "Kong can’t be reached",
+    "kongDownDescription": "Changes can’t be applied until Kong is back. Any change you make now is rolled back and reported as failed.",
+    "driftTitle": "Kong’s configuration differs from the database",
+    "driftDescription": "The gateway repairs this automatically once a minute. If it stays out of sync, check that Kong is reachable."
+  },
+  "kong": {
+    "title": "Kong",
+    "reachable": "The gateway can reach Kong and apply changes.",
+    "unreachable": "The gateway could not connect to Kong on its last check."
+  },
+  "config": {
+    "title": "Configuration",
+    "inSync": "What Kong serves matches what is stored in the database.",
+    "outOfSync": "Differences were found on the last check. Automatic repair runs once a minute.",
+    "unknown": "Unknown",
+    "unknownDescription": "Can’t be compared while Kong is unreachable."
+  },
+  "acme": {
+    "title": "Certificate issuance",
+    "disabled": "No certificates are requested or renewed. Domains answer over HTTP only until issuance is enabled on the server (ACME_TERMS_AGREED in .env).",
+    "authority": "Certificate authority",
+    "directory": "Directory URL",
+    "stagingWarning": "Browsers don’t trust certificates from the staging environment. Visitors will see a security warning on every domain."
+  },
+  "admin": {
+    "title": "Admin domain",
+    "notSet": "No admin domain is set, so the management API only listens on the server itself. Set GATEWAY_ADMIN_DOMAIN in .env to reach it from the internet.",
+    "domain": "Domain",
+    "allow": "Allowed IPs",
+    "allowEmpty": "Empty — no restriction",
+    "certificate": "Certificate",
+    "notRequested": "Not requested yet",
+    "activeUntil": "Active until {{date}}",
+    "notIssued": "Not issued yet",
+    "retry": "Request again",
+    "retryQueued": "The certificate is being requested again"
   }
 }
