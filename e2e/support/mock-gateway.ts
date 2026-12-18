@@ -222,6 +222,24 @@ function createState(): MockGatewayState {
           lastError: 'DNS problem: NXDOMAIN looking up A for shop.example.org',
         };
       }
+      if (domain === 'globex.portal.example.net') {
+        return {
+          domain,
+          state: 'ACTIVE',
+          expiresAt: '2027-01-04T00:00:00Z',
+          nextAttemptAt: NOW,
+          lastError: 'DNS problem: NXDOMAIN looking up A for globex.portal.example.net',
+        };
+      }
+      if (index === 7) {
+        return {
+          domain,
+          state: 'PENDING',
+          expiresAt: null,
+          nextAttemptAt: NOW,
+          lastError: '域名解析到 198.51.100.7,期望 203.0.113.10',
+        };
+      }
       if (index % 250 === 7) {
         return { domain, state: 'PENDING', expiresAt: null, nextAttemptAt: NOW, lastError: null };
       }
@@ -377,6 +395,28 @@ function failure(
   });
 }
 
+/** 跨站点的证书,每个域名一条。编号按绑定的先后递增 */
+function siteCertificates(state: MockGatewayState, sites: MockSite[]) {
+  return sites.flatMap((site) => {
+    const byDomain = new Map(
+      (state.certificates.get(site.id) ?? []).map((item) => [item.domain, item]),
+    );
+    return site.domains.map((domain, index) => ({
+      id: site.id * 100_000 + index,
+      siteId: site.id,
+      siteName: site.name,
+      owner: site.owner,
+      ...(byDomain.get(domain) ?? {
+        domain,
+        state: 'PENDING' as const,
+        expiresAt: null,
+        nextAttemptAt: null,
+        lastError: null,
+      }),
+    }));
+  });
+}
+
 function isValidDomain(domain: string): boolean {
   return /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*$/.test(domain);
 }
@@ -395,6 +435,56 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
 
   if (path === '/me' && method === 'GET') {
     return respond(route, user);
+  }
+  if (path === '/overview' && method === 'GET') {
+    const counts = {
+      active: 0,
+      pending: 0,
+      failed: 0,
+      expired: 0,
+      renewalFailing: 0,
+      waitingDns: 0,
+    };
+    let domains = 0;
+    for (const item of siteCertificates(state, visibleSites())) {
+      domains += 1;
+      const hasError = item.lastError !== null;
+      if (item.state === 'ACTIVE') {
+        counts.active += 1;
+        counts.renewalFailing += hasError ? 1 : 0;
+      } else if (item.state === 'PENDING') {
+        counts.pending += 1;
+        counts.waitingDns += hasError ? 1 : 0;
+      } else if (item.state === 'FAILED') {
+        counts.failed += 1;
+      } else {
+        counts.expired += 1;
+      }
+    }
+    return respond(route, {
+      sites: visibleSites().length,
+      domains,
+      upstreams: state.upstreams.length,
+      certificates: counts,
+    });
+  }
+  if (path === '/certificates' && method === 'GET') {
+    const params = new URL(request.url()).searchParams;
+    const limit = Number(params.get('limit') ?? '100');
+    const before = params.get('before');
+    const isAttentionOnly = params.get('attention') === 'true';
+    const items = siteCertificates(state, visibleSites())
+      .filter(
+        (item) =>
+          !isAttentionOnly ||
+          item.state === 'FAILED' ||
+          item.state === 'EXPIRED' ||
+          item.lastError !== null,
+      )
+      // 新绑定的在前
+      .sort((left, right) => right.id - left.id)
+      .filter((item) => before === null || item.id < Number(before));
+    return respond(route, items.slice(0, limit));
   }
   if (path === '/system/status' && method === 'GET') {
     return isAdmin
