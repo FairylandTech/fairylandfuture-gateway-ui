@@ -1,0 +1,117 @@
+name: 前端镜像
+
+# push 到 main、PR 到 main、创建 v 开头的版本标签时,都会构建并更新 latest。
+# 标签还会发布同名版本,如 v1.0.0、v1.0.0-rc1。
+# 与 manager 的工作流不同:先检查,检查全部通过后才构建和推送镜像
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+  pull_request:
+    branches: [ main ]
+
+# 同一分支或 PR 有新提交时,取消还没完成的旧构建
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Node 25 起不再自带 corepack。pnpm 的版本由 package.json 的 packageManager 固定
+      - name: 启用 pnpm
+        run: |
+          npm install --global corepack@latest
+          corepack enable pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 代码检查
+        run: |
+          pnpm lint
+          pnpm format:check
+
+      - name: 类型检查
+        run: pnpm typecheck
+
+      - name: 语言文件检查
+        run: pnpm i18n:check
+
+      - name: 单元和组件测试
+        run: pnpm test
+
+      - name: 构建
+        run: pnpm build
+
+      - name: 端到端测试
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
+
+      - name: 保存端到端测试的报告
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: 镜像冒烟检查
+        run: |
+          docker buildx build --load --tag fairylandfuture-gateway-ui:smoke .
+          IMAGE=fairylandfuture-gateway-ui:smoke ./scripts/smoke-image.sh
+
+  image:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: 登录 ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 生成镜像标签
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          # 镜像名必须小写,metadata-action 会把组织名转换成小写
+          images: ghcr.io/${{ github.repository_owner }}/fairylandfuture/fairylandfuture-gateway-ui
+          # latest 由下面的规则统一添加
+          flavor: latest=false
+          tags: |
+            type=raw,value=latest
+            type=ref,event=tag
+
+      - name: 构建并推送
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          # 来自 fork 的 PR 没有推送权限,只检查能否构建
+          push: ${{ !github.event.pull_request.head.repo.fork }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

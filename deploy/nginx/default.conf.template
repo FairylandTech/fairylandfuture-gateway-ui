@@ -1,0 +1,77 @@
+# 管理前端容器的 nginx 配置。启动时由 nginx 镜像用环境变量替换 ${MANAGER_URL} 和 ${NGINX_LOCAL_RESOLVERS}。
+#
+# 通过管理域名访问时,Kong 直接把 /api/ 和 API 文档转给 manager,不经过这里。
+# 通过 SSH 隧道打开容器的端口时,请求全部发到这里,所以这里也要把它们转给 manager,否则登录不了。
+
+# 每次请求时解析 manager 的地址:启动时 manager 不在也能启动,manager 重建换了 IP 后 10 秒内跟上
+resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+resolver_timeout 5s;
+
+server {
+    listen 8080;
+    listen [::]:8080;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    server_tokens off;
+    charset utf-8;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_vary on;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+
+    # 健康检查
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # 管理 API。上传的 zip 默认可以到 200 MB,大小由 manager 判断,这里不限制也不缓冲请求体
+    location /api/ {
+        set $manager_url "${MANAGER_URL}";
+        proxy_pass $manager_url;
+        proxy_http_version 1.1;
+        client_max_body_size 0;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_connect_timeout 10s;
+        proxy_send_timeout 600s;
+        proxy_read_timeout 600s;
+    }
+
+    # API 文档。这几个响应的安全响应头由 manager 设置,这里不重复添加
+    location = /ui/docs {
+        set $manager_url "${MANAGER_URL}";
+        proxy_pass $manager_url;
+        proxy_http_version 1.1;
+    }
+
+    location ^~ /ui/api-docs {
+        set $manager_url "${MANAGER_URL}";
+        proxy_pass $manager_url;
+        proxy_http_version 1.1;
+    }
+
+    location ^~ /ui/swagger-ui/ {
+        set $manager_url "${MANAGER_URL}";
+        proxy_pass $manager_url;
+        proxy_http_version 1.1;
+    }
+
+    # 带哈希的静态资源,缓存一年。不存在时返回 404,不能返回 index.html
+    location /assets/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # 其他路径都是页面,包括 /zh-CN/…。index.html 不缓存,发布新版本后立即生效
+    location / {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri /index.html;
+    }
+}
