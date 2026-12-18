@@ -1,0 +1,91 @@
+.mono,
+.mono input,
+textarea.mono {
+  font-family: var(--ant-font-family-code);
+}
+
+.fieldNotes {
+  margin-top: var(--ant-margin-xxs);
+}
+
+.noteList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin);
+}
+
+.actions {
+  margin-top: var(--ant-margin-lg);
+}
+
+.alerts {
+  margin-bottom: var(--ant-margin);
+}
+
+.ruleCard {
+  background: var(--ant-color-fill-alter);
+}
+
+.ruleHeader {
+  width: 100%;
+}
+
+.pathInput {
+  width: 240px;
+  max-width: 100%;
+}
+
+.rateLimitInputs {
+  width: 100%;
+}
+
+.rateLimitInput {
+  width: 180px;
+  max-width: 100%;
+}
+
+.switches {
+  margin-block: var(--ant-margin-xs);
+}
+
+.switchField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ant-margin-xs);
+  margin-block: var(--ant-margin-xs);
+}
+
+.switchLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ant-margin-xs);
+  cursor: pointer;
+}
+
+.switchHelp {
+  color: var(--ant-color-text-tertiary);
+}
+
+.rateLimitItem {
+  margin-top: var(--ant-margin-xs);
+}
+
+.matching {
+  margin-top: var(--ant-margin);
+}
+
+.code {
+  font-family: var(--ant-font-family-code);
+}
+
+.optional {
+  margin-inline-start: var(--ant-margin-xxs);
+  font-weight: normal;
+}

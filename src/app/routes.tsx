@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import type { RouteObject } from 'react-router';
 
 import { NotFoundPage } from '@/pages/not-found-page';
@@ -19,10 +20,15 @@ const USERS_PARENT = [
   { titleKey: 'users', path: ROUTE_PATHS.users },
 ] satisfies RouteHandle['parents'];
 
-/** 页面按路由懒加载 */
-const loadPendingPage = async () => ({
-  Component: (await import('@/pages/pending-page')).PendingPage,
-});
+/** 页面按路由懒加载。页面只用具名导出 */
+function lazyPage<Name extends string>(
+  load: () => Promise<Record<Name, ComponentType>>,
+  name: Name,
+): RouteObject['lazy'] {
+  return async () => ({ Component: (await load())[name] });
+}
+
+const loadPendingPage = lazyPage(() => import('@/pages/pending-page'), 'PendingPage');
 
 function page(
   path: string | undefined,
@@ -36,6 +42,47 @@ function trimLeadingSlash(path: string): string {
   return path.replace(/^\//, '');
 }
 
+function sitePage(
+  path: string | undefined,
+  titleKey: RouteHandle['titleKey'],
+  lazy: RouteObject['lazy'],
+): RouteObject {
+  return page(path, { titleKey, parents: SITES_PARENT, hasDetail: true }, lazy);
+}
+
+const siteRoutes: RouteObject[] = [
+  sitePage(
+    undefined,
+    'siteOverview',
+    lazyPage(() => import('@/pages/site-overview-page'), 'SiteOverviewPage'),
+  ),
+  sitePage(
+    'domains',
+    'siteDomains',
+    lazyPage(() => import('@/pages/site-domains-page'), 'SiteDomainsPage'),
+  ),
+  sitePage(
+    'rules',
+    'siteRules',
+    lazyPage(() => import('@/pages/site-rules-page'), 'SiteRulesPage'),
+  ),
+  sitePage(
+    'releases',
+    'siteReleases',
+    lazyPage(() => import('@/pages/site-releases-page'), 'SiteReleasesPage'),
+  ),
+  sitePage(
+    'keys',
+    'siteKeys',
+    lazyPage(() => import('@/pages/site-keys-page'), 'SiteKeysPage'),
+  ),
+  sitePage(
+    'settings',
+    'siteSettings',
+    lazyPage(() => import('@/pages/site-settings-page'), 'SiteSettingsPage'),
+  ),
+];
+
 const adminRoutes: RouteObject[] = [
   page(trimLeadingSlash(ROUTE_PATHS.users), { titleKey: 'users' }, loadPendingPage),
   page('users/:userId', { titleKey: 'userDetail', parents: USERS_PARENT }, loadPendingPage),
@@ -47,6 +94,29 @@ if (FEATURE_FLAGS.plugins) {
     page(trimLeadingSlash(ROUTE_PATHS.plugins), { titleKey: 'plugins' }, loadPendingPage),
   );
 }
+
+const signedInRoutes: RouteObject[] = [
+  page(undefined, { titleKey: 'overview' }, loadPendingPage),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.sites),
+    { titleKey: 'sites' },
+    lazyPage(() => import('@/pages/sites-page'), 'SitesPage'),
+  ),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.newSite),
+    { titleKey: 'newSite', parents: SITES_PARENT },
+    lazyPage(() => import('@/pages/new-site-page'), 'NewSitePage'),
+  ),
+  {
+    path: 'sites/:siteId',
+    lazy: lazyPage(() => import('@/pages/site-detail-layout'), 'SiteDetailLayout'),
+    children: siteRoutes,
+  },
+  page(trimLeadingSlash(ROUTE_PATHS.upstreams), { titleKey: 'upstreams' }, loadPendingPage),
+  page(trimLeadingSlash(ROUTE_PATHS.apiKeys), { titleKey: 'apiKeys' }, loadPendingPage),
+  { element: <RequireAdmin />, children: adminRoutes },
+  { path: '*', handle: { titleKey: 'notFound' } satisfies RouteHandle, Component: NotFoundPage },
+];
 
 /**
  * 路由表只定义一次,挂在可选的语言段 zh-CN? 下面:/sites 是英文,/zh-CN/sites 是中文。
@@ -66,75 +136,11 @@ export const APP_ROUTES: RouteObject[] = [
           {
             path: trimLeadingSlash(ROUTE_PATHS.login),
             handle: { titleKey: 'login' } satisfies RouteHandle,
-            lazy: async () => ({ Component: (await import('@/pages/login-page')).LoginPage }),
+            lazy: lazyPage(() => import('@/pages/login-page'), 'LoginPage'),
           },
           {
             element: <RequireAuth />,
-            children: [
-              {
-                element: <AppLayout />,
-                children: [
-                  page(undefined, { titleKey: 'overview' }, loadPendingPage),
-                  page(trimLeadingSlash(ROUTE_PATHS.sites), { titleKey: 'sites' }, loadPendingPage),
-                  page(
-                    trimLeadingSlash(ROUTE_PATHS.newSite),
-                    { titleKey: 'newSite', parents: SITES_PARENT },
-                    loadPendingPage,
-                  ),
-                  {
-                    path: 'sites/:siteId',
-                    children: [
-                      page(
-                        undefined,
-                        { titleKey: 'siteOverview', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                      page(
-                        'domains',
-                        { titleKey: 'siteDomains', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                      page(
-                        'rules',
-                        { titleKey: 'siteRules', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                      page(
-                        'releases',
-                        { titleKey: 'siteReleases', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                      page(
-                        'keys',
-                        { titleKey: 'siteKeys', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                      page(
-                        'settings',
-                        { titleKey: 'siteSettings', parents: SITES_PARENT },
-                        loadPendingPage,
-                      ),
-                    ],
-                  },
-                  page(
-                    trimLeadingSlash(ROUTE_PATHS.upstreams),
-                    { titleKey: 'upstreams' },
-                    loadPendingPage,
-                  ),
-                  page(
-                    trimLeadingSlash(ROUTE_PATHS.apiKeys),
-                    { titleKey: 'apiKeys' },
-                    loadPendingPage,
-                  ),
-                  { element: <RequireAdmin />, children: adminRoutes },
-                  {
-                    path: '*',
-                    handle: { titleKey: 'notFound' } satisfies RouteHandle,
-                    Component: NotFoundPage,
-                  },
-                ],
-              },
-            ],
+            children: [{ element: <AppLayout />, children: signedInRoutes }],
           },
         ],
       },

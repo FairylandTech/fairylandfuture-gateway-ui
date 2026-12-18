@@ -1,0 +1,36 @@
+.save {
+  margin-top: var(--ant-margin);
+}
+
+.ownerSelect {
+  min-width: 240px;
+}
+
+.dangerCard {
+  border-color: var(--ant-color-error-border);
+}
+
+.dangerTitle {
+  color: var(--ant-color-error);
+}
+
+.dangerText {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dangerParagraph.dangerParagraph {
+  margin: var(--ant-margin-xxs) 0 0;
+}
+
+.consequences {
+  margin: 0 0 var(--ant-margin);
+  padding-inline-start: var(--ant-padding-lg);
+}
+
+.confirmLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin-xs);
+  margin-top: var(--ant-margin);
+}

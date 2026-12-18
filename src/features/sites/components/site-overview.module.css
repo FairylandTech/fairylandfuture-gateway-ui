@@ -1,0 +1,40 @@
+.card {
+  height: 100%;
+}
+
+.statistic :global(.ant-statistic-content) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.legend {
+  font-variant-numeric: tabular-nums;
+}
+
+.pendingText {
+  color: var(--ant-color-info-text);
+}
+
+.bar {
+  height: 8px;
+  border-radius: var(--ant-border-radius-sm);
+  overflow: hidden;
+  background: var(--ant-color-fill-secondary);
+  gap: 2px;
+}
+
+.segmentActive {
+  background: var(--ant-color-success);
+}
+
+.segmentPending {
+  background: var(--ant-color-info);
+}
+
+.segmentFailed {
+  background: var(--ant-color-error);
+}
+
+.segmentExpired {
+  background: var(--ant-color-error-active);
+}

@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => {
       sourcemap: false,
       // 不内联成 data: 地址,内容安全策略的 img-src 只允许同源
       assetsInlineLimit: 0,
-      // Ant Design 整体约 650 KB(gzip 后约 210 KB),单独成块后不再拆分
-      chunkSizeWarningLimit: 800,
+      // Ant Design 单独成块,约 1 MB(gzip 后约 330 KB),各页面共用,浏览器缓存后不再下载
+      chunkSizeWarningLimit: 1200,
       rolldownOptions: {
         output: {
           // 依赖单独成块,业务代码更新时浏览器可以继续使用缓存的依赖

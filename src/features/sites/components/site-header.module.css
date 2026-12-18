@@ -1,0 +1,28 @@
+.siteHeader {
+  margin-bottom: var(--ant-margin-xs);
+}
+
+.title.title {
+  margin: 0;
+  font-size: var(--ant-font-size-heading-3);
+  line-height: var(--ant-line-height-heading-3);
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: var(--ant-margin-xs);
+  color: var(--ant-color-text-secondary);
+}
+
+.pending {
+  color: var(--ant-color-info-text);
+}
+
+.tabs {
+  margin-top: var(--ant-margin-sm);
+}
+
+.count.count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
