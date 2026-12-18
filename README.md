@@ -1,6 +1,6 @@
 # Fairyland Gateway 管理前端
 
-[Fairyland Gateway](https://github.com/FairylandTech/fairyland-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
+[Fairyland Gateway](https://github.com/FairylandTech/fairylandfuture-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 > [!WARNING]
 > 功能已经全部完成,还没有发布过版本,也还没有与真实的网关联调。
@@ -22,7 +22,7 @@ GATEWAY_WEB_URL=http://admin-web:8080
 WEB_VERSION=
 ```
 
-设置了[管理域名](https://github.com/FairylandTech/fairyland-gateway/blob/main/docs/operations.md#管理域名)后,打开 `https://管理域名/` 使用管理页面。详细步骤、更新和回退见 gateway 的[单独部署的管理前端](https://github.com/FairylandTech/fairyland-gateway/blob/main/docs/operations.md#单独部署的管理前端)。
+设置了[管理域名](https://github.com/FairylandTech/fairylandfuture-gateway/blob/main/docs/operations.md#管理域名)后,打开 `https://管理域名/` 使用管理页面。详细步骤、更新和回退见 gateway 的[单独部署的管理前端](https://github.com/FairylandTech/fairylandfuture-gateway/blob/main/docs/operations.md#单独部署的管理前端)。
 
 ### 通过 SSH 隧道打开
 
