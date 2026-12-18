@@ -1,0 +1,11 @@
+.alerts:not(:empty) {
+  margin-bottom: var(--ant-margin-lg);
+}
+
+.apiKeyInput input {
+  font-family: var(--ant-font-family-code);
+}
+
+.help.help {
+  margin-bottom: 0;
+}

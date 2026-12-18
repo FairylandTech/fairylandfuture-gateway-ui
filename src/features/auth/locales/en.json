@@ -1,0 +1,30 @@
+{
+  "login": {
+    "pageTitle": "Sign in",
+    "title": "Sign in",
+    "subtitle": "Enter an API key to manage this gateway.",
+    "apiKeyLabel": "API key",
+    "apiKeyRequired": "Enter your API key.",
+    "apiKeyInvalid": "An API key only has visible ASCII characters, with no spaces inside.",
+    "remember": "Remember me on this device",
+    "rememberHelp": "Unchecked: you enter the key again after closing this tab. Checked: the key stays on this device until you sign out. Don’t check it on a shared computer.",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "help": "The built-in admin key is in the server’s <code>.env</code> file as <code>GATEWAY_ADMIN_KEY</code>. After signing in, create a key of your own.",
+    "badKeyTitle": "That key didn’t work",
+    "badKeyDescription": "It may be wrong or expired, or its user may be disabled.",
+    "offlineTitle": "Can’t reach the gateway",
+    "offlineDescription": "Check that the gateway is running and this address is correct, then try again.",
+    "failedTitle": "Couldn’t sign in",
+    "expired": "Your session has ended. Sign in again to continue.",
+    "expiredWithPath": "Your session has ended. Sign in again to return to <code>{{path}}</code>."
+  },
+  "sessionCheck": {
+    "errorTitle": "Couldn’t check your sign-in",
+    "signOut": "Sign out"
+  },
+  "userMenu": {
+    "signOut": "Sign out",
+    "labelWithName": "Account: {{name}}"
+  }
+}

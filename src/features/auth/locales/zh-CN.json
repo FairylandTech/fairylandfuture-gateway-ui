@@ -1,0 +1,30 @@
+{
+  "login": {
+    "pageTitle": "登录",
+    "title": "登录",
+    "subtitle": "填写 API Key 来管理这台网关。",
+    "apiKeyLabel": "API Key",
+    "apiKeyRequired": "请填写 API Key。",
+    "apiKeyInvalid": "API Key 只包含可见的 ASCII 字符,中间不能有空格。",
+    "remember": "在这台设备上记住我",
+    "rememberHelp": "不勾选:关闭标签页后需要重新输入。勾选:密钥保存在这台设备上,直到退出登录。不要在共用的电脑上勾选。",
+    "submit": "登录",
+    "submitting": "正在登录…",
+    "help": "内置管理员的密钥在服务器的 <code>.env</code> 文件里,名称是 <code>GATEWAY_ADMIN_KEY</code>。建议登录后为自己创建单独的密钥。",
+    "badKeyTitle": "这个密钥无法登录",
+    "badKeyDescription": "密钥可能不正确、已过期,或者所属用户已被停用。",
+    "offlineTitle": "无法连接网关",
+    "offlineDescription": "请确认网关正在运行、地址正确,然后重试。",
+    "failedTitle": "无法登录",
+    "expired": "登录已失效,请重新登录。",
+    "expiredWithPath": "登录已失效。重新登录后会回到 <code>{{path}}</code>。"
+  },
+  "sessionCheck": {
+    "errorTitle": "无法确认登录状态",
+    "signOut": "退出登录"
+  },
+  "userMenu": {
+    "signOut": "退出登录",
+    "labelWithName": "账户:{{name}}"
+  }
+}

@@ -1,0 +1,13 @@
+.trigger {
+  padding-inline: var(--ant-padding-xs);
+}
+
+.identity {
+  padding-block: var(--ant-padding-xxs);
+}
+
+@media (max-width: 575px) {
+  .name {
+    display: none;
+  }
+}
