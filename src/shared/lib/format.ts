@@ -23,6 +23,15 @@ export function formatDateTime(value: DateInput): string {
   return `${formatDate(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+/** 2026-12-18 14:32:08,浏览器的时区。操作日志这类需要精确到秒的地方用 */
+export function formatDateTimeWithSeconds(value: DateInput): string {
+  const date = toDate(value);
+  if (!date) {
+    return '';
+  }
+  return `${formatDateTime(date)}:${pad(date.getSeconds())}`;
+}
+
 /** 14:32,浏览器的时区 */
 export function formatTime(value: DateInput): string {
   const date = toDate(value);

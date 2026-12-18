@@ -22,7 +22,8 @@
     "system": "系统状态",
     "plugins": "插件",
     "notFound": "页面不存在",
-    "forbidden": "没有权限"
+    "forbidden": "没有权限",
+    "administration": "系统管理"
   },
   "nav": {
     "label": "主导航",

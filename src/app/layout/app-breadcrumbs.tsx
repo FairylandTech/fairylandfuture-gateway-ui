@@ -17,8 +17,9 @@ export function AppBreadcrumbs() {
   }
   const isNarrow = screens.sm === false;
   const parents = isNarrow ? [] : (handle.parents ?? []);
+  const isDetailTitle = Boolean(handle.isDetailTitle && detail);
   const detailItem =
-    handle.hasDetail && detail && !isNarrow
+    handle.hasDetail && detail && !isNarrow && !isDetailTitle
       ? [{ key: 'detail', title: <LocalizedLink to={detail.path}>{detail.label}</LocalizedLink> }]
       : [];
   return (
@@ -26,13 +27,21 @@ export function AppBreadcrumbs() {
       <Breadcrumb
         items={[
           ...parents.map((parent) => ({
-            key: parent.path,
-            title: <LocalizedLink to={parent.path}>{t(`pages.${parent.titleKey}`)}</LocalizedLink>,
+            key: parent.titleKey,
+            title: parent.path ? (
+              <LocalizedLink to={parent.path}>{t(`pages.${parent.titleKey}`)}</LocalizedLink>
+            ) : (
+              t(`pages.${parent.titleKey}`)
+            ),
           })),
           ...detailItem,
           {
             key: 'current',
-            title: <span aria-current="page">{t(`pages.${handle.titleKey}`)}</span>,
+            title: (
+              <span aria-current="page">
+                {isDetailTitle && detail ? detail.label : t(`pages.${handle.titleKey}`)}
+              </span>
+            ),
           },
         ]}
       />

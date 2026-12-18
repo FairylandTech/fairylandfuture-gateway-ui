@@ -22,7 +22,8 @@
     "system": "System Status",
     "plugins": "Plugins",
     "notFound": "Page not found",
-    "forbidden": "No access"
+    "forbidden": "No access",
+    "administration": "Administration"
   },
   "nav": {
     "label": "Main navigation",
