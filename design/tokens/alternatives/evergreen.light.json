@@ -1,0 +1,56 @@
+{
+  "token": {
+    "colorPrimary": "#17624A",
+    "colorSuccess": "#3F6B0C",
+    "colorWarning": "#9A5B00",
+    "colorError": "#C0322B",
+    "colorInfo": "#1765AD",
+    "colorPrimaryHover": "#1F7A5D",
+    "colorPrimaryActive": "#0F4A37",
+    "colorPrimaryBg": "#E4F1EB",
+    "colorPrimaryBgHover": "#D5E9E0",
+    "colorPrimaryBorder": "#A3CFBD",
+    "colorSuccessBg": "#F0F6E1",
+    "colorSuccessBorder": "#C6DC98",
+    "colorWarningBg": "#FFF6E0",
+    "colorWarningBorder": "#F0D08A",
+    "colorErrorBg": "#FDECEA",
+    "colorErrorBorder": "#F3B8B3",
+    "colorInfoBg": "#E8F2FC",
+    "colorInfoBorder": "#B3D3F2",
+    "colorLink": "#17624A",
+    "colorTextBase": "#16211C",
+    "colorBgBase": "#FFFFFF",
+    "colorBgLayout": "#F2F5F3",
+    "colorBgContainer": "#FFFFFF",
+    "colorBgElevated": "#FFFFFF",
+    "colorBorder": "#86908B",
+    "colorBorderSecondary": "#E2E7E4",
+    "colorText": "#16211C",
+    "colorTextSecondary": "#4A5852",
+    "colorTextTertiary": "#66736D",
+    "colorTextQuaternary": "#A4AEA9",
+    "colorTextPlaceholder": "#66736D",
+    "colorFillAlter": "#F6F8F7",
+    "colorFillSecondary": "#EAEEEC",
+    "borderRadius": 6,
+    "fontSize": 14,
+    "controlHeight": 32,
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "fontFamilyCode": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+  },
+  "components": {
+    "Layout": {
+      "headerBg": "#FFFFFF",
+      "siderBg": "#FFFFFF",
+      "headerHeight": 56,
+      "headerPadding": "0 24px"
+    },
+    "Table": {
+      "cellPaddingInlineMD": 16
+    },
+    "Switch": {
+      "colorTextQuaternary": "#86908B"
+    }
+  }
+}

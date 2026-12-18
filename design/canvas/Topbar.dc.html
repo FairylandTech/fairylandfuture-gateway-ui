@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header class="gwp tb" data-role="{{role}}">
+<button class="btn btn-t btn-ic tb-menu" onClick="{{openNav}}" aria-label="{{t.menu}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.menu}}"></path></svg></button>
+<nav class="bc" aria-label="{{t.bc}}">
+<sc-for list="{{crumbs}}" as="c" hint-placeholder-count="2"><span class="bc-i" data-last="{{c.last}}">{{c.label}}</span><span class="bc-sep" data-last="{{c.last}}" aria-hidden="true">/</span></sc-for>
+</nav>
+<div class="tb-sp"></div>
+<button class="tb-search" onClick="{{openPal}}" aria-label="{{t.search}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.search}}"></path></svg><span>{{t.search}}</span><kbd class="kbd">{{kbd}}</kbd></button>
+<a class="tb-health adm" data-h="{{health}}" href="SystemStatus.dc.html">
+<span class="h-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircleFill}}"></path></svg><span class="hide-n">{{t.hOk}}</span></span>
+<span class="h-kong"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg><span>{{t.hKong}}</span></span>
+<span class="h-drift"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><span>{{t.hDrift}}</span></span>
+</a>
+<a class="btn btn-t hide-n" href="#ui-docs" title="/ui/docs — opens in a new tab">{{t.docs}}<svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.export}}"></path></svg></a>
+<div class="tb-dd">
+<button class="btn btn-t" onClick="{{togLang}}" aria-haspopup="menu" aria-expanded="{{langOpen}}" aria-label="{{t.langLabel}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.global}}"></path></svg><span class="hide-xs">{{langName}}</span></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{false}}">
+<div class="dd" role="menu">
+<button class="dd-i" role="menuitemradio" aria-checked="{{isEn}}" onClick="{{pickEn}}">English</button>
+<button class="dd-i" role="menuitemradio" aria-checked="{{isZh}}" onClick="{{pickZh}}">简体中文</button>
+</div>
+</sc-if>
+</div>
+<div class="tb-dd">
+<button class="btn btn-t btn-ic" data-m="{{pref}}" onClick="{{togTheme}}" aria-haspopup="menu" aria-expanded="{{themeOpen}}" aria-label="{{t.theme}}"><svg class="i m-light" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.sun}}"></path></svg><svg class="i m-dark" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.moon}}"></path></svg><svg class="i m-system" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.desktop}}"></path></svg></button>
+<sc-if value="{{themeOpen}}" hint-placeholder-val="{{false}}">
+<div class="dd" role="menu">
+<button class="dd-i" role="menuitemradio" aria-checked="{{isLight}}" onClick="{{pickLight}}"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.sun}}"></path></svg>{{t.light}}</button>
+<button class="dd-i" role="menuitemradio" aria-checked="{{isDark}}" onClick="{{pickDark}}"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.moon}}"></path></svg>{{t.dark}}</button>
+<button class="dd-i" role="menuitemradio" aria-checked="{{isSystem}}" onClick="{{pickSystem}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.desktop}}"></path></svg>{{t.sys}}</button>
+</div>
+</sc-if>
+</div>
+<div class="tb-dd">
+<button class="btn btn-t" onClick="{{togUser}}" aria-haspopup="menu" aria-expanded="{{userOpen}}" aria-label="{{t.account}}"><span class="av" aria-hidden="true">{{initial}}</span><span class="mono hide-xs">{{user}}</span><svg class="i hide-xs" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.down}}"></path></svg></button>
+<sc-if value="{{userOpen}}" hint-placeholder-val="{{false}}">
+<div class="dd" role="menu">
+<div class="dd-h"><span class="mono">{{user}}</span><span class="tag tag-p">{{roleName}}</span></div>
+<a class="dd-i" role="menuitem" href="Login.dc.html"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.logout}}"></path></svg>{{t.signOut}}</a>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{false}}"><button class="dd-x" onClick="{{closeAll}}" aria-label="{{t.close}}" tabindex="-1"></button></sc-if>
+<sc-if value="{{navOpen}}" hint-placeholder-val="{{false}}">
+<div class="drw">
+<div class="drw-p"><dc-import name="Sider" active="{{active}}" role="{{role}}" lang="{{lang}}" drawer="{{yes}}" hint-size="256px,520px"></dc-import></div>
+<button class="drw-x" onClick="{{closeNav}}" aria-label="{{t.closeMenu}}"></button>
+</div>
+</sc-if>
+<sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
+<div class="mask">
+<button class="dd-x" onClick="{{closePal}}" aria-label="{{t.kClose}}" tabindex="-1"></button>
+<div class="pal" role="dialog" aria-label="{{t.search}}" style="z-index: 1050">
+<div class="pal-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.search}}"></path></svg><input type="text" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" placeholder="{{t.palPh}}" aria-label="{{t.search}}"><button class="btn btn-t btn-sm" onClick="{{closePal}}" aria-label="{{t.kClose}}"><span class="kbd">esc</span></button></div>
+<div class="pal-l">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<sc-if value="{{it.g}}" hint-placeholder-val="{{false}}"><div class="pal-g">{{it.label}}</div></sc-if>
+<sc-if value="{{it.link}}" hint-placeholder-val="{{true}}"><a class="pal-i" href="{{it.href}}" data-sel="{{it.sel}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{it.ic}}"></path></svg><span>{{it.label}}</span><span class="pal-s">{{it.sub}}</span></a></sc-if>
+<sc-if value="{{it.act}}" hint-placeholder-val="{{false}}"><button class="pal-i" onClick="{{it.run}}" data-sel="{{it.sel}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{it.ic}}"></path></svg><span>{{it.label}}</span><span class="pal-s">{{it.sub}}</span></button></sc-if>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{false}}"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.search}}"></path></svg><p>{{t.none}} “{{q}}”</p></div></sc-if>
+</div>
+<div class="pal-f"><span><span class="kbd">↑</span> <span class="kbd">↓</span> {{t.kNav}}</span><span><span class="kbd">↵</span> {{t.kOpen}}</span><span><span class="kbd">esc</span> {{t.kClose}}</span></div>
+</div>
+</div>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"crumbs":{"editor":"text","default":"Sites / Customer portals"},"active":{"editor":null,"default":"overview"},"role":{"editor":"enum","options":["admin","user"],"default":"admin"},"lang":{"editor":"enum","options":["en","zh"],"default":"en"},"modePref":{"editor":"enum","options":["light","dark","system"],"default":"light"},"health":{"editor":"enum","options":["ok","kong","drift"],"default":"ok"},"palette":{"editor":"enum","options":["","open","nav"],"default":""},"onMode":{"editor":null},"onLang":{"editor":null},"$preview":{"width":1216,"height":56}}'>
+class Component extends DCLogic {
+_I(){return {"audit":"M296 250c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H296zm184 144H296c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h184c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8zm-48 458H208V148h560v320c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V108c0-17.7-14.3-32-32-32H168c-17.7 0-32 14.3-32 32v784c0 17.7 14.3 32 32 32h264c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm440-88H728v-36.6c46.3-13.8 80-56.6 80-107.4 0-61.9-50.1-112-112-112s-112 50.1-112 112c0 50.7 33.7 93.6 80 107.4V764H520c-8.8 0-16 7.2-16 16v152c0 8.8 7.2 16 16 16h352c8.8 0 16-7.2 16-16V780c0-8.8-7.2-16-16-16zM646 620c0-27.6 22.4-50 50-50s50 22.4 50 50-22.4 50-50 50-50-22.4-50-50zm180 266H566v-60h260v60z","build":"M916 210H376c-17.7 0-32 14.3-32 32v236H108c-17.7 0-32 14.3-32 32v272c0 17.7 14.3 32 32 32h540c17.7 0 32-14.3 32-32V546h236c17.7 0 32-14.3 32-32V242c0-17.7-14.3-32-32-32zm-504 68h200v200H412V278zm-68 468H144V546h200v200zm268 0H412V546h200v200zm268-268H680V278h200v200z","bulb":"M632 888H392c-4.4 0-8 3.6-8 8v32c0 17.7 14.3 32 32 32h192c17.7 0 32-14.3 32-32v-32c0-4.4-3.6-8-8-8zM512 64c-181.1 0-328 146.9-328 328 0 121.4 66 227.4 164 284.1V792c0 17.7 14.3 32 32 32h264c17.7 0 32-14.3 32-32V676.1c98-56.7 164-162.7 164-284.1 0-181.1-146.9-328-328-328zm127.9 549.8L604 634.6V752H420V634.6l-35.9-20.8C305.4 568.3 256 484.5 256 392c0-141.4 114.6-256 256-256s256 114.6 256 256c0 92.5-49.4 176.3-128.1 221.8z","checkCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm193.5 301.7l-210.6 292a31.8 31.8 0 01-51.7 0L318.5 484.9c-3.8-5.3 0-12.7 6.5-12.7h46.9c10.2 0 19.9 4.9 25.9 13.3l71.2 98.8 157.2-218c6-8.3 15.6-13.3 25.9-13.3H699c6.5 0 10.3 7.4 6.5 12.7z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","cloudServer":"M704 446H320c-4.4 0-8 3.6-8 8v402c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8V454c0-4.4-3.6-8-8-8zm-328 64h272v117H376V510zm272 290H376V683h272v117z M424 748a32 32 0 1064 0 32 32 0 10-64 0zm0-178a32 32 0 1064 0 32 32 0 10-64 0z M811.4 368.9C765.6 248 648.9 162 512.2 162S258.8 247.9 213 368.8C126.9 391.5 63.5 470.2 64 563.6 64.6 668 145.6 752.9 247.6 762c4.7.4 8.7-3.3 8.7-8v-60.4c0-4-3-7.4-7-7.9-27-3.4-52.5-15.2-72.1-34.5-24-23.5-37.2-55.1-37.2-88.6 0-28 9.1-54.4 26.2-76.4 16.7-21.4 40.2-36.9 66.1-43.7l37.9-10 13.9-36.7c8.6-22.8 20.6-44.2 35.7-63.5 14.9-19.2 32.6-36 52.4-50 41.1-28.9 89.5-44.2 140-44.2s98.9 15.3 140 44.3c19.9 14 37.5 30.8 52.4 50 15.1 19.3 27.1 40.7 35.7 63.5l13.8 36.6 37.8 10c54.2 14.4 92.1 63.7 92.1 120 0 33.6-13.2 65.1-37.2 88.6-19.5 19.2-44.9 31.1-71.9 34.5-4 .5-6.9 3.9-6.9 7.9V754c0 4.7 4.1 8.4 8.8 8 101.7-9.2 182.5-94 183.2-198.2.6-93.4-62.7-172.1-148.6-194.9z","dashboard":"M924.8 385.6a446.7 446.7 0 00-96-142.4 446.7 446.7 0 00-142.4-96C631.1 123.8 572.5 112 512 112s-119.1 11.8-174.4 35.2a446.7 446.7 0 00-142.4 96 446.7 446.7 0 00-96 142.4C75.8 440.9 64 499.5 64 560c0 132.7 58.3 257.7 159.9 343.1l1.7 1.4c5.8 4.8 13.1 7.5 20.6 7.5h531.7c7.5 0 14.8-2.7 20.6-7.5l1.7-1.4C901.7 817.7 960 692.7 960 560c0-60.5-11.9-119.1-35.2-174.4zM761.4 836H262.6A371.12 371.12 0 01140 560c0-99.4 38.7-192.8 109-263 70.3-70.3 163.7-109 263-109 99.4 0 192.8 38.7 263 109 70.3 70.3 109 163.7 109 263 0 105.6-44.5 205.5-122.6 276zM623.5 421.5a8.03 8.03 0 00-11.3 0L527.7 506c-18.7-5-39.4-.2-54.1 14.5a55.95 55.95 0 000 79.2 55.95 55.95 0 0079.2 0 55.87 55.87 0 0014.5-54.1l84.5-84.5c3.1-3.1 3.1-8.2 0-11.3l-28.3-28.3zM490 320h44c4.4 0 8-3.6 8-8v-80c0-4.4-3.6-8-8-8h-44c-4.4 0-8 3.6-8 8v80c0 4.4 3.6 8 8 8zm260 218v44c0 4.4 3.6 8 8 8h80c4.4 0 8-3.6 8-8v-44c0-4.4-3.6-8-8-8h-80c-4.4 0-8 3.6-8 8zm12.7-197.2l-31.1-31.1a8.03 8.03 0 00-11.3 0l-56.6 56.6a8.03 8.03 0 000 11.3l31.1 31.1c3.1 3.1 8.2 3.1 11.3 0l56.6-56.6c3.1-3.1 3.1-8.2 0-11.3zm-458.6-31.1a8.03 8.03 0 00-11.3 0l-31.1 31.1a8.03 8.03 0 000 11.3l56.6 56.6c3.1 3.1 8.2 3.1 11.3 0l31.1-31.1c3.1-3.1 3.1-8.2 0-11.3l-56.6-56.6zM262 530h-80c-4.4 0-8 3.6-8 8v44c0 4.4 3.6 8 8 8h80c4.4 0 8-3.6 8-8v-44c0-4.4-3.6-8-8-8z","desktop":"M928 140H96c-17.7 0-32 14.3-32 32v496c0 17.7 14.3 32 32 32h380v112H304c-8.8 0-16 7.2-16 16v48c0 4.4 3.6 8 8 8h432c4.4 0 8-3.6 8-8v-48c0-8.8-7.2-16-16-16H548V700h380c17.7 0 32-14.3 32-32V172c0-17.7-14.3-32-32-32zm-40 488H136V212h752v416z","down":"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z","exclamationCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","export":"M880 912H144c-17.7 0-32-14.3-32-32V144c0-17.7 14.3-32 32-32h360c4.4 0 8 3.6 8 8v56c0 4.4-3.6 8-8 8H184v656h656V520c0-4.4 3.6-8 8-8h56c4.4 0 8 3.6 8 8v360c0 17.7-14.3 32-32 32zM770.87 199.13l-52.2-52.2a8.01 8.01 0 014.7-13.6l179.4-21c5.1-.6 9.5 3.7 8.9 8.9l-21 179.4c-.8 6.6-8.9 9.4-13.6 4.7l-52.4-52.4-256.2 256.2a8.03 8.03 0 01-11.3 0l-42.4-42.4a8.03 8.03 0 010-11.3l256.1-256.3z","global":"M854.4 800.9c.2-.3.5-.6.7-.9C920.6 722.1 960 621.7 960 512s-39.4-210.1-104.8-288c-.2-.3-.5-.5-.7-.8-1.1-1.3-2.1-2.5-3.2-3.7-.4-.5-.8-.9-1.2-1.4l-4.1-4.7-.1-.1c-1.5-1.7-3.1-3.4-4.6-5.1l-.1-.1c-3.2-3.4-6.4-6.8-9.7-10.1l-.1-.1-4.8-4.8-.3-.3c-1.5-1.5-3-2.9-4.5-4.3-.5-.5-1-1-1.6-1.5-1-1-2-1.9-3-2.8-.3-.3-.7-.6-1-1C736.4 109.2 629.5 64 512 64s-224.4 45.2-304.3 119.2c-.3.3-.7.6-1 1-1 .9-2 1.9-3 2.9-.5.5-1 1-1.6 1.5-1.5 1.4-3 2.9-4.5 4.3l-.3.3-4.8 4.8-.1.1c-3.3 3.3-6.5 6.7-9.7 10.1l-.1.1c-1.6 1.7-3.1 3.4-4.6 5.1l-.1.1c-1.4 1.5-2.8 3.1-4.1 4.7-.4.5-.8.9-1.2 1.4-1.1 1.2-2.1 2.5-3.2 3.7-.2.3-.5.5-.7.8C103.4 301.9 64 402.3 64 512s39.4 210.1 104.8 288c.2.3.5.6.7.9l3.1 3.7c.4.5.8.9 1.2 1.4l4.1 4.7c0 .1.1.1.1.2 1.5 1.7 3 3.4 4.6 5l.1.1c3.2 3.4 6.4 6.8 9.6 10.1l.1.1c1.6 1.6 3.1 3.2 4.7 4.7l.3.3c3.3 3.3 6.7 6.5 10.1 9.6 80.1 74 187 119.2 304.5 119.2s224.4-45.2 304.3-119.2a300 300 0 0010-9.6l.3-.3c1.6-1.6 3.2-3.1 4.7-4.7l.1-.1c3.3-3.3 6.5-6.7 9.6-10.1l.1-.1c1.5-1.7 3.1-3.3 4.6-5 0-.1.1-.1.1-.2 1.4-1.5 2.8-3.1 4.1-4.7.4-.5.8-.9 1.2-1.4a99 99 0 003.3-3.7zm4.1-142.6c-13.8 32.6-32 62.8-54.2 90.2a444.07 444.07 0 00-81.5-55.9c11.6-46.9 18.8-98.4 20.7-152.6H887c-3 40.9-12.6 80.6-28.5 118.3zM887 484H743.5c-1.9-54.2-9.1-105.7-20.7-152.6 29.3-15.6 56.6-34.4 81.5-55.9A373.86 373.86 0 01887 484zM658.3 165.5c39.7 16.8 75.8 40 107.6 69.2a394.72 394.72 0 01-59.4 41.8c-15.7-45-35.8-84.1-59.2-115.4 3.7 1.4 7.4 2.9 11 4.4zm-90.6 700.6c-9.2 7.2-18.4 12.7-27.7 16.4V697a389.1 389.1 0 01115.7 26.2c-8.3 24.6-17.9 47.3-29 67.8-17.4 32.4-37.8 58.3-59 75.1zm59-633.1c11 20.6 20.7 43.3 29 67.8A389.1 389.1 0 01540 327V141.6c9.2 3.7 18.5 9.1 27.7 16.4 21.2 16.7 41.6 42.6 59 75zM540 640.9V540h147.5c-1.6 44.2-7.1 87.1-16.3 127.8l-.3 1.2A445.02 445.02 0 00540 640.9zm0-156.9V383.1c45.8-2.8 89.8-12.5 130.9-28.1l.3 1.2c9.2 40.7 14.7 83.5 16.3 127.8H540zm-56 56v100.9c-45.8 2.8-89.8 12.5-130.9 28.1l-.3-1.2c-9.2-40.7-14.7-83.5-16.3-127.8H484zm-147.5-56c1.6-44.2 7.1-87.1 16.3-127.8l.3-1.2c41.1 15.6 85 25.3 130.9 28.1V484H336.5zM484 697v185.4c-9.2-3.7-18.5-9.1-27.7-16.4-21.2-16.7-41.7-42.7-59.1-75.1-11-20.6-20.7-43.3-29-67.8 37.2-14.6 75.9-23.3 115.8-26.1zm0-370a389.1 389.1 0 01-115.7-26.2c8.3-24.6 17.9-47.3 29-67.8 17.4-32.4 37.8-58.4 59.1-75.1 9.2-7.2 18.4-12.7 27.7-16.4V327zM365.7 165.5c3.7-1.5 7.3-3 11-4.4-23.4 31.3-43.5 70.4-59.2 115.4-21-12-40.9-26-59.4-41.8 31.8-29.2 67.9-52.4 107.6-69.2zM165.5 365.7c13.8-32.6 32-62.8 54.2-90.2 24.9 21.5 52.2 40.3 81.5 55.9-11.6 46.9-18.8 98.4-20.7 152.6H137c3-40.9 12.6-80.6 28.5-118.3zM137 540h143.5c1.9 54.2 9.1 105.7 20.7 152.6a444.07 444.07 0 00-81.5 55.9A373.86 373.86 0 01137 540zm228.7 318.5c-39.7-16.8-75.8-40-107.6-69.2 18.5-15.8 38.4-29.7 59.4-41.8 15.7 45 35.8 84.1 59.2 115.4-3.7-1.4-7.4-2.9-11-4.4zm292.6 0c-3.7 1.5-7.3 3-11 4.4 23.4-31.3 43.5-70.4 59.2-115.4 21 12 40.9 26 59.4 41.8a373.81 373.81 0 01-107.6 69.2z","key":"M608 112c-167.9 0-304 136.1-304 304 0 70.3 23.9 135 63.9 186.5L255.8 713.6l-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l62.3 62.3-44.9 44.9-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l110.3 111.2c3.1 3.1 8.2 3.1 11.3 0l253.6-253.6A304.1 304.1 0 00608 720c167.9 0 304-136.1 304-304S775.9 112 608 112m161.2 465.2C726.2 620.3 668.9 644 608 644s-118.2-23.7-161.2-66.8C403.7 534.2 380 476.9 380 416s23.7-118.2 66.8-161.2c43-43.1 100.3-66.8 161.2-66.8s118.2 23.7 161.2 66.8c43.1 43 66.8 100.3 66.8 161.2s-23.7 118.2-66.8 161.2","logout":"M868 732h-70.3c-4.8 0-9.3 2.1-12.3 5.8-7 8.5-14.5 16.7-22.4 24.5a353.84 353.84 0 01-112.7 75.9A352.8 352.8 0 01512.4 866c-47.9 0-94.3-9.4-137.9-27.8a353.84 353.84 0 01-112.7-75.9 353.28 353.28 0 01-76-112.5C167.3 606.2 158 559.9 158 512s9.4-94.2 27.8-137.8c17.8-42.1 43.4-80 76-112.5s70.5-58.1 112.7-75.9c43.6-18.4 90-27.8 137.9-27.8 47.9 0 94.3 9.3 137.9 27.8 42.2 17.8 80.1 43.4 112.7 75.9 7.9 7.9 15.3 16.1 22.4 24.5 3 3.7 7.6 5.8 12.3 5.8H868c6.3 0 10.2-7 6.7-12.3C798 160.5 663.8 81.6 511.3 82 271.7 82.6 79.6 277.1 82 516.4 84.4 751.9 276.2 942 512.4 942c152.1 0 285.7-78.8 362.3-197.7 3.4-5.3-.4-12.3-6.7-12.3zm88.9-226.3L815 393.7c-5.3-4.2-13-.4-13 6.3v76H488c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h314v76c0 6.7 7.8 10.5 13 6.3l141.9-112a8 8 0 000-12.6z","menu":"M904 160H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8zm0 624H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8zm0-312H120c-4.4 0-8 3.6-8 8v64c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-64c0-4.4-3.6-8-8-8z","monitor":"M692.8 412.7l.2-.2-34.6-44.3a7.97 7.97 0 00-11.2-1.4l-50.4 39.3-70.5-90.1a7.97 7.97 0 00-11.2-1.4l-37.9 29.7a7.97 7.97 0 00-1.4 11.2l70.5 90.2-.2.1 34.6 44.3c2.7 3.5 7.7 4.1 11.2 1.4l50.4-39.3 64.1 82c2.7 3.5 7.7 4.1 11.2 1.4l37.9-29.6c3.5-2.7 4.1-7.7 1.4-11.2l-64.1-82.1zM608 112c-167.9 0-304 136.1-304 304 0 70.3 23.9 135 63.9 186.5L114.3 856.1a8.03 8.03 0 000 11.3l42.3 42.3c3.1 3.1 8.2 3.1 11.3 0l253.6-253.6C473 696.1 537.7 720 608 720c167.9 0 304-136.1 304-304S775.9 112 608 112zm161.2 465.2C726.2 620.3 668.9 644 608 644s-118.2-23.7-161.2-66.8C403.7 534.2 380 476.9 380 416s23.7-118.2 66.8-161.2c43-43.1 100.3-66.8 161.2-66.8s118.2 23.7 161.2 66.8c43.1 43 66.8 100.3 66.8 161.2s-23.7 118.2-66.8 161.2z","moon":"M489.5 111.66c30.65-1.8 45.98 36.44 22.58 56.33A243.35 243.35 0 00426 354c0 134.76 109.24 244 244 244 72.58 0 139.9-31.83 186.01-86.08 19.87-23.38 58.07-8.1 56.34 22.53C900.4 745.82 725.15 912 512.5 912 291.31 912 112 732.69 112 511.5c0-211.39 164.29-386.02 374.2-399.65l.2-.01zm-81.15 79.75l-4.11 1.36C271.1 237.94 176 364.09 176 511.5 176 697.34 326.66 848 512.5 848c148.28 0 274.94-96.2 319.45-230.41l.63-1.93-.11.07a307.06 307.06 0 01-159.73 46.26L670 662c-170.1 0-308-137.9-308-308 0-58.6 16.48-114.54 46.27-162.47z","plus":"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z","search":"M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0011.6 0l43.6-43.5a8.2 8.2 0 000-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z","sun":"M548 818v126a16 16 0 01-16 16h-40a16 16 0 01-16-16V818c15.85 1.64 27.84 2.46 36 2.46 8.15 0 20.16-.82 36-2.46m205.25-115.66l89.1 89.1a16 16 0 010 22.62l-28.29 28.29a16 16 0 01-22.62 0l-89.1-89.1c12.37-10.04 21.43-17.95 27.2-23.71 5.76-5.77 13.67-14.84 23.71-27.2m-482.5 0c10.04 12.36 17.95 21.43 23.71 27.2 5.77 5.76 14.84 13.67 27.2 23.71l-89.1 89.1a16 16 0 01-22.62 0l-28.29-28.29a16 16 0 010-22.63zM512 278c129.24 0 234 104.77 234 234S641.24 746 512 746 278 641.24 278 512s104.77-234 234-234m0 72c-89.47 0-162 72.53-162 162s72.53 162 162 162 162-72.53 162-162-72.53-162-162-162M206 476c-1.64 15.85-2.46 27.84-2.46 36 0 8.15.82 20.16 2.46 36H80a16 16 0 01-16-16v-40a16 16 0 0116-16zm738 0a16 16 0 0116 16v40a16 16 0 01-16 16H818c1.64-15.85 2.46-27.84 2.46-36 0-8.15-.82-20.16-2.46-36zM814.06 180.65l28.29 28.29a16 16 0 010 22.63l-89.1 89.09c-10.04-12.37-17.95-21.43-23.71-27.2-5.77-5.76-14.84-13.67-27.2-23.71l89.1-89.1a16 16 0 0122.62 0m-581.5 0l89.1 89.1c-12.37 10.04-21.43 17.95-27.2 23.71-5.76 5.77-13.67 14.84-23.71 27.2l-89.1-89.1a16 16 0 010-22.62l28.29-28.29a16 16 0 0122.62 0M532 64a16 16 0 0116 16v126c-15.85-1.64-27.84-2.46-36-2.46-8.15 0-20.16.82-36 2.46V80a16 16 0 0116-16z","team":"M824.2 699.9a301.55 301.55 0 00-86.4-60.4C783.1 602.8 812 546.8 812 484c0-110.8-92.4-201.7-203.2-200-109.1 1.7-197 90.6-197 200 0 62.8 29 118.8 74.2 155.5a300.95 300.95 0 00-86.4 60.4C345 754.6 314 826.8 312 903.8a8 8 0 008 8.2h56c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5A226.62 226.62 0 01612 684c60.9 0 118.2 23.7 161.3 66.8C814.5 792 838 846.3 840 904.3c.1 4.3 3.7 7.7 8 7.7h56a8 8 0 008-8.2c-2-77-33-149.2-87.8-203.9zM612 612c-34.2 0-66.4-13.3-90.5-37.5a126.86 126.86 0 01-37.5-91.8c.3-32.8 13.4-64.5 36.3-88 24-24.6 56.1-38.3 90.4-38.7 33.9-.3 66.8 12.9 91 36.6 24.8 24.3 38.4 56.8 38.4 91.4 0 34.2-13.3 66.3-37.5 90.5A127.3 127.3 0 01612 612zM361.5 510.4c-.9-8.7-1.4-17.5-1.4-26.4 0-15.9 1.5-31.4 4.3-46.5.7-3.6-1.2-7.3-4.5-8.8-13.6-6.1-26.1-14.5-36.9-25.1a127.54 127.54 0 01-38.7-95.4c.9-32.1 13.8-62.6 36.3-85.6 24.7-25.3 57.9-39.1 93.2-38.7 31.9.3 62.7 12.6 86 34.4 7.9 7.4 14.7 15.6 20.4 24.4 2 3.1 5.9 4.4 9.3 3.2 17.6-6.1 36.2-10.4 55.3-12.4 5.6-.6 8.8-6.6 6.3-11.6-32.5-64.3-98.9-108.7-175.7-109.9-110.9-1.7-203.3 89.2-203.3 199.9 0 62.8 28.9 118.8 74.2 155.5-31.8 14.7-61.1 35-86.5 60.4-54.8 54.7-85.8 126.9-87.8 204a8 8 0 008 8.2h56.1c4.3 0 7.9-3.4 8-7.7 1.9-58 25.4-112.3 66.7-153.5 29.4-29.4 65.4-49.8 104.7-59.7 3.9-1 6.5-4.7 6-8.7z","translation":"M140 188h584v164h76V144c0-17.7-14.3-32-32-32H96c-17.7 0-32 14.3-32 32v736c0 17.7 14.3 32 32 32h544v-76H140V188z M414.3 256h-60.6c-3.4 0-6.4 2.2-7.6 5.4L219 629.4c-.3.8-.4 1.7-.4 2.6 0 4.4 3.6 8 8 8h55.1c3.4 0 6.4-2.2 7.6-5.4L322 540h196.2L422 261.4a8.42 8.42 0 00-7.7-5.4zm12.4 228h-85.5L384 360.2 426.7 484zM936 528H800v-93c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v93H592c-13.3 0-24 10.7-24 24v176c0 13.3 10.7 24 24 24h136v152c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V752h136c13.3 0 24-10.7 24-24V552c0-13.3-10.7-24-24-24zM728 680h-88v-80h88v80zm160 0h-88v-80h88v80z","user":"M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z"};}
+
+renderVals(){
+const p=this.props||{},s=this.state||{};
+const zh=p.lang==='zh';
+const admin=(p.role??'admin')==='admin';
+const I=this._I();
+const t=zh
+?{menu:'打开导航',bc:'面包屑',search:'搜索',palPh:'搜索页面、站点、后端、用户,或执行操作',hOk:'运行正常',hKong:'Kong 无法连接',hDrift:'配置不一致',docs:'API 文档',langLabel:'语言',theme:'主题',light:'亮色',dark:'暗色',sys:'跟随系统',account:'账户',signOut:'退出登录',close:'关闭菜单',closeMenu:'关闭导航',none:'没有找到',kNav:'选择',kOpen:'进入',kClose:'关闭',recent:'最近访问',actions:'操作',pages:'页面',sites:'站点',upstreams:'后端',users:'用户',domains:'个域名',newSite:'新建站点',regUp:'登记后端',newKey:'创建 API Key',toDark:'切换到暗色主题',toLight:'切换到亮色主题',toLang:'切换语言为 English',overview:'总览',keys:'API Key',audit:'操作日志',sysStatus:'系统状态',plugins:'插件',roleA:'管理员',roleU:'普通用户',disabled:'已停用'}
+:{menu:'Open navigation',bc:'Breadcrumb',search:'Search',palPh:'Search pages, sites, upstreams, users, or run a command',hOk:'Healthy',hKong:'Kong unreachable',hDrift:'Config out of sync',docs:'API docs',langLabel:'Language',theme:'Theme',light:'Light',dark:'Dark',sys:'System',account:'Account',signOut:'Sign out',close:'Close menu',closeMenu:'Close navigation',none:'No results for',kNav:'to navigate',kOpen:'to open',kClose:'to close',recent:'Recent',actions:'Actions',pages:'Pages',sites:'Sites',upstreams:'Upstreams',users:'Users',domains:'domains',newSite:'New site',regUp:'Register upstream',newKey:'Create API key',toDark:'Switch to dark theme',toLight:'Switch to light theme',toLang:'Switch language to 简体中文',overview:'Overview',keys:'API Keys',audit:'Audit Logs',sysStatus:'System Status',plugins:'Plugins',roleA:'Admin',roleU:'User',disabled:'Disabled'};
+const crumbs=String(p.crumbs??t.overview).split(' / ').map((label,i,a)=>({label:label,last:i===a.length-1}));
+const pref=p.modePref??'light';
+const open=s.open||'';
+const tog=(k)=>()=>this.setState({open:open===k?'':k});
+const setM=(m)=>{if(p.onMode)p.onMode(m);};
+const setL=(l)=>{if(p.onLang)p.onLang(l);};
+const mode=(m)=>()=>{this.setState({open:''});setM(m);};
+const lng=(l)=>()=>{this.setState({open:''});setL(l);};
+const palOpen=s.pal??(p.palette==='open');
+const q=s.q??'';
+const ql=q.trim().toLowerCase();
+const closePal=()=>this.setState({pal:false,q:'',sel:0});
+const hit=(xs)=>!ql||xs.some((x)=>String(x).toLowerCase().includes(ql));
+const link=(label,sub,href,ic,kw)=>hit([label,sub].concat(kw||[]))?{link:true,label:label,sub:sub,href:href,ic:ic}:null;
+const act=(label,ic,run,kw)=>hit([label].concat(kw||[]))?{act:true,label:label,sub:'',ic:ic,run:run}:null;
+const L=[];
+const grp=(label,rows)=>{const r=rows.filter(Boolean);if(r.length){L.push({g:true,label:label});r.forEach((x)=>L.push(x));}};
+const dark=pref==='dark';
+const sites=[
+link('Marketing site','www.example.com · example.com','SiteOverview.dc.html',I.global,['mkt-web']),
+link('Order API','api.example.com','SiteOverview.dc.html',I.global,['orders-01']),
+link('Customer portals','acme.portal.example.net · 1,248 '+t.domains,'SiteOverview.dc.html',I.global,['crm-4412','portal'])];
+const ups=[link('order-api','backend:8080','Upstreams.dc.html',I.cloudServer),link('billing','10.0.3.12:9000 · 10.0.3.13:9000','Upstreams.dc.html',I.cloudServer)];
+const actions=[
+link(t.newSite,'','NewSite.dc.html',I.plus,['create','site','新建']),
+admin?link(t.regUp,'','Upstreams.dc.html',I.plus,['create','upstream','登记']):null,
+link(t.newKey,'','ApiKeys.dc.html',I.key,['create','key','创建']),
+act(dark?t.toLight:t.toDark,I.bulb,()=>{closePal();setM(dark?'light':'dark');},['theme','dark','light','主题']),
+act(t.toLang,I.translation,()=>{closePal();setL(zh?'en':'zh');},['language','语言','english','中文']),
+link(t.signOut,'','Login.dc.html',I.logout,['logout','exit','退出'])];
+if(!ql){
+grp(t.recent,[sites[2],admin?link(t.audit,t.pages,'AuditLogs.dc.html',I.audit):null,ups[0]]);
+grp(t.actions,actions);
+}else{
+grp(t.pages,[link(t.overview,'','Main.dc.html',I.dashboard),link(t.sites,'','Sites.dc.html',I.global),link(t.upstreams,'','Upstreams.dc.html',I.cloudServer),link(t.keys,'','ApiKeys.dc.html',I.key)].concat(admin?[link(t.users,'','Users.dc.html',I.team),link(t.audit,'','AuditLogs.dc.html',I.audit),link(t.plugins,'','Plugins.dc.html',I.build),link(t.sysStatus,'','SystemStatus.dc.html',I.monitor)]:[]));
+grp(t.sites,sites);
+grp(t.upstreams,ups);
+if(admin){grp(t.users,[link('admin',t.roleA,'UserDetail.dc.html',I.user),link('alice',t.roleU,'UserDetail.dc.html',I.user),link('bob',t.roleU+' · '+t.disabled,'UserDetail.dc.html',I.user)]);}
+grp(t.actions,actions);
+}
+const rows=L.filter((x)=>!x.g);
+const sel=Math.max(0,Math.min(s.sel||0,rows.length-1));
+L.forEach((x)=>{x.g=!!x.g;x.link=!!x.link;x.act=!!x.act;x.sel=false;});
+rows.forEach((x,i)=>{x.sel=i===sel;});
+const onKey=(e)=>{
+if(e.key==='ArrowDown'){e.preventDefault();this.setState({sel:Math.min(rows.length-1,sel+1)});}
+else if(e.key==='ArrowUp'){e.preventDefault();this.setState({sel:Math.max(0,sel-1)});}
+else if(e.key==='Escape'){closePal();}
+else if(e.key==='Enter'){e.preventDefault();const box=e.currentTarget.closest('.pal');const el=box?box.querySelector('[data-sel="true"]'):null;if(el)el.click();}
+};
+const mac=typeof navigator!=='undefined'&&/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'');
+const user=admin?'admin':'alice';
+return {I:I,t:t,crumbs:crumbs,role:p.role??'admin',lang:p.lang??'en',active:p.active??'overview',health:p.health??'ok',pref:pref,yes:true,
+kbd:mac?'⌘K':'Ctrl K',langName:zh?'简体中文':'English',isEn:!zh,isZh:zh,isLight:pref==='light',isDark:pref==='dark',isSystem:pref==='system',
+langOpen:open==='lang',themeOpen:open==='theme',userOpen:open==='user',anyOpen:open!=='',closeAll:()=>this.setState({open:''}),
+togLang:tog('lang'),togTheme:tog('theme'),togUser:tog('user'),pickEn:lng('en'),pickZh:lng('zh'),pickLight:mode('light'),pickDark:mode('dark'),pickSystem:mode('system'),
+user:user,initial:user.charAt(0),roleName:admin?t.roleA:t.roleU,
+navOpen:s.nav??(p.palette==='nav'),openNav:()=>this.setState({nav:true}),closeNav:()=>this.setState({nav:false}),
+palOpen:palOpen,openPal:()=>{this.setState({pal:true,q:'',sel:0,open:''});setTimeout(()=>{const el=document.querySelector('.pal-in input');if(el)el.focus();},40);},closePal:closePal,
+q:q,onQ:(e)=>this.setState({q:e.target.value,sel:0}),onKey:onKey,items:L,noResults:rows.length===0};
+}
+}
+</script>
+</body>
+</html>

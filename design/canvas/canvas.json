@@ -1,0 +1,1673 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T09:17:29Z"
+ },
+ "title": "Fairyland Gateway 管理前端设计",
+ "launch": {
+  "view": "canvas",
+  "page": "colors"
+ },
+ "pages": [
+  {
+   "id": "colors",
+   "name": "1 Color schemes"
+  },
+  {
+   "id": "spec",
+   "name": "2 Design spec"
+  },
+  {
+   "id": "app",
+   "name": "3 Pages · EN light"
+  },
+  {
+   "id": "states",
+   "name": "4 Loading · empty · error"
+  },
+  {
+   "id": "flows",
+   "name": "5 Dialogs and flow states"
+  },
+  {
+   "id": "dark",
+   "name": "6 Dark"
+  },
+  {
+   "id": "zh",
+   "name": "7 简体中文"
+  },
+  {
+   "id": "narrow",
+   "name": "8 Narrow 768 · 390"
+  },
+  {
+   "id": "parts",
+   "name": "9 Shared parts"
+  }
+ ],
+ "boards": {
+  "A-Evergreen-palette.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1280,
+   "h": 2240,
+   "title": "A · Evergreen · palette and tokens"
+  },
+  "A-Evergreen-overview-light.dc.html": {
+   "x": 1360,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "A · Overview · light",
+   "expand": "fill"
+  },
+  "A-Evergreen-overview-dark.dc.html": {
+   "x": 2880,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "A · Overview · dark",
+   "expand": "fill"
+  },
+  "A-Evergreen-domains-light.dc.html": {
+   "x": 4400,
+   "y": 300,
+   "w": 1440,
+   "h": 920,
+   "title": "A · Domains & certificates · light",
+   "expand": "fill"
+  },
+  "A-Evergreen-domains-dark.dc.html": {
+   "x": 5920,
+   "y": 300,
+   "w": 1440,
+   "h": 920,
+   "title": "A · Domains & certificates · dark",
+   "expand": "fill"
+  },
+  "Palette.dc.html": {
+   "x": 0,
+   "y": 2960,
+   "w": 1280,
+   "h": 2240,
+   "title": "B · Iris · palette and tokens"
+  },
+  "B-Iris-overview-light.dc.html": {
+   "x": 1360,
+   "y": 2960,
+   "w": 1440,
+   "h": 1250,
+   "title": "B · Overview · light",
+   "expand": "fill"
+  },
+  "B-Iris-overview-dark.dc.html": {
+   "x": 2880,
+   "y": 2960,
+   "w": 1440,
+   "h": 1250,
+   "title": "B · Overview · dark",
+   "expand": "fill"
+  },
+  "B-Iris-domains-light.dc.html": {
+   "x": 4400,
+   "y": 2960,
+   "w": 1440,
+   "h": 920,
+   "title": "B · Domains & certificates · light",
+   "expand": "fill"
+  },
+  "B-Iris-domains-dark.dc.html": {
+   "x": 5920,
+   "y": 2960,
+   "w": 1440,
+   "h": 920,
+   "title": "B · Domains & certificates · dark",
+   "expand": "fill"
+  },
+  "C-Graphite-palette.dc.html": {
+   "x": 0,
+   "y": 5620,
+   "w": 1280,
+   "h": 2240,
+   "title": "C · Graphite · palette and tokens"
+  },
+  "C-Graphite-overview-light.dc.html": {
+   "x": 1360,
+   "y": 5620,
+   "w": 1440,
+   "h": 1250,
+   "title": "C · Overview · light",
+   "expand": "fill"
+  },
+  "C-Graphite-overview-dark.dc.html": {
+   "x": 2880,
+   "y": 5620,
+   "w": 1440,
+   "h": 1250,
+   "title": "C · Overview · dark",
+   "expand": "fill"
+  },
+  "C-Graphite-domains-light.dc.html": {
+   "x": 4400,
+   "y": 5620,
+   "w": 1440,
+   "h": 920,
+   "title": "C · Domains & certificates · light",
+   "expand": "fill"
+  },
+  "C-Graphite-domains-dark.dc.html": {
+   "x": 5920,
+   "y": 5620,
+   "w": 1440,
+   "h": 920,
+   "title": "C · Domains & certificates · dark",
+   "expand": "fill"
+  },
+  "SpecFoundations.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 1400,
+   "title": "Spec · Foundations",
+   "page": "spec"
+  },
+  "SpecStatus.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 1640,
+   "title": "Spec · Status tags",
+   "page": "spec"
+  },
+  "SpecPatterns.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 1560,
+   "title": "Spec · Tables, forms, states",
+   "page": "spec"
+  },
+  "SpecNotes.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 2720,
+   "title": "Spec · Annotations",
+   "page": "spec"
+  },
+  "Login.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 2300,
+   "w": 1440,
+   "h": 1250,
+   "title": "Overview",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Overview-user.dc.html": {
+   "x": 1520,
+   "y": 2300,
+   "w": 1440,
+   "h": 1250,
+   "title": "Overview · USER role",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Overview-search.dc.html": {
+   "x": 3040,
+   "y": 2300,
+   "w": 1440,
+   "h": 1250,
+   "title": "Global search (command palette)",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Sites.dc.html": {
+   "x": 0,
+   "y": 3970,
+   "w": 1440,
+   "h": 640,
+   "title": "Sites",
+   "page": "app",
+   "expand": "fill"
+  },
+  "NewSite.dc.html": {
+   "x": 1520,
+   "y": 3970,
+   "w": 1440,
+   "h": 1840,
+   "title": "New site",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteOverview.dc.html": {
+   "x": 0,
+   "y": 6230,
+   "w": 1440,
+   "h": 1040,
+   "title": "Site · Overview",
+   "page": "app",
+   "expand": "fill"
+  },
+  "SiteDomains.dc.html": {
+   "x": 1520,
+   "y": 6230,
+   "w": 1440,
+   "h": 920,
+   "title": "Site · Domains & certificates",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteRules.dc.html": {
+   "x": 3040,
+   "y": 6230,
+   "w": 1440,
+   "h": 1560,
+   "title": "Site · Rules & access control",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteReleases.dc.html": {
+   "x": 4560,
+   "y": 6230,
+   "w": 1440,
+   "h": 960,
+   "title": "Site · Releases",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteKeys.dc.html": {
+   "x": 6080,
+   "y": 6230,
+   "w": 1440,
+   "h": 860,
+   "title": "Site · Access keys",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SiteSettings.dc.html": {
+   "x": 7600,
+   "y": 6230,
+   "w": 1440,
+   "h": 1000,
+   "title": "Site · Settings",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Upstreams.dc.html": {
+   "x": 0,
+   "y": 8210,
+   "w": 1440,
+   "h": 640,
+   "title": "Upstreams",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Upstreams-user.dc.html": {
+   "x": 1520,
+   "y": 8210,
+   "w": 1440,
+   "h": 640,
+   "title": "Upstreams · USER role (read-only)",
+   "page": "app",
+   "expand": "fill"
+  },
+  "ApiKeys.dc.html": {
+   "x": 3040,
+   "y": 8210,
+   "w": 1440,
+   "h": 720,
+   "title": "My API keys",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Users.dc.html": {
+   "x": 0,
+   "y": 9350,
+   "w": 1440,
+   "h": 620,
+   "title": "Users",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UserDetail.dc.html": {
+   "x": 1520,
+   "y": 9350,
+   "w": 1440,
+   "h": 1040,
+   "title": "User detail",
+   "page": "app",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AuditLogs.dc.html": {
+   "x": 3040,
+   "y": 9350,
+   "w": 1440,
+   "h": 1000,
+   "title": "Audit logs",
+   "page": "app",
+   "expand": "fill"
+  },
+  "SystemStatus.dc.html": {
+   "x": 4560,
+   "y": 9350,
+   "w": 1440,
+   "h": 860,
+   "title": "System status",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Plugins.dc.html": {
+   "x": 6080,
+   "y": 9350,
+   "w": 1440,
+   "h": 640,
+   "title": "Plugins (placeholder)",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Status.dc.html": {
+   "x": 0,
+   "y": 10810,
+   "w": 1440,
+   "h": 620,
+   "title": "Not found / No access",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Status-403.dc.html": {
+   "x": 1520,
+   "y": 10810,
+   "w": 1440,
+   "h": 620,
+   "title": "No access (USER opens an admin page)",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Login-expired.dc.html": {
+   "x": 3040,
+   "y": 10810,
+   "w": 1440,
+   "h": 860,
+   "title": "Session expired → back to sign in",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Rules-kong-rollback.dc.html": {
+   "x": 4560,
+   "y": 10810,
+   "w": 1440,
+   "h": 1560,
+   "title": "Change failed: Kong did not respond, rolled back",
+   "page": "app",
+   "expand": "fill"
+  },
+  "Overview-loading.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1280,
+   "h": 860,
+   "title": "Overview · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Overview-empty.dc.html": {
+   "x": 1360,
+   "y": 300,
+   "w": 1280,
+   "h": 860,
+   "title": "Overview · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Overview-error.dc.html": {
+   "x": 2720,
+   "y": 300,
+   "w": 1280,
+   "h": 860,
+   "title": "Overview · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Sites-loading.dc.html": {
+   "x": 0,
+   "y": 1280,
+   "w": 1280,
+   "h": 640,
+   "title": "Sites · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Sites-empty.dc.html": {
+   "x": 1360,
+   "y": 1280,
+   "w": 1280,
+   "h": 640,
+   "title": "Sites · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Sites-error.dc.html": {
+   "x": 2720,
+   "y": 1280,
+   "w": 1280,
+   "h": 640,
+   "title": "Sites · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-overview-loading.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1280,
+   "h": 700,
+   "title": "Site overview · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-overview-empty.dc.html": {
+   "x": 1360,
+   "y": 2040,
+   "w": 1280,
+   "h": 700,
+   "title": "Site overview · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-overview-error.dc.html": {
+   "x": 2720,
+   "y": 2040,
+   "w": 1280,
+   "h": 700,
+   "title": "Site overview · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-domains-loading.dc.html": {
+   "x": 0,
+   "y": 2860,
+   "w": 1280,
+   "h": 760,
+   "title": "Domains & certificates · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-domains-empty.dc.html": {
+   "x": 1360,
+   "y": 2860,
+   "w": 1280,
+   "h": 760,
+   "title": "Domains & certificates · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-domains-error.dc.html": {
+   "x": 2720,
+   "y": 2860,
+   "w": 1280,
+   "h": 760,
+   "title": "Domains & certificates · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-rules-loading.dc.html": {
+   "x": 0,
+   "y": 3740,
+   "w": 1280,
+   "h": 760,
+   "title": "Rules & access control · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-rules-empty.dc.html": {
+   "x": 1360,
+   "y": 3740,
+   "w": 1280,
+   "h": 760,
+   "title": "Rules & access control · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-rules-error.dc.html": {
+   "x": 2720,
+   "y": 3740,
+   "w": 1280,
+   "h": 760,
+   "title": "Rules & access control · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-releases-loading.dc.html": {
+   "x": 0,
+   "y": 4620,
+   "w": 1280,
+   "h": 760,
+   "title": "Releases · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-releases-empty.dc.html": {
+   "x": 1360,
+   "y": 4620,
+   "w": 1280,
+   "h": 760,
+   "title": "Releases · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-releases-error.dc.html": {
+   "x": 2720,
+   "y": 4620,
+   "w": 1280,
+   "h": 760,
+   "title": "Releases · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-keys-loading.dc.html": {
+   "x": 0,
+   "y": 5500,
+   "w": 1280,
+   "h": 700,
+   "title": "Access keys · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-keys-empty.dc.html": {
+   "x": 1360,
+   "y": 5500,
+   "w": 1280,
+   "h": 700,
+   "title": "Access keys · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-keys-error.dc.html": {
+   "x": 2720,
+   "y": 5500,
+   "w": 1280,
+   "h": 700,
+   "title": "Access keys · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-settings-loading.dc.html": {
+   "x": 0,
+   "y": 6320,
+   "w": 1280,
+   "h": 700,
+   "title": "Site settings · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-settings-empty.dc.html": {
+   "x": 1360,
+   "y": 6320,
+   "w": 1280,
+   "h": 700,
+   "title": "Site settings · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Site-settings-error.dc.html": {
+   "x": 2720,
+   "y": 6320,
+   "w": 1280,
+   "h": 700,
+   "title": "Site settings · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Upstreams-loading.dc.html": {
+   "x": 0,
+   "y": 7140,
+   "w": 1280,
+   "h": 640,
+   "title": "Upstreams · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Upstreams-empty.dc.html": {
+   "x": 1360,
+   "y": 7140,
+   "w": 1280,
+   "h": 640,
+   "title": "Upstreams · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Upstreams-error.dc.html": {
+   "x": 2720,
+   "y": 7140,
+   "w": 1280,
+   "h": 640,
+   "title": "Upstreams · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Api-keys-loading.dc.html": {
+   "x": 0,
+   "y": 7900,
+   "w": 1280,
+   "h": 640,
+   "title": "API keys · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Api-keys-empty.dc.html": {
+   "x": 1360,
+   "y": 7900,
+   "w": 1280,
+   "h": 640,
+   "title": "API keys · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Api-keys-error.dc.html": {
+   "x": 2720,
+   "y": 7900,
+   "w": 1280,
+   "h": 640,
+   "title": "API keys · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Users-loading.dc.html": {
+   "x": 0,
+   "y": 8660,
+   "w": 1280,
+   "h": 640,
+   "title": "Users · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Users-empty.dc.html": {
+   "x": 1360,
+   "y": 8660,
+   "w": 1280,
+   "h": 640,
+   "title": "Users · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Users-error.dc.html": {
+   "x": 2720,
+   "y": 8660,
+   "w": 1280,
+   "h": 640,
+   "title": "Users · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "User-detail-loading.dc.html": {
+   "x": 0,
+   "y": 9420,
+   "w": 1280,
+   "h": 700,
+   "title": "User detail · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "User-detail-empty.dc.html": {
+   "x": 1360,
+   "y": 9420,
+   "w": 1280,
+   "h": 700,
+   "title": "User detail · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "User-detail-error.dc.html": {
+   "x": 2720,
+   "y": 9420,
+   "w": 1280,
+   "h": 700,
+   "title": "User detail · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Audit-logs-loading.dc.html": {
+   "x": 0,
+   "y": 10240,
+   "w": 1280,
+   "h": 640,
+   "title": "Audit logs · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Audit-logs-empty.dc.html": {
+   "x": 1360,
+   "y": 10240,
+   "w": 1280,
+   "h": 640,
+   "title": "Audit logs · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Audit-logs-error.dc.html": {
+   "x": 2720,
+   "y": 10240,
+   "w": 1280,
+   "h": 640,
+   "title": "Audit logs · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "System-status-loading.dc.html": {
+   "x": 0,
+   "y": 11000,
+   "w": 1280,
+   "h": 640,
+   "title": "System status · loading",
+   "page": "states",
+   "expand": "fill"
+  },
+  "System-status-empty.dc.html": {
+   "x": 1360,
+   "y": 11000,
+   "w": 1280,
+   "h": 640,
+   "title": "System status · empty",
+   "page": "states",
+   "expand": "fill"
+  },
+  "System-status-error.dc.html": {
+   "x": 2720,
+   "y": 11000,
+   "w": 1280,
+   "h": 640,
+   "title": "System status · error",
+   "page": "states",
+   "expand": "fill"
+  },
+  "Login-bad-key.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in · key rejected",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Login-offline.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in · gateway unreachable",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Login-busy.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in · signing in",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "New-site-invalid.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 1840,
+   "title": "New site · validation errors",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "New-site-conflict.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 1840,
+   "title": "New site · conflict from the gateway",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Domains-add.dc.html": {
+   "x": 0,
+   "y": 2560,
+   "w": 1440,
+   "h": 920,
+   "title": "Add domains · paste",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Domains-result.dc.html": {
+   "x": 1520,
+   "y": 2560,
+   "w": 1440,
+   "h": 920,
+   "title": "Add domains · per-line results",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Domains-remove.dc.html": {
+   "x": 3040,
+   "y": 2560,
+   "w": 1440,
+   "h": 920,
+   "title": "Remove domains · confirm",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Domains-move.dc.html": {
+   "x": 4560,
+   "y": 2560,
+   "w": 1440,
+   "h": 920,
+   "title": "Move domains · pick a site",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Releases-uploading.dc.html": {
+   "x": 0,
+   "y": 3900,
+   "w": 1440,
+   "h": 960,
+   "title": "Upload · progress",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Releases-new.dc.html": {
+   "x": 1520,
+   "y": 3900,
+   "w": 1440,
+   "h": 960,
+   "title": "Upload · new release is live",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Releases-same.dc.html": {
+   "x": 3040,
+   "y": 3900,
+   "w": 1440,
+   "h": 960,
+   "title": "Upload · same content, nothing published",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Releases-switch.dc.html": {
+   "x": 4560,
+   "y": 3900,
+   "w": 1440,
+   "h": 960,
+   "title": "Switch release · confirm",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Releases-no-rule.dc.html": {
+   "x": 6080,
+   "y": 3900,
+   "w": 1440,
+   "h": 960,
+   "title": "Releases · site has no static rule",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Api-key-create.dc.html": {
+   "x": 0,
+   "y": 5280,
+   "w": 1440,
+   "h": 720,
+   "title": "Create API key",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Api-key-once.dc.html": {
+   "x": 1520,
+   "y": 5280,
+   "w": 1440,
+   "h": 720,
+   "title": "API key · shown once",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Api-key-delete.dc.html": {
+   "x": 3040,
+   "y": 5280,
+   "w": 1440,
+   "h": 720,
+   "title": "Delete API key · confirm",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Access-key-create.dc.html": {
+   "x": 4560,
+   "y": 5280,
+   "w": 1440,
+   "h": 860,
+   "title": "Create access key",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Access-key-once.dc.html": {
+   "x": 6080,
+   "y": 5280,
+   "w": 1440,
+   "h": 860,
+   "title": "Access key · shown once",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Site-delete.dc.html": {
+   "x": 0,
+   "y": 6560,
+   "w": 1440,
+   "h": 1000,
+   "title": "Delete site · type the name",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Rules-leave.dc.html": {
+   "x": 1520,
+   "y": 6560,
+   "w": 1440,
+   "h": 1560,
+   "title": "Rules · leaving with unsaved changes",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Upstream-new.dc.html": {
+   "x": 3040,
+   "y": 6560,
+   "w": 1440,
+   "h": 640,
+   "title": "Register upstream",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "User-new.dc.html": {
+   "x": 4560,
+   "y": 6560,
+   "w": 1440,
+   "h": 620,
+   "title": "New user",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "User-disable.dc.html": {
+   "x": 6080,
+   "y": 6560,
+   "w": 1440,
+   "h": 1040,
+   "title": "Disable user · confirm",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "User-builtin-admin.dc.html": {
+   "x": 7600,
+   "y": 6560,
+   "w": 1440,
+   "h": 1040,
+   "title": "Built-in admin · locked actions",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "System-kong-down.dc.html": {
+   "x": 0,
+   "y": 8540,
+   "w": 1440,
+   "h": 860,
+   "title": "Kong unreachable",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "System-drift-staging.dc.html": {
+   "x": 1520,
+   "y": 8540,
+   "w": 1440,
+   "h": 860,
+   "title": "Config out of sync · staging CA",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "System-issuance-off.dc.html": {
+   "x": 3040,
+   "y": 8540,
+   "w": 1440,
+   "h": 860,
+   "title": "Issuance disabled · admin certificate failed",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Overview-kong-down.dc.html": {
+   "x": 4560,
+   "y": 8540,
+   "w": 1440,
+   "h": 1250,
+   "title": "Top-bar health indicator · Kong unreachable",
+   "page": "flows",
+   "expand": "fill"
+  },
+  "Dark-login.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-overview.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "Overview · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-search.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "Global search · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-sites.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 640,
+   "title": "Sites · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-overview.dc.html": {
+   "x": 0,
+   "y": 1970,
+   "w": 1440,
+   "h": 1040,
+   "title": "Site overview · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-domains.dc.html": {
+   "x": 1520,
+   "y": 1970,
+   "w": 1440,
+   "h": 920,
+   "title": "Domains & certificates · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-rules.dc.html": {
+   "x": 3040,
+   "y": 1970,
+   "w": 1440,
+   "h": 1560,
+   "title": "Rules & access control · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-releases.dc.html": {
+   "x": 4560,
+   "y": 1970,
+   "w": 1440,
+   "h": 960,
+   "title": "Releases · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-keys.dc.html": {
+   "x": 6080,
+   "y": 1970,
+   "w": 1440,
+   "h": 860,
+   "title": "Access keys · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "Dark-site-settings.dc.html": {
+   "x": 7600,
+   "y": 1970,
+   "w": 1440,
+   "h": 1000,
+   "title": "Settings · dark",
+   "page": "dark",
+   "expand": "fill"
+  },
+  "ZH-login.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 860,
+   "title": "登录",
+   "page": "zh",
+   "expand": "fill"
+  },
+  "ZH-overview.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "总览(含导航和顶栏)",
+   "page": "zh",
+   "expand": "fill"
+  },
+  "ZH-new-site.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 1840,
+   "title": "新建站点",
+   "page": "zh",
+   "expand": "fill"
+  },
+  "ZH-site-domains.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 920,
+   "title": "站点详情 · 域名与证书",
+   "page": "zh",
+   "expand": "fill"
+  },
+  "ZH-search.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 1250,
+   "title": "全局搜索",
+   "page": "zh",
+   "expand": "fill"
+  },
+  "N768-overview.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 768,
+   "h": 1960,
+   "title": "Overview · 768",
+   "page": "narrow"
+  },
+  "N768-sites.dc.html": {
+   "x": 848,
+   "y": 300,
+   "w": 768,
+   "h": 700,
+   "title": "Sites · 768",
+   "page": "narrow"
+  },
+  "N768-site-domains.dc.html": {
+   "x": 1696,
+   "y": 300,
+   "w": 768,
+   "h": 1000,
+   "title": "Domains & certificates · 768",
+   "page": "narrow"
+  },
+  "N390-overview.dc.html": {
+   "x": 0,
+   "y": 2680,
+   "w": 390,
+   "h": 2160,
+   "title": "Overview · 390",
+   "page": "narrow"
+  },
+  "N390-menu.dc.html": {
+   "x": 470,
+   "y": 2680,
+   "w": 390,
+   "h": 844,
+   "title": "Menu drawer · 390",
+   "page": "narrow"
+  },
+  "N390-sites.dc.html": {
+   "x": 940,
+   "y": 2680,
+   "w": 390,
+   "h": 900,
+   "title": "Sites · 390 (cards)",
+   "page": "narrow"
+  },
+  "N390-site-domains.dc.html": {
+   "x": 1410,
+   "y": 2680,
+   "w": 390,
+   "h": 1140,
+   "title": "Domains & certificates · 390",
+   "page": "narrow"
+  },
+  "Sider.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 232,
+   "h": 520,
+   "title": "Sidebar",
+   "page": "parts",
+   "is_interactive": true
+  },
+  "Topbar.dc.html": {
+   "x": 312,
+   "y": 300,
+   "w": 1216,
+   "h": 56,
+   "title": "Top bar",
+   "page": "parts",
+   "is_interactive": true
+  },
+  "SiteHeader.dc.html": {
+   "x": 1608,
+   "y": 300,
+   "w": 1168,
+   "h": 140,
+   "title": "Site header",
+   "page": "parts"
+  },
+  "RulesForm.dc.html": {
+   "x": 2856,
+   "y": 300,
+   "w": 1168,
+   "h": 1420,
+   "title": "Rules & access control form",
+   "page": "parts",
+   "is_interactive": true
+  },
+  "KeyOnce.dc.html": {
+   "x": 4104,
+   "y": 300,
+   "w": 568,
+   "h": 560,
+   "title": "Show-once key dialog",
+   "page": "parts",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "A-Evergreen-palette.dc.html",
+  "A-Evergreen-overview-light.dc.html",
+  "A-Evergreen-overview-dark.dc.html",
+  "A-Evergreen-domains-light.dc.html",
+  "A-Evergreen-domains-dark.dc.html",
+  "Palette.dc.html",
+  "B-Iris-overview-light.dc.html",
+  "B-Iris-overview-dark.dc.html",
+  "B-Iris-domains-light.dc.html",
+  "B-Iris-domains-dark.dc.html",
+  "C-Graphite-palette.dc.html",
+  "C-Graphite-overview-light.dc.html",
+  "C-Graphite-overview-dark.dc.html",
+  "C-Graphite-domains-light.dc.html",
+  "C-Graphite-domains-dark.dc.html",
+  "SpecFoundations.dc.html",
+  "SpecStatus.dc.html",
+  "SpecPatterns.dc.html",
+  "SpecNotes.dc.html",
+  "Login.dc.html",
+  "Overview-user.dc.html",
+  "Overview-search.dc.html",
+  "Sites.dc.html",
+  "NewSite.dc.html",
+  "SiteOverview.dc.html",
+  "SiteDomains.dc.html",
+  "SiteRules.dc.html",
+  "SiteReleases.dc.html",
+  "SiteKeys.dc.html",
+  "SiteSettings.dc.html",
+  "Upstreams.dc.html",
+  "Upstreams-user.dc.html",
+  "ApiKeys.dc.html",
+  "Users.dc.html",
+  "UserDetail.dc.html",
+  "AuditLogs.dc.html",
+  "SystemStatus.dc.html",
+  "Plugins.dc.html",
+  "Status.dc.html",
+  "Status-403.dc.html",
+  "Login-expired.dc.html",
+  "Rules-kong-rollback.dc.html",
+  "Overview-loading.dc.html",
+  "Overview-empty.dc.html",
+  "Overview-error.dc.html",
+  "Sites-loading.dc.html",
+  "Sites-empty.dc.html",
+  "Sites-error.dc.html",
+  "Site-overview-loading.dc.html",
+  "Site-overview-empty.dc.html",
+  "Site-overview-error.dc.html",
+  "Site-domains-loading.dc.html",
+  "Site-domains-empty.dc.html",
+  "Site-domains-error.dc.html",
+  "Site-rules-loading.dc.html",
+  "Site-rules-empty.dc.html",
+  "Site-rules-error.dc.html",
+  "Site-releases-loading.dc.html",
+  "Site-releases-empty.dc.html",
+  "Site-releases-error.dc.html",
+  "Site-keys-loading.dc.html",
+  "Site-keys-empty.dc.html",
+  "Site-keys-error.dc.html",
+  "Site-settings-loading.dc.html",
+  "Site-settings-empty.dc.html",
+  "Site-settings-error.dc.html",
+  "Upstreams-loading.dc.html",
+  "Upstreams-empty.dc.html",
+  "Upstreams-error.dc.html",
+  "Api-keys-loading.dc.html",
+  "Api-keys-empty.dc.html",
+  "Api-keys-error.dc.html",
+  "Users-loading.dc.html",
+  "Users-empty.dc.html",
+  "Users-error.dc.html",
+  "User-detail-loading.dc.html",
+  "User-detail-empty.dc.html",
+  "User-detail-error.dc.html",
+  "Audit-logs-loading.dc.html",
+  "Audit-logs-empty.dc.html",
+  "Audit-logs-error.dc.html",
+  "System-status-loading.dc.html",
+  "System-status-empty.dc.html",
+  "System-status-error.dc.html",
+  "Login-bad-key.dc.html",
+  "Login-offline.dc.html",
+  "Login-busy.dc.html",
+  "New-site-invalid.dc.html",
+  "New-site-conflict.dc.html",
+  "Domains-add.dc.html",
+  "Domains-result.dc.html",
+  "Domains-remove.dc.html",
+  "Domains-move.dc.html",
+  "Releases-uploading.dc.html",
+  "Releases-new.dc.html",
+  "Releases-same.dc.html",
+  "Releases-switch.dc.html",
+  "Releases-no-rule.dc.html",
+  "Api-key-create.dc.html",
+  "Api-key-once.dc.html",
+  "Api-key-delete.dc.html",
+  "Access-key-create.dc.html",
+  "Access-key-once.dc.html",
+  "Site-delete.dc.html",
+  "Rules-leave.dc.html",
+  "Upstream-new.dc.html",
+  "User-new.dc.html",
+  "User-disable.dc.html",
+  "User-builtin-admin.dc.html",
+  "System-kong-down.dc.html",
+  "System-drift-staging.dc.html",
+  "System-issuance-off.dc.html",
+  "Overview-kong-down.dc.html",
+  "Dark-login.dc.html",
+  "Dark-overview.dc.html",
+  "Dark-search.dc.html",
+  "Dark-sites.dc.html",
+  "Dark-site-overview.dc.html",
+  "Dark-site-domains.dc.html",
+  "Dark-site-rules.dc.html",
+  "Dark-site-releases.dc.html",
+  "Dark-site-keys.dc.html",
+  "Dark-site-settings.dc.html",
+  "ZH-login.dc.html",
+  "ZH-overview.dc.html",
+  "ZH-new-site.dc.html",
+  "ZH-site-domains.dc.html",
+  "ZH-search.dc.html",
+  "N768-overview.dc.html",
+  "N768-sites.dc.html",
+  "N768-site-domains.dc.html",
+  "N390-overview.dc.html",
+  "N390-menu.dc.html",
+  "N390-sites.dc.html",
+  "N390-site-domains.dc.html",
+  "Sider.dc.html",
+  "Topbar.dc.html",
+  "SiteHeader.dc.html",
+  "RulesForm.dc.html",
+  "KeyOnce.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": 40,
+   "text": "A · Evergreen — the legacy ink green",
+   "kind": "title1",
+   "maxW": 7360
+  },
+  "s2": {
+   "x": -460,
+   "y": 300,
+   "w": 380,
+   "text": "Recommendation: B · Iris.\n\nIts violet shares a hue with none of the four status colours, so a primary button can never be read as “Active”, “Pending” or “Failed”. Evergreen keeps the old look but puts two greens side by side. Graphite makes status the only colour on screen, at the cost of brand and of link/Pending sharing blue.\n\nEvery page is drawn in Iris. To switch, replace the first two variable blocks in gw.css (or the ConfigProvider theme) with the JSON on the scheme you pick.",
+   "size": "s",
+   "fill": "purple"
+  },
+  "t3": {
+   "x": 0,
+   "y": 2700,
+   "text": "B · Iris — recommended",
+   "kind": "title1",
+   "maxW": 7360
+  },
+  "t4": {
+   "x": 0,
+   "y": 5360,
+   "text": "C · Graphite — neutral primary",
+   "kind": "title1",
+   "maxW": 7360
+  },
+  "t5": {
+   "x": 0,
+   "y": 40,
+   "text": "Design spec",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "spec"
+  },
+  "t6": {
+   "x": 0,
+   "y": 40,
+   "text": "Sign in",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "app"
+  },
+  "s7": {
+   "x": -460,
+   "y": 300,
+   "w": 380,
+   "text": "Prototype flows — press Play on a board.\n\n1 Sign in: type a key such as gwk_demo12345 and press Sign in. Anything else shows the error.\n2 New site: press Create site, fix the name and the domain lines, press again to meet the gateway conflict, remove www.example.com, create.\n3 Add domains: Domains & certificates → Add domains → submit. Results come back line by line.",
+   "size": "s",
+   "fill": "blue",
+   "page": "app"
+  },
+  "s8": {
+   "x": -460,
+   "y": 840,
+   "w": 380,
+   "text": "4 Publish and roll back: Releases → click the upload area → release #8 goes live → “Switch to this release” on #7.\n5 Show-once key: API Keys → Create API key (also Access keys on a site). The dialog closes only with “I’ve saved it”.\n6 Certificate retry: Domains & certificates → Retry on a failed row. The button then shows when it is available again.",
+   "size": "s",
+   "fill": "blue",
+   "page": "app"
+  },
+  "s9": {
+   "x": -460,
+   "y": 1380,
+   "w": 380,
+   "text": "7 Delete site: Site → Settings → Delete site → type Customer portals.\n8 Global search: click Search in the top bar, type “port” or “key”, use ↑ ↓ ↵.\n9 Language and theme: the globe and sun buttons in the top bar. The page stays where it is.",
+   "size": "s",
+   "fill": "blue",
+   "page": "app"
+  },
+  "t10": {
+   "x": 0,
+   "y": 2040,
+   "text": "Overview",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "app"
+  },
+  "t11": {
+   "x": 0,
+   "y": 3710,
+   "text": "Sites",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "app"
+  },
+  "t12": {
+   "x": 0,
+   "y": 5970,
+   "text": "Site detail",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "app"
+  },
+  "t13": {
+   "x": 0,
+   "y": 7950,
+   "text": "Upstreams and API keys",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "app"
+  },
+  "t14": {
+   "x": 0,
+   "y": 9090,
+   "text": "Administration (admin only)",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "app"
+  },
+  "t15": {
+   "x": 0,
+   "y": 10550,
+   "text": "Global states",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "app"
+  },
+  "t16": {
+   "x": 0,
+   "y": 40,
+   "text": "Loading · empty · error, at 1280 wide",
+   "kind": "title1",
+   "maxW": 4000,
+   "page": "states"
+  },
+  "t17": {
+   "x": 0,
+   "y": 40,
+   "text": "Sign in and new site",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "flows"
+  },
+  "t18": {
+   "x": 0,
+   "y": 2300,
+   "text": "Domains",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "flows"
+  },
+  "t19": {
+   "x": 0,
+   "y": 3640,
+   "text": "Releases",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "flows"
+  },
+  "t20": {
+   "x": 0,
+   "y": 5020,
+   "text": "Keys",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "flows"
+  },
+  "t21": {
+   "x": 0,
+   "y": 6300,
+   "text": "Site, upstream and users",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "flows"
+  },
+  "t22": {
+   "x": 0,
+   "y": 8280,
+   "text": "System problems",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "flows"
+  },
+  "t23": {
+   "x": 0,
+   "y": 40,
+   "text": "Dark theme",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "dark"
+  },
+  "t24": {
+   "x": 0,
+   "y": 1710,
+   "text": "Site detail · dark",
+   "kind": "title1",
+   "maxW": 9040,
+   "page": "dark"
+  },
+  "t25": {
+   "x": 0,
+   "y": 40,
+   "text": "简体中文",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "zh"
+  },
+  "t26": {
+   "x": 0,
+   "y": 40,
+   "text": "768 wide",
+   "kind": "title1",
+   "maxW": 2464,
+   "page": "narrow"
+  },
+  "t27": {
+   "x": 0,
+   "y": 2420,
+   "text": "390 wide",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "narrow"
+  },
+  "t28": {
+   "x": 0,
+   "y": 40,
+   "text": "Shared parts",
+   "kind": "title1",
+   "maxW": 4672,
+   "page": "parts"
+  }
+ },
+ "designSystems": []
+}

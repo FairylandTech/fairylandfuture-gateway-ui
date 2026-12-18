@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New site</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="sites" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="{{t.crumbs}}" active="sites" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<div class="ph"><div class="ph-t"><h1 class="h1">{{t.title}}</h1><p class="t2">{{t.desc}}</p></div></div>
+<sc-if value="{{hasAlert}}" hint-placeholder-val="{{false}}"><div class="alert alert-er" role="alert"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg><div class="alert-b"><b>{{alertT}}</b><span>{{alertD}}</span></div></div></sc-if>
+
+<section class="card" aria-label="{{t.basics}}">
+<div class="card-h"><h2 class="h2">{{t.basics}}</h2></div>
+<div class="card-b col">
+<div class="grid2">
+<label class="fi"><span class="lbl"><span class="req" aria-hidden="true">*</span>{{t.name}}</span><input class="inp" value="{{name}}" onChange="{{setName}}" maxlength="100" aria-invalid="{{nameErr}}" aria-required="true" placeholder="Customer portals"><sc-if value="{{nameErr}}" hint-placeholder-val="{{false}}"><span class="errm"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg>{{t.nameReq}}</span></sc-if></label>
+<label class="fi"><span class="lbl">{{t.ext}}<span class="opt">{{t.optional}}</span></span><input class="inp mono" value="{{ext}}" onChange="{{setExt}}" maxlength="100" placeholder="crm-4412"><span class="help">{{t.extH}}</span></label>
+<label class="fi only-admin"><span class="lbl">{{t.owner}}</span><span class="inp sel"><select value="{{owner}}" onChange="{{setOwner}}"><option value="admin">admin</option><option value="alice">alice</option></select><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.down}}"></path></svg></span><span class="help">{{t.ownerH}}</span></label>
+</div>
+<div class="row top g12"><button class="sw" role="switch" aria-checked="{{https}}" onClick="{{togHttps}}" aria-label="{{t.https}}" style="margin-top: 1px"></button><div class="col g4"><span>{{t.https}}</span><span class="help">{{t.httpsH}}</span></div></div>
+</div>
+</section>
+
+<section class="card" aria-label="{{t.domains}}">
+<div class="card-h"><h2 class="h2">{{t.domains}}</h2><span class="t3 num">{{domCount}}</span></div>
+<div class="card-b col" style="gap: 8px">
+<label class="fi"><span class="lbl">{{t.domL}}</span><textarea class="inp" rows="7" value="{{doms}}" onChange="{{setDoms}}" aria-invalid="{{domErr}}" placeholder="app.example.com"></textarea></label>
+<div class="row wrap" style="gap: 4px 16px"><span class="help">{{t.domH}}</span><sc-if value="{{hasDup}}" hint-placeholder-val="{{false}}"><span class="row g4 twn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircle}}"></path></svg>{{dupText}}</span></sc-if><sc-if value="{{hasBad}}" hint-placeholder-val="{{false}}"><span class="row g4 ter"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg>{{badText}}</span></sc-if></div>
+<sc-if value="{{showConflict}}" hint-placeholder-val="{{false}}"><div class="errm"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg><span>{{t.conflict}} <span class="mono">{{conflictList}}</span></span></div></sc-if>
+</div>
+</section>
+
+<dc-import name="RulesForm" preset="blank" lang="{{lang}}" hint-size="100%,900px"></dc-import>
+
+<div class="row wrap end g12" style="padding: 8px 0 24px"><a class="btn btn-d" href="Sites.dc.html">{{t.cancel}}</a><sc-if value="{{canGo}}" hint-placeholder-val="{{false}}"><a class="btn btn-p" href="SiteOverview.dc.html">{{t.create}}</a></sc-if><sc-if value="{{cantGo}}" hint-placeholder-val="{{true}}"><button class="btn btn-p" onClick="{{submit}}">{{t.create}}</button></sc-if></div>
+</main>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"lang":{"editor":"enum","options":["en","zh"],"default":"en","section":"Theme"},"role":{"editor":"enum","options":["admin","user"],"default":"admin","section":"State"},"stage":{"editor":"enum","options":["","client","server"],"default":"","section":"State"},"$preview":{"width":1440,"height":1840}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"closeCircle":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","down":"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z","exclamationCircle":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M464 688a48 48 0 1096 0 48 48 0 10-96 0zm24-112h48c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8z"};}
+renderVals(){
+const b=this._b(),s=this.state||{},p=this.props||{};
+const stage=p.stage??'';
+const t=b.zh
+?{crumbs:'站点 / 新建站点',title:'新建站点',desc:'一个站点是一组域名加一组规则。创建后仍然可以修改全部内容。',basics:'基本信息',name:'名称',nameReq:'请填写站点名称。',ext:'外部标识',optional:'(可选)',extH:'用来对应调用方自己系统里的编号,最长 100 个字符。',owner:'所有者',ownerH:'只有管理员可以把站点指定给其他用户。',https:'有证书后把 HTTP 跳转到 HTTPS',httpsH:'域名的证书签发之前,仍然通过 HTTP 提供访问。',domains:'域名',domL:'域名,一行一个',domH:'支持直接粘贴。单个站点最多 1,000 个。',count:(n)=>n+' / 1,000 个域名',dup:(n)=>n+' 行重复,提交时会忽略',bad:(n)=>n+' 行格式不正确',conflict:'以下域名已被其他站点占用:',cancel:'取消',create:'创建站点',a1T:'还有内容需要修正',a1D:'请修正标出的字段后再提交。',a2T:'网关拒绝了这次创建',a2D:'有域名已经绑定到其他站点。请从这里删除,或先到原站点把它移走。'}
+:{crumbs:'Sites / New site',title:'New site',desc:'A site is a set of domains plus a set of rules. Everything here can be changed after the site is created.',basics:'Basics',name:'Name',nameReq:'Enter a name for the site.',ext:'External ref',optional:'(optional)',extH:'Maps the site to an ID in your own system. Up to 100 characters.',owner:'Owner',ownerH:'Only admins can assign a site to another user.',https:'Redirect HTTP to HTTPS once a certificate exists',httpsH:'Until a domain has its certificate, it keeps answering over HTTP.',domains:'Domains',domL:'Domains, one per line',domH:'Paste a list. Up to 1,000 per site.',count:(n)=>n+' / 1,000 domains',dup:(n)=>n+(n===1?' duplicate line, ignored on submit':' duplicate lines, ignored on submit'),bad:(n)=>n+(n===1?' invalid line':' invalid lines'),conflict:'Already used by another site:',cancel:'Cancel',create:'Create site',a1T:'A few things need fixing',a1D:'Correct the highlighted fields, then create the site.',a2T:'The gateway rejected this site',a2D:'A domain is already bound to another site. Remove it here, or move it away from that site first.'};
+const name=s.name??(stage==='server'?'Customer portals':'');
+const doms=s.doms??(stage==='server'?'acme.portal.example.net\nglobex.portal.example.net\nwww.example.com':'acme.portal.example.net\nglobex.portal.example.net\nacme.portal.example.net\nportal example net\nwww.example.com');
+const tried=s.tried??(stage!=='');
+const server=s.server??(stage==='server');
+const re=/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+const taken={'www.example.com':'Marketing site','example.com':'Marketing site','api.example.com':'Order API'};
+const lines=doms.split('\n').map((x)=>x.trim().toLowerCase()).filter(Boolean);
+const seen={};let dupN=0,badN=0;const ok=[],hit=[];
+lines.forEach((d)=>{if(!re.test(d)){badN++;}else if(seen[d]){dupN++;}else{seen[d]=true;ok.push(d);if(taken[d])hit.push(d+' — '+taken[d]);}});
+const valid=name.trim()!==''&&badN===0&&ok.length<=1000;
+const conflict=hit.length>0;
+const showConflict=server&&conflict;
+return Object.assign({},b,{I:this._I(),t:t,name:name,ext:s.ext??'',owner:s.owner??'admin',https:s.https??true,doms:doms,
+setName:(e)=>this.setState({name:e.target.value}),setExt:(e)=>this.setState({ext:e.target.value}),setOwner:(e)=>this.setState({owner:e.target.value}),togHttps:()=>this.setState({https:!(s.https??true)}),setDoms:(e)=>this.setState({doms:e.target.value}),
+nameErr:tried&&name.trim()==='',domErr:(tried&&badN>0)||showConflict,domCount:t.count(ok.length),hasDup:dupN>0,dupText:t.dup(dupN),hasBad:badN>0,badText:t.bad(badN),
+showConflict:showConflict,conflictList:hit.join(', '),
+hasAlert:(tried&&!valid)||showConflict,alertT:showConflict&&valid?t.a2T:t.a1T,alertD:showConflict&&valid?t.a2D:t.a1D,
+canGo:valid&&!conflict,cantGo:!(valid&&!conflict),submit:()=>this.setState(valid?{tried:true,server:true}:{tried:true})});
+}
+}
+</script>
+</body>
+</html>

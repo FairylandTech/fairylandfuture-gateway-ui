@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site · Releases</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="sites" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="Sites / Customer portals / Releases" active="sites" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<dc-import name="SiteHeader" tab="releases" lang="en" hint-size="100%,140px"></dc-import>
+
+<div class="v-normal col">
+<sc-if value="{{noRule}}" hint-placeholder-val="{{false}}">
+<div class="card"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.fileZip}}"></path></svg><div class="empty-t">This site has no static-files rule</div><p>Releases are served by a static-files rule. Add one first, then upload a zip here.</p><a class="btn btn-p" href="SiteRules.dc.html"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Add a static-files rule</a></div></div>
+</sc-if>
+<sc-if value="{{hasRule}}" hint-placeholder-val="{{true}}">
+<section class="card" aria-label="Upload a release">
+<div class="card-h"><h2 class="h2">Publish a new release</h2><span class="t3">zip · up to 200 MB</span></div>
+<div class="card-b col">
+<sc-if value="{{idle}}" hint-placeholder-val="{{true}}">
+<button class="drag" onClick="{{start}}"><svg class="i" viewBox="0 0 1024 1024" aria-hidden="true"><path d="{{I.inbox}}"></path></svg><span style="font-size: 16px">Click or drag a zip file here to upload</span><span class="t3">Zip the <b>contents</b> of your build folder, so that <span class="mono">index.html</span> sits at the root of the zip.</span></button>
+</sc-if>
+<sc-if value="{{uploading}}" hint-placeholder-val="{{false}}">
+<div class="col" style="gap: 8px" role="status"><div class="row"><svg class="i spin" viewBox="0 0 1024 1024" aria-hidden="true"><path d="{{I.loading}}"></path></svg><span class="mono grow">portal-dist.zip</span><span class="t3 num">{{pctText}}</span></div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><i style="width: {{pctCss}}"></i></div><span class="t3">Uploading and unpacking. The new release goes live as soon as this finishes.</span></div>
+</sc-if>
+<sc-if value="{{resNew}}" hint-placeholder-val="{{false}}">
+<div class="alert alert-ok" role="status"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircleFill}}"></path></svg><div class="alert-b"><b>Release #{{liveN}} is live</b><span>portal-dist.zip was published and is now served on all 1,248 domains. To go back, switch to an earlier release below.</span></div><button class="btn btn-d btn-sm" onClick="{{reset}}">Upload another</button></div>
+</sc-if>
+<sc-if value="{{resSame}}" hint-placeholder-val="{{false}}">
+<div class="alert alert-in" role="status"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.infoCircleFill}}"></path></svg><div class="alert-b"><b>Nothing new to publish</b><span>This zip has the same content as release #{{liveN}}, which is already in use. No new release was created.</span></div><button class="btn btn-d btn-sm" onClick="{{reset}}">Upload another</button></div>
+</sc-if>
+</div>
+</section>
+<section class="card" aria-label="Releases">
+<div class="card-h"><h2 class="h2">Releases</h2><span class="t3">The 5 most recent releases are kept</span></div>
+<div class="tbl-x">
+<table class="tbl" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 16%">Release</th><th scope="col" style="width: 12%">Size</th><th scope="col" style="width: 12%">Files</th><th scope="col" style="width: 22%">SHA-256</th><th scope="col" style="width: 18%">Published</th><th scope="col" style="width: 20%"><span class="act" style="margin-right: 0">Actions</span></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<tr><th scope="row"><span class="row g12"><b class="num">#{{r.n}}</b><sc-if value="{{r.live}}" hint-placeholder-val="{{false}}"><span class="tag tag-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{r.I.check}}"></path></svg>In use</span></sc-if></span></th><td><span class="num">{{r.size}}</span></td><td><span class="num">{{r.files}}</span></td><td><span class="row g4"><span class="mono">{{r.sha}}</span><button class="btn btn-t btn-sm btn-ic" aria-label="{{r.copyL}}" title="{{r.copyL}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{r.I.copy}}"></path></svg></button></span></td><td><span class="num nowrap">{{r.at}}</span></td><td><span class="act"><sc-if value="{{r.other}}" hint-placeholder-val="{{true}}"><button class="btn btn-l" onClick="{{r.ask}}">Switch to this release</button></sc-if></span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</sc-if>
+</div>
+
+<div class="v-loading card" aria-busy="true" aria-label="Loading"><div class="sk-rows">
+<div><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+<div><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w30"></span></div>
+<div><span class="sk w20"></span><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+<div><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+<div><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w30"></span></div>
+</div></div>
+
+<div class="v-empty col">
+<section class="card"><div class="card-h"><h2 class="h2">Publish a new release</h2><span class="t3">zip · up to 200 MB</span></div><div class="card-b"><button class="drag" onClick="{{start}}"><svg class="i" viewBox="0 0 1024 1024" aria-hidden="true"><path d="{{I.inbox}}"></path></svg><span style="font-size: 16px">Click or drag a zip file here to upload</span><span class="t3">Zip the <b>contents</b> of your build folder, so that <span class="mono">index.html</span> sits at the root of the zip.</span></button></div></section>
+<div class="card"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.rocket}}"></path></svg><div class="empty-t">No releases yet</div><p>The first zip you upload becomes release #1 and goes live right away.</p></div></div>
+</div>
+
+<div class="v-error card"><div class="result" role="alert">
+<svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg>
+<h2 class="result-t">Couldn’t load releases</h2>
+<p class="result-s">The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs.</p>
+<div class="trace"><span class="sm t3 nowrap">Trace ID</span><code>4bac66ceb4fc4ad8919d96eb2930409b</code><button class="btn btn-t btn-sm btn-ic" aria-label="Copy trace ID"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button></div>
+<div class="result-x"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Retry</button></div>
+</div></div>
+</main>
+</div>
+</div>
+<sc-if value="{{mSwitch}}" hint-placeholder-val="{{false}}">
+<div class="mask"><div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="sw-t">
+<div class="modal-t"><svg class="i twn" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><span id="sw-t">Switch to release #{{target}}?</span></div>
+<div class="modal-b" style="padding-left: 34px"><p>All domains of this site start serving release #{{target}} right away. Release #{{liveN}} stays in the list, so you can switch back.</p></div>
+<div class="modal-f"><button class="btn btn-d" onClick="{{close}}">Cancel</button><button class="btn btn-p" onClick="{{confirm}}">Switch release</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="toast-l"><div class="msg" role="status"><svg class="i tok" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircleFill}}"></path></svg>{{toast}}</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"role":{"editor":"enum","options":["admin","user"],"default":"admin","section":"State"},"view":{"editor":"enum","options":["normal","loading","empty","error"],"default":"normal","section":"State"},"rule":{"editor":"enum","options":["static","none"],"default":"static","section":"State"},"upload":{"editor":"enum","options":["","uploading","new","same"],"default":"","section":"State"},"modal":{"editor":"enum","options":["","switch"],"default":"","section":"State"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"check":"M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z","checkCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm193.5 301.7l-210.6 292a31.8 31.8 0 01-51.7 0L318.5 484.9c-3.8-5.3 0-12.7 6.5-12.7h46.9c10.2 0 19.9 4.9 25.9 13.3l71.2 98.8 157.2-218c6-8.3 15.6-13.3 25.9-13.3H699c6.5 0 10.3 7.4 6.5 12.7z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","copy":"M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z","exclamationCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","fileZip":"M296 392h64v64h-64zm0 190v160h128V582h-64v-62h-64v62zm80 48v64h-32v-64h32zm-16-302h64v64h-64zm-64-64h64v64h-64zm64 192h64v64h-64zm0-256h64v64h-64zm494.6 88.6L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h64v64h64v-64h174v216a42 42 0 0042 42h216v494z","inbox":"M885.2 446.3l-.2-.8-112.2-285.1c-5-16.1-19.9-27.2-36.8-27.2H281.2c-17 0-32.1 11.3-36.9 27.6L139.4 443l-.3.7-.2.8c-1.3 4.9-1.7 9.9-1 14.8-.1 1.6-.2 3.2-.2 4.8V830a60.9 60.9 0 0060.8 60.8h627.2c33.5 0 60.8-27.3 60.9-60.8V464.1c0-1.3 0-2.6-.1-3.7.4-4.9 0-9.6-1.3-14.1zm-295.8-43l-.3 15.7c-.8 44.9-31.8 75.1-77.1 75.1-22.1 0-41.1-7.1-54.8-20.6S436 441.2 435.6 419l-.3-15.7H229.5L309 210h399.2l81.7 193.3H589.4zm-375 76.8h157.3c24.3 57.1 76 90.8 140.4 90.8 33.7 0 65-9.4 90.3-27.2 22.2-15.6 39.5-37.4 50.7-63.6h156.5V814H214.4V480.1z","infoCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm32 664c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V456c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272zm-32-344a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","loading":"M988 548c-19.9 0-36-16.1-36-36 0-59.4-11.6-117-34.6-171.3a440.45 440.45 0 00-94.3-139.9 437.71 437.71 0 00-139.9-94.3C629 83.6 571.4 72 512 72c-19.9 0-36-16.1-36-36s16.1-36 36-36c69.1 0 136.2 13.5 199.3 40.3C772.3 66 827 103 874 150c47 47 83.9 101.8 109.7 162.7 26.7 63.1 40.2 130.2 40.2 199.3.1 19.9-16 36-35.9 36z","plus":"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z","reload":"M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z","rocket":"M864 736c0-111.6-65.4-208-160-252.9V317.3c0-15.1-5.3-29.7-15.1-41.2L536.5 95.4C530.1 87.8 521 84 512 84s-18.1 3.8-24.5 11.4L335.1 276.1a63.97 63.97 0 00-15.1 41.2v165.8C225.4 528 160 624.4 160 736h156.5c-2.3 7.2-3.5 15-3.5 23.8 0 22.1 7.6 43.7 21.4 60.8a97.2 97.2 0 0043.1 30.6c23.1 54 75.6 88.8 134.5 88.8 29.1 0 57.3-8.6 81.4-24.8 23.6-15.8 41.9-37.9 53-64a97 97 0 0043.1-30.5 97.52 97.52 0 0021.4-60.8c0-8.4-1.1-16.4-3.1-23.8H864zM762.3 621.4c9.4 14.6 17 30.3 22.5 46.6H700V558.7a211.6 211.6 0 0162.3 62.7zM388 483.1V318.8l124-147 124 147V668H388V483.1zM239.2 668c5.5-16.3 13.1-32 22.5-46.6 16.3-25.2 37.5-46.5 62.3-62.7V668h-84.8zm388.9 116.2c-5.2 3-11.2 4.2-17.1 3.4l-19.5-2.4-2.8 19.4c-5.4 37.9-38.4 66.5-76.7 66.5-38.3 0-71.3-28.6-76.7-66.5l-2.8-19.5-19.5 2.5a27.7 27.7 0 01-17.1-3.5c-8.7-5-14.1-14.3-14.1-24.4 0-10.6 5.9-19.4 14.6-23.8h231.3c8.8 4.5 14.6 13.3 14.6 23.8-.1 10.2-5.5 19.6-14.2 24.5zM464 400a48 48 0 1096 0 48 48 0 10-96 0z"};}
+componentWillUnmount(){clearInterval(this._iv);clearTimeout(this._tt);}
+renderVals(){
+const b=this._b(),s=this.state||{},p=this.props||{},I=this._I();
+const base=[{n:7,size:'4.2 MB',files:'312',sha:'9f2c…e41a',at:'2026-12-16 10:12'},{n:6,size:'4.1 MB',files:'309',sha:'51ad…7c03',at:'2026-12-09 16:40'},{n:5,size:'4.1 MB',files:'309',sha:'c7e0…19bf',at:'2026-12-02 11:05'},{n:4,size:'3.9 MB',files:'298',sha:'0b84…d2a6',at:'2026-11-20 09:31'},{n:3,size:'3.9 MB',files:'297',sha:'e3f1…8845',at:'2026-11-12 14:18'}];
+const up=s.up??p.upload??'';
+const list=s.list??(up==='new'||up==='same'?[{n:8,size:'4.3 MB',files:'318',sha:'a6d4…2f90',at:'2026-12-18 14:33'}].concat(base.slice(0,4)):base);
+const live=s.live??list[0].n;
+const pct=s.pct??(up==='uploading'?62:0);
+const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const zipN=s.zipN??(up==='new'||up==='same'?8:0);
+const finish=()=>{
+clearInterval(this._iv);
+if(zipN&&zipN===live){this.setState({up:'same',pct:100});return;}
+const n=Math.max.apply(null,list.map((r)=>r.n))+1;
+this.setState({up:'new',pct:100,live:n,zipN:n,list:[{n:n,size:'4.3 MB',files:'318',sha:'a6d4…2f90',at:'2026-12-18 14:33'}].concat(list.slice(0,4))});
+};
+const start=()=>{
+if(reduce){this.setState({up:'uploading',pct:100});this._tt=setTimeout(finish,400);return;}
+this.setState({up:'uploading',pct:4});let v=4;clearInterval(this._iv);
+this._iv=setInterval(()=>{v=Math.min(100,v+12);if(v>=100){finish();}else{this.setState({pct:v});}},260);
+};
+const modal=s.modal??p.modal??'';
+const target=s.target??6;
+const toast=(m)=>{this.setState({toast:m});clearTimeout(this._tt);this._tt=setTimeout(()=>this.setState({toast:''}),3200);};
+return Object.assign({},b,{I:I,noRule:p.rule==='none',hasRule:p.rule!=='none',idle:up==='',uploading:up==='uploading',resNew:up==='new',resSame:up==='same',
+pct:pct,pctText:pct+'%',pctCss:pct+'%',liveN:live,start:start,reset:()=>this.setState({up:'',pct:0}),
+rows:list.map((r)=>Object.assign({},r,{I:I,live:r.n===live,other:r.n!==live,copyL:'Copy SHA-256 of release #'+r.n,ask:()=>this.setState({modal:'switch',target:r.n})})),
+mSwitch:modal==='switch',target:target,close:()=>this.setState({modal:''}),confirm:()=>{this.setState({modal:'',live:target,up:''});toast('Now serving release #'+target);},
+hasToast:!!s.toast,toast:s.toast||''});
+}
+}
+</script>
+</body>
+</html>

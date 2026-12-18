@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>C · Graphite · palette and tokens · Fairyland Gateway 设计稿</title>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body style="margin: 0">
+<div id="dc-root">
+<div style="width: 100%; min-height: 100vh"><div style="width: 100%">
+<div class="gw" data-scheme="graphite" style="min-height: 0; background: var(--bg); padding: 40px 48px 36px; border-bottom: 1px solid var(--bd2)">
+<div class="col" style="gap: 20px">
+<div class="row g12"><span class="tag tag-p" style="height: 28px; padding: 0 10px; font-size: 14px">Scheme C</span></div>
+<div class="col g4"><h1 style="font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em">Graphite <span class="t3" style="font-weight: 400">石墨</span></h1><p class="t2" style="font-size: 18px; line-height: 28px">Neutral primary. Colour is reserved for status and nothing else.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px"><div class="col g4"><h2 class="h3">Why choose it</h2><p class="t2">With black-and-white controls, every coloured pixel on screen is a status. The certificate table and the health panel become the loudest things on the page, which is what an operator scans for.</p></div><div class="col g4"><h2 class="h3">Where it falls short</h2><p class="t2">Products that need brand colour, and screens with few statuses, where it can feel stark. Links borrow the info blue, so “Pending” tags and links share a hue. Needs one extra component token for button text in dark mode.</p></div></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+
+<div class="gw" data-scheme="graphite" data-mode="light" style="min-height: 0; padding: 32px 40px 40px">
+<div class="col" style="gap: 24px">
+<h2 class="h2">Light theme</h2>
+<div class="col" style="gap: 8px"><h3 class="h3">Primary</h3>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #E9ECEF"></span><span class="mono" style="font-size: 12px; line-height: 18px">#E9ECEF</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBg</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #DFE3E7"></span><span class="mono" style="font-size: 12px; line-height: 18px">#DFE3E7</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBgHover</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #AEB6BF"></span><span class="mono" style="font-size: 12px; line-height: 18px">#AEB6BF</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBorder</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #394049"></span><span class="mono" style="font-size: 12px; line-height: 18px">#394049</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryHover</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #1F2328"></span><span class="mono" style="font-size: 12px; line-height: 18px">#1F2328</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimary</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #0C0E11"></span><span class="mono" style="font-size: 12px; line-height: 18px">#0C0E11</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryActive</span></div>
+</div>
+<p class="sm t3">Seed #1F2328 renders unchanged under defaultAlgorithm.</p>
+</div>
+<div class="col" style="gap: 8px"><h3 class="h3">Semantic</h3>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-ok" style="align-self: flex-start">Success</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#1E7B3A</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#EAF6EC bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#B5DFC0 border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-wn" style="align-self: flex-start">Warning</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#9A5B00</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#FFF6E0 bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#F0D08A border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-er" style="align-self: flex-start">Error</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#C0322B</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#FDECEA bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#F3B8B3 border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-in" style="align-self: flex-start">Info</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#1765AD</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#E8F2FC bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#B3D3F2 border</span></div></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">Neutrals</h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #F3F4F6"></span><span class="mono" style="font-size: 12px; line-height: 18px">#F3F4F6</span><span class="t3" style="font-size: 11px; line-height: 15px">Layout</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #FFFFFF"></span><span class="mono" style="font-size: 12px; line-height: 18px">#FFFFFF</span><span class="t3" style="font-size: 11px; line-height: 15px">Container</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #FFFFFF"></span><span class="mono" style="font-size: 12px; line-height: 18px">#FFFFFF</span><span class="t3" style="font-size: 11px; line-height: 15px">Elevated</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #F6F7F8"></span><span class="mono" style="font-size: 12px; line-height: 18px">#F6F7F8</span><span class="t3" style="font-size: 11px; line-height: 15px">Fill</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #EBEDF0"></span><span class="mono" style="font-size: 12px; line-height: 18px">#EBEDF0</span><span class="t3" style="font-size: 11px; line-height: 15px">Fill hover</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #878E97"></span><span class="mono" style="font-size: 12px; line-height: 18px">#878E97</span><span class="t3" style="font-size: 11px; line-height: 15px">Border</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #E3E6E9"></span><span class="mono" style="font-size: 12px; line-height: 18px">#E3E6E9</span><span class="t3" style="font-size: 11px; line-height: 15px">Divider</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #1B1F24"></span><span class="mono" style="font-size: 12px; line-height: 18px">#1B1F24</span><span class="t3" style="font-size: 11px; line-height: 15px">Text</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #4B535D"></span><span class="mono" style="font-size: 12px; line-height: 18px">#4B535D</span><span class="t3" style="font-size: 11px; line-height: 15px">Text 2</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #67707B"></span><span class="mono" style="font-size: 12px; line-height: 18px">#67707B</span><span class="t3" style="font-size: 11px; line-height: 15px">Text 3</span></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">In use</h3>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div class="tags"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Active</span><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleOutlined"></use></svg>Active · renewal failed</span><span class="tag tag-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SyncOutlined"></use></svg>Pending</span><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ClockCircleOutlined"></use></svg>Pending · DNS not ready</span><span class="tag tag-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><use href="#CloseCircleOutlined"></use></svg>Failed</span><span class="tag tag-ers"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleFilled"></use></svg>Expired</span></div>
+<div class="row wrap g12"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#PlusOutlined"></use></svg>New site</button><button class="btn btn-d">Cancel</button><a href="#in-use">Customer portals</a><span class="mi" style="margin: 0" aria-current="page"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#GlobalOutlined"></use></svg><span>Sites</span></span></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">Ant Design theme · light</h3>
+<pre class="code" style="margin: 0; font-size: 11.5px; line-height: 17px">{
+  "algorithm": "theme.defaultAlgorithm",
+  "token": {
+    "colorPrimary": "#1F2328",
+    "colorSuccess": "#1E7B3A",
+    "colorWarning": "#9A5B00",
+    "colorError": "#C0322B",
+    "colorInfo": "#1765AD",
+    "colorPrimaryHover": "#394049",
+    "colorPrimaryActive": "#0C0E11",
+    "colorPrimaryBg": "#E9ECEF",
+    "colorPrimaryBgHover": "#DFE3E7",
+    "colorPrimaryBorder": "#AEB6BF",
+    "colorSuccessBg": "#EAF6EC",
+    "colorSuccessBorder": "#B5DFC0",
+    "colorWarningBg": "#FFF6E0",
+    "colorWarningBorder": "#F0D08A",
+    "colorErrorBg": "#FDECEA",
+    "colorErrorBorder": "#F3B8B3",
+    "colorInfoBg": "#E8F2FC",
+    "colorInfoBorder": "#B3D3F2",
+    "colorLink": "#1765AD",
+    "colorTextBase": "#1B1F24",
+    "colorBgBase": "#FFFFFF",
+    "colorBgLayout": "#F3F4F6",
+    "colorBgContainer": "#FFFFFF",
+    "colorBgElevated": "#FFFFFF",
+    "colorBorder": "#878E97",
+    "colorBorderSecondary": "#E3E6E9",
+    "colorText": "#1B1F24",
+    "colorTextSecondary": "#4B535D",
+    "colorTextTertiary": "#67707B",
+    "colorTextQuaternary": "#A5ACB4",
+    "colorTextPlaceholder": "#67707B",
+    "colorFillAlter": "#F6F7F8",
+    "colorFillSecondary": "#EBEDF0",
+    "borderRadius": 6,
+    "fontSize": 14,
+    "controlHeight": 32,
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "fontFamilyCode": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+  },
+  "components": {
+    "Layout": { "headerBg": "#FFFFFF", "siderBg": "#FFFFFF", "headerHeight": 56, "headerPadding": "0 24px" },
+    "Table": { "cellPaddingInlineMD": 16 },
+    "Switch": { "colorTextQuaternary": "#878E97" }
+  }
+}</pre>
+</div>
+</div>
+</div>
+
+<div class="gw" data-scheme="graphite" data-mode="dark" style="min-height: 0; padding: 32px 40px 40px">
+<div class="col" style="gap: 24px">
+<h2 class="h2">Dark theme</h2>
+<div class="col" style="gap: 8px"><h3 class="h3">Primary</h3>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #2B3138"></span><span class="mono" style="font-size: 12px; line-height: 18px">#2B3138</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBg</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #343B43"></span><span class="mono" style="font-size: 12px; line-height: 18px">#343B43</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBgHover</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #56606B"></span><span class="mono" style="font-size: 12px; line-height: 18px">#56606B</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryBorder</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #E6E8EB"></span><span class="mono" style="font-size: 12px; line-height: 18px">#E6E8EB</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryHover</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #D1D2D4"></span><span class="mono" style="font-size: 12px; line-height: 18px">#D1D2D4</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimary</span></div><div class="col g4"><span style="display: block; height: 48px; border-radius: 6px; border: 1px solid var(--bd2); background: #B9BCC0"></span><span class="mono" style="font-size: 12px; line-height: 18px">#B9BCC0</span><span class="t3" style="font-size: 11px; line-height: 15px; word-break: break-all">colorPrimaryActive</span></div>
+</div>
+<p class="sm t3">Seed #F2F4F6 renders as #D1D2D4: darkAlgorithm mixes every seed 85% over #141414.</p>
+</div>
+<div class="col" style="gap: 8px"><h3 class="h3">Semantic</h3>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-ok" style="align-self: flex-start">Success</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#6FBE86</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#14301F bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#23583A border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-wn" style="align-self: flex-start">Warning</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#D1A351</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#3A2A0C bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#6B4E16 border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-er" style="align-self: flex-start">Error</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#DC8178</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#3A1614 bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#6E2A25 border</span></div></div><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span class="tag tag-in" style="align-self: flex-start">Info</span><div class="col" style="gap: 2px"><span class="mono" style="font-size: 12px; line-height: 18px">#7AA8D3</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#102A44 bg</span><span class="mono t3" style="font-size: 12px; line-height: 18px">#1F4A75 border</span></div></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">Neutrals</h3>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #0E1012"></span><span class="mono" style="font-size: 12px; line-height: 18px">#0E1012</span><span class="t3" style="font-size: 11px; line-height: 15px">Layout</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #16191C"></span><span class="mono" style="font-size: 12px; line-height: 18px">#16191C</span><span class="t3" style="font-size: 11px; line-height: 15px">Container</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #1C2024"></span><span class="mono" style="font-size: 12px; line-height: 18px">#1C2024</span><span class="t3" style="font-size: 11px; line-height: 15px">Elevated</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #1C2024"></span><span class="mono" style="font-size: 12px; line-height: 18px">#1C2024</span><span class="t3" style="font-size: 11px; line-height: 15px">Fill</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #262B30"></span><span class="mono" style="font-size: 12px; line-height: 18px">#262B30</span><span class="t3" style="font-size: 11px; line-height: 15px">Fill hover</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #68717B"></span><span class="mono" style="font-size: 12px; line-height: 18px">#68717B</span><span class="t3" style="font-size: 11px; line-height: 15px">Border</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #282D32"></span><span class="mono" style="font-size: 12px; line-height: 18px">#282D32</span><span class="t3" style="font-size: 11px; line-height: 15px">Divider</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #E6E8EB"></span><span class="mono" style="font-size: 12px; line-height: 18px">#E6E8EB</span><span class="t3" style="font-size: 11px; line-height: 15px">Text</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #A8AFB7"></span><span class="mono" style="font-size: 12px; line-height: 18px">#A8AFB7</span><span class="t3" style="font-size: 11px; line-height: 15px">Text 2</span></div><div class="col g4"><span style="display: block; height: 36px; border-radius: 6px; border: 1px solid var(--bd); background: #88919A"></span><span class="mono" style="font-size: 12px; line-height: 18px">#88919A</span><span class="t3" style="font-size: 11px; line-height: 15px">Text 3</span></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">In use</h3>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div class="tags"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Active</span><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleOutlined"></use></svg>Active · renewal failed</span><span class="tag tag-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SyncOutlined"></use></svg>Pending</span><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ClockCircleOutlined"></use></svg>Pending · DNS not ready</span><span class="tag tag-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><use href="#CloseCircleOutlined"></use></svg>Failed</span><span class="tag tag-ers"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleFilled"></use></svg>Expired</span></div>
+<div class="row wrap g12"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#PlusOutlined"></use></svg>New site</button><button class="btn btn-d">Cancel</button><a href="#in-use">Customer portals</a><span class="mi" style="margin: 0" aria-current="page"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#GlobalOutlined"></use></svg><span>Sites</span></span></div>
+</div></div>
+<div class="col" style="gap: 8px"><h3 class="h3">Ant Design theme · dark</h3>
+<pre class="code" style="margin: 0; font-size: 11.5px; line-height: 17px">{
+  "algorithm": "theme.darkAlgorithm",
+  "token": {
+    "colorPrimary": "#F2F4F6",
+    "colorSuccess": "#7FDC9A",
+    "colorWarning": "#F2BC5C",
+    "colorError": "#FF948A",
+    "colorInfo": "#8CC2F5",
+    "colorPrimaryHover": "#E6E8EB",
+    "colorPrimaryActive": "#B9BCC0",
+    "colorPrimaryBg": "#2B3138",
+    "colorPrimaryBgHover": "#343B43",
+    "colorPrimaryBorder": "#56606B",
+    "colorSuccessBg": "#14301F",
+    "colorSuccessBorder": "#23583A",
+    "colorWarningBg": "#3A2A0C",
+    "colorWarningBorder": "#6B4E16",
+    "colorErrorBg": "#3A1614",
+    "colorErrorBorder": "#6E2A25",
+    "colorInfoBg": "#102A44",
+    "colorInfoBorder": "#1F4A75",
+    "colorLink": "#7AA8D3",
+    "colorTextBase": "#E6E8EB",
+    "colorBgBase": "#16191C",
+    "colorBgLayout": "#0E1012",
+    "colorBgContainer": "#16191C",
+    "colorBgElevated": "#1C2024",
+    "colorBorder": "#68717B",
+    "colorBorderSecondary": "#282D32",
+    "colorText": "#E6E8EB",
+    "colorTextSecondary": "#A8AFB7",
+    "colorTextTertiary": "#88919A",
+    "colorTextQuaternary": "#5A626B",
+    "colorTextPlaceholder": "#88919A",
+    "colorFillAlter": "#1C2024",
+    "colorFillSecondary": "#262B30",
+    "borderRadius": 6,
+    "fontSize": 14,
+    "controlHeight": 32,
+    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "fontFamilyCode": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+  },
+  "components": {
+    "Layout": { "headerBg": "#16191C", "siderBg": "#16191C", "headerHeight": 56, "headerPadding": "0 24px" },
+    "Table": { "cellPaddingInlineMD": 16 },
+    "Switch": { "colorTextQuaternary": "#68717B" },
+    "Button": { "primaryColor": "#111417" },
+    "Tag": { "solidTextColor": "#FFFFFF" }
+  }
+}</pre>
+</div>
+</div>
+</div>
+
+</div>
+</div></div>
+</div>
+<svg id="dc-sprite" width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="CheckCircleOutlined" viewBox="64 64 896 896"><path d="M699 353h-46.9c-10.2 0-19.9 4.9-25.9 13.3L469 584.3l-71.2-98.8c-6-8.3-15.6-13.3-25.9-13.3H325c-6.5 0-10.3 7.4-6.5 12.7l124.6 172.8a31.8 31.8 0 0051.7 0l210.6-292c3.9-5.3.1-12.7-6.4-12.7z M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"></path></symbol>
+<symbol id="ClockCircleOutlined" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"></path></symbol>
+<symbol id="CloseCircleOutlined" viewBox="64 64 896 896"><path d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z"></path></symbol>
+<symbol id="ExclamationCircleFilled" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z"></path></symbol>
+<symbol id="ExclamationCircleOutlined" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M464 688a48 48 0 1096 0 48 48 0 10-96 0zm24-112h48c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8z"></path></symbol>
+<symbol id="GlobalOutlined" viewBox="64 64 896 896"><path d="M854.4 800.9c.2-.3.5-.6.7-.9C920.6 722.1 960 621.7 960 512s-39.4-210.1-104.8-288c-.2-.3-.5-.5-.7-.8-1.1-1.3-2.1-2.5-3.2-3.7-.4-.5-.8-.9-1.2-1.4l-4.1-4.7-.1-.1c-1.5-1.7-3.1-3.4-4.6-5.1l-.1-.1c-3.2-3.4-6.4-6.8-9.7-10.1l-.1-.1-4.8-4.8-.3-.3c-1.5-1.5-3-2.9-4.5-4.3-.5-.5-1-1-1.6-1.5-1-1-2-1.9-3-2.8-.3-.3-.7-.6-1-1C736.4 109.2 629.5 64 512 64s-224.4 45.2-304.3 119.2c-.3.3-.7.6-1 1-1 .9-2 1.9-3 2.9-.5.5-1 1-1.6 1.5-1.5 1.4-3 2.9-4.5 4.3l-.3.3-4.8 4.8-.1.1c-3.3 3.3-6.5 6.7-9.7 10.1l-.1.1c-1.6 1.7-3.1 3.4-4.6 5.1l-.1.1c-1.4 1.5-2.8 3.1-4.1 4.7-.4.5-.8.9-1.2 1.4-1.1 1.2-2.1 2.5-3.2 3.7-.2.3-.5.5-.7.8C103.4 301.9 64 402.3 64 512s39.4 210.1 104.8 288c.2.3.5.6.7.9l3.1 3.7c.4.5.8.9 1.2 1.4l4.1 4.7c0 .1.1.1.1.2 1.5 1.7 3 3.4 4.6 5l.1.1c3.2 3.4 6.4 6.8 9.6 10.1l.1.1c1.6 1.6 3.1 3.2 4.7 4.7l.3.3c3.3 3.3 6.7 6.5 10.1 9.6 80.1 74 187 119.2 304.5 119.2s224.4-45.2 304.3-119.2a300 300 0 0010-9.6l.3-.3c1.6-1.6 3.2-3.1 4.7-4.7l.1-.1c3.3-3.3 6.5-6.7 9.6-10.1l.1-.1c1.5-1.7 3.1-3.3 4.6-5 0-.1.1-.1.1-.2 1.4-1.5 2.8-3.1 4.1-4.7.4-.5.8-.9 1.2-1.4a99 99 0 003.3-3.7zm4.1-142.6c-13.8 32.6-32 62.8-54.2 90.2a444.07 444.07 0 00-81.5-55.9c11.6-46.9 18.8-98.4 20.7-152.6H887c-3 40.9-12.6 80.6-28.5 118.3zM887 484H743.5c-1.9-54.2-9.1-105.7-20.7-152.6 29.3-15.6 56.6-34.4 81.5-55.9A373.86 373.86 0 01887 484zM658.3 165.5c39.7 16.8 75.8 40 107.6 69.2a394.72 394.72 0 01-59.4 41.8c-15.7-45-35.8-84.1-59.2-115.4 3.7 1.4 7.4 2.9 11 4.4zm-90.6 700.6c-9.2 7.2-18.4 12.7-27.7 16.4V697a389.1 389.1 0 01115.7 26.2c-8.3 24.6-17.9 47.3-29 67.8-17.4 32.4-37.8 58.3-59 75.1zm59-633.1c11 20.6 20.7 43.3 29 67.8A389.1 389.1 0 01540 327V141.6c9.2 3.7 18.5 9.1 27.7 16.4 21.2 16.7 41.6 42.6 59 75zM540 640.9V540h147.5c-1.6 44.2-7.1 87.1-16.3 127.8l-.3 1.2A445.02 445.02 0 00540 640.9zm0-156.9V383.1c45.8-2.8 89.8-12.5 130.9-28.1l.3 1.2c9.2 40.7 14.7 83.5 16.3 127.8H540zm-56 56v100.9c-45.8 2.8-89.8 12.5-130.9 28.1l-.3-1.2c-9.2-40.7-14.7-83.5-16.3-127.8H484zm-147.5-56c1.6-44.2 7.1-87.1 16.3-127.8l.3-1.2c41.1 15.6 85 25.3 130.9 28.1V484H336.5zM484 697v185.4c-9.2-3.7-18.5-9.1-27.7-16.4-21.2-16.7-41.7-42.7-59.1-75.1-11-20.6-20.7-43.3-29-67.8 37.2-14.6 75.9-23.3 115.8-26.1zm0-370a389.1 389.1 0 01-115.7-26.2c8.3-24.6 17.9-47.3 29-67.8 17.4-32.4 37.8-58.4 59.1-75.1 9.2-7.2 18.4-12.7 27.7-16.4V327zM365.7 165.5c3.7-1.5 7.3-3 11-4.4-23.4 31.3-43.5 70.4-59.2 115.4-21-12-40.9-26-59.4-41.8 31.8-29.2 67.9-52.4 107.6-69.2zM165.5 365.7c13.8-32.6 32-62.8 54.2-90.2 24.9 21.5 52.2 40.3 81.5 55.9-11.6 46.9-18.8 98.4-20.7 152.6H137c3-40.9 12.6-80.6 28.5-118.3zM137 540h143.5c1.9 54.2 9.1 105.7 20.7 152.6a444.07 444.07 0 00-81.5 55.9A373.86 373.86 0 01137 540zm228.7 318.5c-39.7-16.8-75.8-40-107.6-69.2 18.5-15.8 38.4-29.7 59.4-41.8 15.7 45 35.8 84.1 59.2 115.4-3.7-1.4-7.4-2.9-11-4.4zm292.6 0c-3.7 1.5-7.3 3-11 4.4 23.4-31.3 43.5-70.4 59.2-115.4 21 12 40.9 26 59.4 41.8a373.81 373.81 0 01-107.6 69.2z"></path></symbol>
+<symbol id="PlusOutlined" viewBox="64 64 896 896"><path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"></path></symbol>
+<symbol id="SyncOutlined" viewBox="64 64 896 896"><path d="M168 504.2c1-43.7 10-86.1 26.9-126 17.3-41 42.1-77.7 73.7-109.4S337 212.3 378 195c42.4-17.9 87.4-27 133.9-27s91.5 9.1 133.8 27A341.5 341.5 0 01755 268.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.7 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c0-6.7-7.7-10.5-12.9-6.3l-56.4 44.1C765.8 155.1 646.2 92 511.8 92 282.7 92 96.3 275.6 92 503.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8zm756 7.8h-60c-4.4 0-7.9 3.5-8 7.8-1 43.7-10 86.1-26.9 126-17.3 41-42.1 77.8-73.7 109.4A342.45 342.45 0 01512.1 856a342.24 342.24 0 01-243.2-100.8c-9.9-9.9-19.2-20.4-27.8-31.4l60.2-47a8 8 0 00-3-14.1l-175.7-43c-5-1.2-9.9 2.6-9.9 7.7l-.7 181c0 6.7 7.7 10.5 12.9 6.3l56.4-44.1C258.2 868.9 377.8 932 512.2 932c229.2 0 415.5-183.7 419.8-411.8a8 8 0 00-8-8.2z"></path></symbol>
+</svg>
+<script src="js/runtime.js"></script>
+<script src="js/c/Palette.js"></script>
+<script src="js/c/C-Graphite-palette.js"></script>
+<script>DCR.mount("C-Graphite-palette");</script>
+</body>
+</html>

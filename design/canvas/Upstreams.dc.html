@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upstreams</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="upstreams" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="Upstreams" active="upstreams" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<div class="ph">
+<div class="ph-t"><h1 class="h1">Upstreams</h1><p class="t2">An upstream is a named backend that proxy rules send requests to. It has one or more <span class="mono">host:port</span> targets.</p></div>
+<div class="ph-a only-admin"><button class="btn btn-p" onClick="{{openNew}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Register upstream</button></div>
+</div>
+
+<div class="v-normal col">
+<div class="alert alert-in only-user"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.infoCircleFill}}"></path></svg><div class="alert-b">Upstreams are managed by admins. You can pick any of them in the rules of your own sites.</div></div>
+<div class="card only-admin">
+<div class="tbl-x">
+<table class="tbl" style="width: 100%; min-width: 720px">
+<thead><tr><th scope="col" style="width: 34%">Name</th><th scope="col" style="width: 46%">Targets</th><th scope="col" style="width: 20%"><span class="act" style="margin-right: 0">Actions</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><div class="cell2"><span class="mono" style="font-weight: 600">order-api</span><span class="t3 sm">Used by Order API, Customer portals</span></div></th><td><div class="tags"><span class="tag mono">backend:8080</span></div></td><td><span class="act"><button class="btn btn-l" onClick="{{openEdit}}">Edit</button><button class="btn btn-ldg" disabled="{{yes}}" title="In use by 2 sites. Remove it from their rules first.">Delete</button></span></td></tr>
+<tr><th scope="row"><div class="cell2"><span class="mono" style="font-weight: 600">billing</span><span class="t3 sm">Not used by any site</span></div></th><td><div class="tags"><span class="tag mono">10.0.3.12:9000</span><span class="tag mono">10.0.3.13:9000</span></div></td><td><span class="act"><button class="btn btn-l" onClick="{{openEdit}}">Edit</button><button class="btn btn-ldg">Delete</button></span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="card-f row wrap between t3"><span>2 upstreams</span><span class="row g4"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.infoCircle}}"></path></svg>An upstream that a site still uses can’t be deleted.</span></div>
+</div>
+<div class="card only-user">
+<div class="tbl-x">
+<table class="tbl" style="width: 100%; min-width: 520px">
+<thead><tr><th scope="col" style="width: 40%">Name</th><th scope="col" style="width: 60%">Targets</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="mono" style="font-weight: 600">order-api</span></th><td><div class="tags"><span class="tag mono">backend:8080</span></div></td></tr>
+<tr><th scope="row"><span class="mono" style="font-weight: 600">billing</span></th><td><div class="tags"><span class="tag mono">10.0.3.12:9000</span><span class="tag mono">10.0.3.13:9000</span></div></td></tr>
+</tbody>
+</table>
+</div>
+<div class="card-f t3">2 upstreams</div>
+</div>
+</div>
+
+<div class="v-loading card" aria-busy="true" aria-label="Loading"><div class="sk-rows">
+<div><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+<div><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w30"></span></div>
+<div><span class="sk w20"></span><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+<div><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div>
+</div></div>
+
+<div class="v-empty card"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.cloudServer}}"></path></svg><div class="empty-t">No upstreams yet</div><p>Register the backend your sites will proxy to. A container that has joined the <span class="mono">fairyland-gateway-net</span> network can be registered by its container name.</p><button class="btn btn-p only-admin" onClick="{{openNew}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Register upstream</button><span class="only-user">Ask an admin to register one.</span></div></div>
+
+<div class="v-error card"><div class="result" role="alert">
+<svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg>
+<h2 class="result-t">Couldn’t load upstreams</h2>
+<p class="result-s">The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs.</p>
+<div class="trace"><span class="sm t3 nowrap">Trace ID</span><code>4bac66ceb4fc4ad8919d96eb2930409b</code><button class="btn btn-t btn-sm btn-ic" aria-label="Copy trace ID"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button></div>
+<div class="result-x"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Retry</button></div>
+</div></div>
+</main>
+</div>
+</div>
+<sc-if value="{{mOpen}}" hint-placeholder-val="{{false}}">
+<div class="mask"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="up-t">
+<div class="modal-t"><span id="up-t">{{title}}</span><button class="btn btn-t btn-sm btn-ic" onClick="{{close}}" aria-label="Close"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.close}}"></path></svg></button></div>
+<div class="modal-b">
+<label class="fi"><span class="lbl"><span class="req" aria-hidden="true">*</span>Name</span><input class="inp mono" value="{{name}}" onChange="{{setName}}" maxlength="63" aria-invalid="{{nameBad}}" placeholder="order-api"><span class="help">Lowercase letters, digits and hyphens. Up to 63 characters.</span><sc-if value="{{nameBad}}" hint-placeholder-val="{{false}}"><span class="errm"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg>Use only lowercase letters, digits and hyphens.</span></sc-if></label>
+<label class="fi"><span class="lbl"><span class="req" aria-hidden="true">*</span>Targets</span><textarea class="inp" rows="4" value="{{targets}}" onChange="{{setTargets}}" aria-invalid="{{tBad}}" placeholder="backend:8080"></textarea><span class="row wrap between"><span class="help">One <span class="mono">host:port</span> per line.</span><span class="help num">{{tCount}}</span></span><sc-if value="{{tBad}}" hint-placeholder-val="{{false}}"><span class="errm"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg>{{tMsg}}</span></sc-if></label>
+<div class="alert alert-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.infoCircleFill}}"></path></svg><ul class="alert-b"><li>A container on the <span class="mono">fairyland-gateway-net</span> network can be registered by its container name.</li><li>Loopback and other internal addresses of the gateway host can’t be registered.</li></ul></div>
+</div>
+<div class="modal-f"><button class="btn btn-d" onClick="{{close}}">Cancel</button><button class="btn btn-p" onClick="{{close}}" disabled="{{cant}}">{{okL}}</button></div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"role":{"editor":"enum","options":["admin","user"],"default":"admin","section":"State"},"view":{"editor":"enum","options":["normal","loading","empty","error"],"default":"normal","section":"State"},"modal":{"editor":"enum","options":["","new","edit"],"default":"","section":"State"},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"close":"M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z","closeCircle":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","cloudServer":"M704 446H320c-4.4 0-8 3.6-8 8v402c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8V454c0-4.4-3.6-8-8-8zm-328 64h272v117H376V510zm272 290H376V683h272v117z M424 748a32 32 0 1064 0 32 32 0 10-64 0zm0-178a32 32 0 1064 0 32 32 0 10-64 0z M811.4 368.9C765.6 248 648.9 162 512.2 162S258.8 247.9 213 368.8C126.9 391.5 63.5 470.2 64 563.6 64.6 668 145.6 752.9 247.6 762c4.7.4 8.7-3.3 8.7-8v-60.4c0-4-3-7.4-7-7.9-27-3.4-52.5-15.2-72.1-34.5-24-23.5-37.2-55.1-37.2-88.6 0-28 9.1-54.4 26.2-76.4 16.7-21.4 40.2-36.9 66.1-43.7l37.9-10 13.9-36.7c8.6-22.8 20.6-44.2 35.7-63.5 14.9-19.2 32.6-36 52.4-50 41.1-28.9 89.5-44.2 140-44.2s98.9 15.3 140 44.3c19.9 14 37.5 30.8 52.4 50 15.1 19.3 27.1 40.7 35.7 63.5l13.8 36.6 37.8 10c54.2 14.4 92.1 63.7 92.1 120 0 33.6-13.2 65.1-37.2 88.6-19.5 19.2-44.9 31.1-71.9 34.5-4 .5-6.9 3.9-6.9 7.9V754c0 4.7 4.1 8.4 8.8 8 101.7-9.2 182.5-94 183.2-198.2.6-93.4-62.7-172.1-148.6-194.9z","copy":"M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z","infoCircle":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M464 336a48 48 0 1096 0 48 48 0 10-96 0zm72 112h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V456c0-4.4-3.6-8-8-8z","infoCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm32 664c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V456c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272zm-32-344a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","plus":"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z","reload":"M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z"};}
+renderVals(){
+const b=this._b(),s=this.state||{},p=this.props||{};
+const modal=s.modal??p.modal??'';
+const edit=modal==='edit';
+const name=s.name??(edit?'order-api':'');
+const targets=s.targets??(edit?'backend:8080':'');
+const lines=targets.split('\n').map((x)=>x.trim()).filter(Boolean);
+const re=/^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?:\d{1,5}$/;
+const loop=lines.filter((x)=>/^(localhost|127\.|0\.0\.0\.0|\[?::1)/i.test(x)).length;
+const bad=lines.filter((x)=>!re.test(x)).length;
+const nameBad=name!==''&&!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(name);
+const tBad=bad>0||loop>0||lines.length>32;
+return Object.assign({},b,{I:this._I(),yes:true,mOpen:modal==='new'||edit,title:edit?'Edit upstream':'Register upstream',okL:edit?'Save':'Register',
+name:name,setName:(e)=>this.setState({name:e.target.value}),nameBad:nameBad,targets:targets,setTargets:(e)=>this.setState({targets:e.target.value}),
+tCount:lines.length+' / 32',tBad:tBad,tMsg:loop>0?'Loopback and internal addresses can’t be registered.':lines.length>32?'At most 32 targets.':bad+(bad===1?' line is':' lines are')+' not a valid host:port.',
+cant:name===''||nameBad||lines.length===0||tBad,
+openNew:()=>this.setState({modal:'new',name:'',targets:''}),openEdit:()=>this.setState({modal:'edit',name:'order-api',targets:'backend:8080'}),close:()=>this.setState({modal:''})});
+}
+}
+</script>
+</body>
+</html>

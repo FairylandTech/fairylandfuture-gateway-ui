@@ -1,0 +1,10 @@
+{
+  "light": {
+    "colorErrorSolid": "#B3261E",
+    "colorErrorSolidText": "#FFFFFF"
+  },
+  "dark": {
+    "colorErrorSolid": "#C93B33",
+    "colorErrorSolidText": "#FFFFFF"
+  }
+}

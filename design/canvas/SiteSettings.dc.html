@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site · Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="sites" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="Sites / Customer portals / Settings" active="sites" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<dc-import name="SiteHeader" tab="settings" lang="en" hint-size="100%,140px"></dc-import>
+
+<div class="v-normal col">
+<section class="card" aria-label="General">
+<div class="card-h"><h2 class="h2">General</h2></div>
+<div class="card-b col">
+<div class="grid2">
+<label class="fi"><span class="lbl"><span class="req" aria-hidden="true">*</span>Name</span><input class="inp" defaultValue="Customer portals" maxlength="100"></label>
+<label class="fi"><span class="lbl">External ref<span class="opt">(optional)</span></span><input class="inp mono" defaultValue="crm-4412" maxlength="100"><span class="help">Maps the site to an ID in your own system.</span></label>
+</div>
+<div class="row top g12"><button class="sw" role="switch" aria-checked="{{https}}" onClick="{{togHttps}}" aria-label="Redirect HTTP to HTTPS once a certificate exists" style="margin-top: 1px"></button><div class="col g4"><span>Redirect HTTP to HTTPS once a certificate exists</span><span class="help">Until a domain has its certificate, it keeps answering over HTTP.</span></div></div>
+<div class="row"><button class="btn btn-p">Save</button></div>
+</div>
+</section>
+
+<section class="card only-admin" aria-label="Owner">
+<div class="card-h"><h2 class="h2">Owner</h2><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.lock}}"></path></svg>Admin only</span></div>
+<div class="card-b col">
+<p class="t2">The owner can see and change this site, its certificates, releases and access keys. Transferring takes effect immediately.</p>
+<div class="row wrap g12"><label class="inp sel" style="flex: 0 1 280px"><select aria-label="Owner"><option>admin</option><option>alice</option></select><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.down}}"></path></svg></label><button class="btn btn-d">Transfer ownership</button></div>
+</div>
+</section>
+
+<section class="card danger" aria-label="Danger zone">
+<div class="card-h"><h2 class="h2 ter">Danger zone</h2></div>
+<div class="card-b row wrap g16">
+<div class="col g4 grow" style="flex-basis: 360px"><b>Delete this site</b><span class="t2">All 1,248 domains stop serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.</span></div>
+<button class="btn btn-dg" onClick="{{openDelete}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.delete}}"></path></svg>Delete site</button>
+</div>
+</section>
+</div>
+
+<div class="v-loading col" aria-busy="true" aria-label="Loading">
+<div class="card"><div class="card-h"><span class="sk sk-h w20"></span></div><div class="card-b col"><div class="grid2"><span class="sk sk-b w100"></span><span class="sk sk-b w100"></span></div><span class="sk w40"></span><span class="sk sk-b" style="width: 80px"></span></div></div>
+<div class="card"><div class="card-h"><span class="sk sk-h w20"></span></div><div class="card-b col"><span class="sk w60"></span><span class="sk sk-b w30"></span></div></div>
+</div>
+
+<div class="v-empty card"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.setting}}"></path></svg><div class="empty-t">Nothing to configure</div><p>Settings appear once the site has loaded. Reload the page if this stays empty.</p><button class="btn btn-d"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Reload</button></div></div>
+
+<div class="v-error card"><div class="result" role="alert">
+<svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg>
+<h2 class="result-t">Couldn’t load settings</h2>
+<p class="result-s">The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs.</p>
+<div class="trace"><span class="sm t3 nowrap">Trace ID</span><code>4bac66ceb4fc4ad8919d96eb2930409b</code><button class="btn btn-t btn-sm btn-ic" aria-label="Copy trace ID"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button></div>
+<div class="result-x"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Retry</button></div>
+</div></div>
+</main>
+</div>
+</div>
+<sc-if value="{{mDelete}}" hint-placeholder-val="{{false}}">
+<div class="mask"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="del-t">
+<div class="modal-t"><svg class="i ter" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><span id="del-t">Delete “Customer portals”?</span><button class="btn btn-t btn-sm btn-ic" onClick="{{close}}" aria-label="Close"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.close}}"></path></svg></button></div>
+<div class="modal-b">
+<ul class="col" style="gap: 8px">
+<li class="row top"><svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg><span>All 1,248 domains stop serving immediately.</span></li>
+<li class="row top"><svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg><span>2 access keys and 5 published releases are deleted and can’t be recovered.</span></li>
+<li class="row top"><svg class="i t3" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.clockCircle}}"></path></svg><span>Active certificates are kept for 7 days.</span></li>
+</ul>
+<label class="fi"><span class="lbl">Type <b class="mono">Customer portals</b> to confirm</span><input class="inp" value="{{typed}}" onChange="{{setTyped}}"></label>
+</div>
+<div class="modal-f"><button class="btn btn-d" onClick="{{close}}">Cancel</button><sc-if value="{{match}}" hint-placeholder-val="{{false}}"><a class="btn btn-pdg" href="Sites.dc.html">Delete site</a></sc-if><sc-if value="{{noMatch}}" hint-placeholder-val="{{true}}"><button class="btn btn-pdg" disabled="{{yes}}">Delete site</button></sc-if></div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"role":{"editor":"enum","options":["admin","user"],"default":"admin","section":"State"},"view":{"editor":"enum","options":["normal","loading","empty","error"],"default":"normal","section":"State"},"modal":{"editor":"enum","options":["","delete"],"default":"","section":"State"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"clockCircle":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z","close":"M799.86 166.31c.02 0 .04.02.08.06l57.69 57.7c.04.03.05.05.06.08a.12.12 0 010 .06c0 .03-.02.05-.06.09L569.93 512l287.7 287.7c.04.04.05.06.06.09a.12.12 0 010 .07c0 .02-.02.04-.06.08l-57.7 57.69c-.03.04-.05.05-.07.06a.12.12 0 01-.07 0c-.03 0-.05-.02-.09-.06L512 569.93l-287.7 287.7c-.04.04-.06.05-.09.06a.12.12 0 01-.07 0c-.02 0-.04-.02-.08-.06l-57.69-57.7c-.04-.03-.05-.05-.06-.07a.12.12 0 010-.07c0-.03.02-.05.06-.09L454.07 512l-287.7-287.7c-.04-.04-.05-.06-.06-.09a.12.12 0 010-.07c0-.02.02-.04.06-.08l57.7-57.69c.03-.04.05-.05.07-.06a.12.12 0 01.07 0c.03 0 .05.02.09.06L512 454.07l287.7-287.7c.04-.04.06-.05.09-.06a.12.12 0 01.07 0z","closeCircle":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","copy":"M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z","delete":"M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z","down":"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z","exclamationCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","lock":"M832 464h-68V240c0-70.7-57.3-128-128-128H388c-70.7 0-128 57.3-128 128v224h-68c-17.7 0-32 14.3-32 32v384c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V496c0-17.7-14.3-32-32-32zM332 240c0-30.9 25.1-56 56-56h248c30.9 0 56 25.1 56 56v224H332V240zm460 600H232V536h560v304zM484 701v53c0 4.4 3.6 8 8 8h40c4.4 0 8-3.6 8-8v-53a48.01 48.01 0 10-56 0z","reload":"M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z","setting":"M924.8 625.7l-65.5-56c3.1-19 4.7-38.4 4.7-57.8s-1.6-38.8-4.7-57.8l65.5-56a32.03 32.03 0 009.3-35.2l-.9-2.6a443.74 443.74 0 00-79.7-137.9l-1.8-2.1a32.12 32.12 0 00-35.1-9.5l-81.3 28.9c-30-24.6-63.5-44-99.7-57.6l-15.7-85a32.05 32.05 0 00-25.8-25.7l-2.7-.5c-52.1-9.4-106.9-9.4-159 0l-2.7.5a32.05 32.05 0 00-25.8 25.7l-15.8 85.4a351.86 351.86 0 00-99 57.4l-81.9-29.1a32 32 0 00-35.1 9.5l-1.8 2.1a446.02 446.02 0 00-79.7 137.9l-.9 2.6c-4.5 12.5-.8 26.5 9.3 35.2l66.3 56.6c-3.1 18.8-4.6 38-4.6 57.1 0 19.2 1.5 38.4 4.6 57.1L99 625.5a32.03 32.03 0 00-9.3 35.2l.9 2.6c18.1 50.4 44.9 96.9 79.7 137.9l1.8 2.1a32.12 32.12 0 0035.1 9.5l81.9-29.1c29.8 24.5 63.1 43.9 99 57.4l15.8 85.4a32.05 32.05 0 0025.8 25.7l2.7.5a449.4 449.4 0 00159 0l2.7-.5a32.05 32.05 0 0025.8-25.7l15.7-85a350 350 0 0099.7-57.6l81.3 28.9a32 32 0 0035.1-9.5l1.8-2.1c34.8-41.1 61.6-87.5 79.7-137.9l.9-2.6c4.5-12.3.8-26.3-9.3-35zM788.3 465.9c2.5 15.1 3.8 30.6 3.8 46.1s-1.3 31-3.8 46.1l-6.6 40.1 74.7 63.9a370.03 370.03 0 01-42.6 73.6L721 702.8l-31.4 25.8c-23.9 19.6-50.5 35-79.3 45.8l-38.1 14.3-17.9 97a377.5 377.5 0 01-85 0l-17.9-97.2-37.8-14.5c-28.5-10.8-55-26.2-78.7-45.7l-31.4-25.9-93.4 33.2c-17-22.9-31.2-47.6-42.6-73.6l75.5-64.5-6.5-40c-2.4-14.9-3.7-30.3-3.7-45.5 0-15.3 1.2-30.6 3.7-45.5l6.5-40-75.5-64.5c11.3-26.1 25.6-50.7 42.6-73.6l93.4 33.2 31.4-25.9c23.7-19.5 50.2-34.9 78.7-45.7l37.9-14.3 17.9-97.2c28.1-3.2 56.8-3.2 85 0l17.9 97 38.1 14.3c28.7 10.8 55.4 26.2 79.3 45.8l31.4 25.8 92.8-32.9c17 22.9 31.2 47.6 42.6 73.6L781.8 426l6.5 39.9zM512 326c-97.2 0-176 78.8-176 176s78.8 176 176 176 176-78.8 176-176-78.8-176-176-176zm79.2 255.2A111.6 111.6 0 01512 614c-29.9 0-58-11.7-79.2-32.8A111.6 111.6 0 01400 502c0-29.9 11.7-58 32.8-79.2C454 401.6 482.1 390 512 390c29.9 0 58 11.6 79.2 32.8A111.6 111.6 0 01624 502c0 29.9-11.7 58-32.8 79.2z"};}
+renderVals(){
+const b=this._b(),s=this.state||{},p=this.props||{};
+const typed=s.typed??'';
+const match=typed.trim()==='Customer portals';
+return Object.assign({},b,{I:this._I(),yes:true,https:s.https??true,togHttps:()=>this.setState({https:!(s.https??true)}),
+mDelete:(s.modal??p.modal??'')==='delete',openDelete:()=>this.setState({modal:'delete',typed:''}),close:()=>this.setState({modal:''}),
+typed:typed,setTyped:(e)=>this.setState({typed:e.target.value}),match:match,noMatch:!match});
+}
+}
+</script>
+</body>
+</html>

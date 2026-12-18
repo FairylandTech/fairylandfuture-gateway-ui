@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fairyland Gateway 管理前端 · 设计稿索引</title>
+<style>
+body { margin: 0; padding: 32px 40px 80px; background: #f3f4f8; color: #1a1b25; font: 14px/1.5714 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+h1 { margin: 0 0 4px; font-size: 24px; line-height: 32px; }
+p { margin: 0; color: #4c4f60; max-width: 760px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 20px 0 8px; }
+a { color: #5145c7; text-decoration: none; }
+a:hover { color: #3f35a3; }
+a:focus-visible { outline: 2px solid #5145c7; outline-offset: 2px; }
+h2 { margin: 40px 0 16px; font-size: 16px; line-height: 24px; }
+h2 small { margin-left: 4px; color: #686b7d; font-weight: 400; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 24px 20px; align-items: start; }
+.card { display: flex; flex-direction: column; gap: 4px; color: inherit; }
+.thumb { display: block; width: 360px; max-width: 100%; overflow: hidden; border: 1px solid #e4e5ec; border-radius: 8px; background: #fff; }
+.thumb iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+.name { margin-top: 4px; font-weight: 600; }
+.meta { color: #686b7d; font-size: 12px; line-height: 20px; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+</style>
+</head>
+<body>
+<h1>Fairyland Gateway 管理前端 · 设计稿</h1>
+<p>全部画面,按画布的分页排列。点开后可以操作:按钮、表单、对话框、搜索、主题和语言切换都能用,页面之间的链接也能跳转。窄屏的画板请把浏览器窗口缩到对应宽度再看。由 <code>design/tools/render-screens.mjs</code> 生成,不要手改。</p>
+<nav>
+<a href="#colors">1 Color schemes</a>
+<a href="#spec">2 Design spec</a>
+<a href="#app">3 Pages · EN light</a>
+<a href="#states">4 Loading · empty · error</a>
+<a href="#flows">5 Dialogs and flow states</a>
+<a href="#dark">6 Dark</a>
+<a href="#zh">7 简体中文</a>
+<a href="#narrow">8 Narrow 768 · 390</a>
+<a href="#parts">9 Shared parts</a>
+</nav>
+<section id="colors">
+<h2>1 Color schemes <small>15</small></h2>
+<div class="grid">
+<a class="card" href="A-Evergreen-palette.html">
+<span class="thumb" style="height: 520px"><iframe src="A-Evergreen-palette.html#thumb" loading="lazy" tabindex="-1" title="A · Evergreen · palette and tokens" style="width: 1280px; height: 2240px; transform: scale(0.2813)"></iframe></span>
+<span class="name">A · Evergreen · palette and tokens</span>
+<span class="meta">A-Evergreen-palette.html · 1280 × 2240</span>
+</a>
+<a class="card" href="A-Evergreen-overview-light.html">
+<span class="thumb" style="height: 313px"><iframe src="A-Evergreen-overview-light.html#thumb" loading="lazy" tabindex="-1" title="A · Overview · light" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">A · Overview · light</span>
+<span class="meta">A-Evergreen-overview-light.html · 1440 × 1250</span>
+</a>
+<a class="card" href="A-Evergreen-overview-dark.html">
+<span class="thumb" style="height: 313px"><iframe src="A-Evergreen-overview-dark.html#thumb" loading="lazy" tabindex="-1" title="A · Overview · dark" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">A · Overview · dark</span>
+<span class="meta">A-Evergreen-overview-dark.html · 1440 × 1250</span>
+</a>
+<a class="card" href="A-Evergreen-domains-light.html">
+<span class="thumb" style="height: 230px"><iframe src="A-Evergreen-domains-light.html#thumb" loading="lazy" tabindex="-1" title="A · Domains &amp; certificates · light" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">A · Domains &amp; certificates · light</span>
+<span class="meta">A-Evergreen-domains-light.html · 1440 × 920</span>
+</a>
+<a class="card" href="A-Evergreen-domains-dark.html">
+<span class="thumb" style="height: 230px"><iframe src="A-Evergreen-domains-dark.html#thumb" loading="lazy" tabindex="-1" title="A · Domains &amp; certificates · dark" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">A · Domains &amp; certificates · dark</span>
+<span class="meta">A-Evergreen-domains-dark.html · 1440 × 920</span>
+</a>
+<a class="card" href="Palette.html">
+<span class="thumb" style="height: 520px"><iframe src="Palette.html#thumb" loading="lazy" tabindex="-1" title="B · Iris · palette and tokens" style="width: 1280px; height: 2240px; transform: scale(0.2813)"></iframe></span>
+<span class="name">B · Iris · palette and tokens</span>
+<span class="meta">Palette.html · 1280 × 2240</span>
+</a>
+<a class="card" href="B-Iris-overview-light.html">
+<span class="thumb" style="height: 313px"><iframe src="B-Iris-overview-light.html#thumb" loading="lazy" tabindex="-1" title="B · Overview · light" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">B · Overview · light</span>
+<span class="meta">B-Iris-overview-light.html · 1440 × 1250</span>
+</a>
+<a class="card" href="B-Iris-overview-dark.html">
+<span class="thumb" style="height: 313px"><iframe src="B-Iris-overview-dark.html#thumb" loading="lazy" tabindex="-1" title="B · Overview · dark" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">B · Overview · dark</span>
+<span class="meta">B-Iris-overview-dark.html · 1440 × 1250</span>
+</a>
+<a class="card" href="B-Iris-domains-light.html">
+<span class="thumb" style="height: 230px"><iframe src="B-Iris-domains-light.html#thumb" loading="lazy" tabindex="-1" title="B · Domains &amp; certificates · light" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">B · Domains &amp; certificates · light</span>
+<span class="meta">B-Iris-domains-light.html · 1440 × 920</span>
+</a>
+<a class="card" href="B-Iris-domains-dark.html">
+<span class="thumb" style="height: 230px"><iframe src="B-Iris-domains-dark.html#thumb" loading="lazy" tabindex="-1" title="B · Domains &amp; certificates · dark" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">B · Domains &amp; certificates · dark</span>
+<span class="meta">B-Iris-domains-dark.html · 1440 × 920</span>
+</a>
+<a class="card" href="C-Graphite-palette.html">
+<span class="thumb" style="height: 520px"><iframe src="C-Graphite-palette.html#thumb" loading="lazy" tabindex="-1" title="C · Graphite · palette and tokens" style="width: 1280px; height: 2240px; transform: scale(0.2813)"></iframe></span>
+<span class="name">C · Graphite · palette and tokens</span>
+<span class="meta">C-Graphite-palette.html · 1280 × 2240</span>
+</a>
+<a class="card" href="C-Graphite-overview-light.html">
+<span class="thumb" style="height: 313px"><iframe src="C-Graphite-overview-light.html#thumb" loading="lazy" tabindex="-1" title="C · Overview · light" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">C · Overview · light</span>
+<span class="meta">C-Graphite-overview-light.html · 1440 × 1250</span>
+</a>
+<a class="card" href="C-Graphite-overview-dark.html">
+<span class="thumb" style="height: 313px"><iframe src="C-Graphite-overview-dark.html#thumb" loading="lazy" tabindex="-1" title="C · Overview · dark" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">C · Overview · dark</span>
+<span class="meta">C-Graphite-overview-dark.html · 1440 × 1250</span>
+</a>
+<a class="card" href="C-Graphite-domains-light.html">
+<span class="thumb" style="height: 230px"><iframe src="C-Graphite-domains-light.html#thumb" loading="lazy" tabindex="-1" title="C · Domains &amp; certificates · light" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">C · Domains &amp; certificates · light</span>
+<span class="meta">C-Graphite-domains-light.html · 1440 × 920</span>
+</a>
+<a class="card" href="C-Graphite-domains-dark.html">
+<span class="thumb" style="height: 230px"><iframe src="C-Graphite-domains-dark.html#thumb" loading="lazy" tabindex="-1" title="C · Domains &amp; certificates · dark" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">C · Domains &amp; certificates · dark</span>
+<span class="meta">C-Graphite-domains-dark.html · 1440 × 920</span>
+</a>
+</div>
+</section>
+<section id="spec">
+<h2>2 Design spec <small>4</small></h2>
+<div class="grid">
+<a class="card" href="SpecFoundations.html">
+<span class="thumb" style="height: 350px"><iframe src="SpecFoundations.html#thumb" loading="lazy" tabindex="-1" title="Spec · Foundations" style="width: 1440px; height: 1400px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Spec · Foundations</span>
+<span class="meta">SpecFoundations.html · 1440 × 1400</span>
+</a>
+<a class="card" href="SpecStatus.html">
+<span class="thumb" style="height: 410px"><iframe src="SpecStatus.html#thumb" loading="lazy" tabindex="-1" title="Spec · Status tags" style="width: 1440px; height: 1640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Spec · Status tags</span>
+<span class="meta">SpecStatus.html · 1440 × 1640</span>
+</a>
+<a class="card" href="SpecPatterns.html">
+<span class="thumb" style="height: 390px"><iframe src="SpecPatterns.html#thumb" loading="lazy" tabindex="-1" title="Spec · Tables, forms, states" style="width: 1440px; height: 1560px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Spec · Tables, forms, states</span>
+<span class="meta">SpecPatterns.html · 1440 × 1560</span>
+</a>
+<a class="card" href="SpecNotes.html">
+<span class="thumb" style="height: 520px"><iframe src="SpecNotes.html#thumb" loading="lazy" tabindex="-1" title="Spec · Annotations" style="width: 1440px; height: 2720px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Spec · Annotations</span>
+<span class="meta">SpecNotes.html · 1440 × 2720</span>
+</a>
+</div>
+</section>
+<section id="app">
+<h2>3 Pages · EN light <small>24</small></h2>
+<div class="grid">
+<a class="card" href="Main.html">
+<span class="thumb" style="height: 313px"><iframe src="Main.html#thumb" loading="lazy" tabindex="-1" title="Overview" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Overview</span>
+<span class="meta">Main.html · 1440 × 1250</span>
+</a>
+<a class="card" href="Login.html">
+<span class="thumb" style="height: 215px"><iframe src="Login.html#thumb" loading="lazy" tabindex="-1" title="Sign in" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sign in</span>
+<span class="meta">Login.html · 1440 × 860</span>
+</a>
+<a class="card" href="Overview-user.html">
+<span class="thumb" style="height: 313px"><iframe src="Overview-user.html#thumb" loading="lazy" tabindex="-1" title="Overview · USER role" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Overview · USER role</span>
+<span class="meta">Overview-user.html · 1440 × 1250</span>
+</a>
+<a class="card" href="Overview-search.html">
+<span class="thumb" style="height: 313px"><iframe src="Overview-search.html#thumb" loading="lazy" tabindex="-1" title="Global search (command palette)" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Global search (command palette)</span>
+<span class="meta">Overview-search.html · 1440 × 1250</span>
+</a>
+<a class="card" href="Sites.html">
+<span class="thumb" style="height: 160px"><iframe src="Sites.html#thumb" loading="lazy" tabindex="-1" title="Sites" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sites</span>
+<span class="meta">Sites.html · 1440 × 640</span>
+</a>
+<a class="card" href="NewSite.html">
+<span class="thumb" style="height: 460px"><iframe src="NewSite.html#thumb" loading="lazy" tabindex="-1" title="New site" style="width: 1440px; height: 1840px; transform: scale(0.2500)"></iframe></span>
+<span class="name">New site</span>
+<span class="meta">NewSite.html · 1440 × 1840</span>
+</a>
+<a class="card" href="SiteOverview.html">
+<span class="thumb" style="height: 260px"><iframe src="SiteOverview.html#thumb" loading="lazy" tabindex="-1" title="Site · Overview" style="width: 1440px; height: 1040px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Overview</span>
+<span class="meta">SiteOverview.html · 1440 × 1040</span>
+</a>
+<a class="card" href="SiteDomains.html">
+<span class="thumb" style="height: 230px"><iframe src="SiteDomains.html#thumb" loading="lazy" tabindex="-1" title="Site · Domains &amp; certificates" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Domains &amp; certificates</span>
+<span class="meta">SiteDomains.html · 1440 × 920</span>
+</a>
+<a class="card" href="SiteRules.html">
+<span class="thumb" style="height: 390px"><iframe src="SiteRules.html#thumb" loading="lazy" tabindex="-1" title="Site · Rules &amp; access control" style="width: 1440px; height: 1560px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Rules &amp; access control</span>
+<span class="meta">SiteRules.html · 1440 × 1560</span>
+</a>
+<a class="card" href="SiteReleases.html">
+<span class="thumb" style="height: 240px"><iframe src="SiteReleases.html#thumb" loading="lazy" tabindex="-1" title="Site · Releases" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Releases</span>
+<span class="meta">SiteReleases.html · 1440 × 960</span>
+</a>
+<a class="card" href="SiteKeys.html">
+<span class="thumb" style="height: 215px"><iframe src="SiteKeys.html#thumb" loading="lazy" tabindex="-1" title="Site · Access keys" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Access keys</span>
+<span class="meta">SiteKeys.html · 1440 × 860</span>
+</a>
+<a class="card" href="SiteSettings.html">
+<span class="thumb" style="height: 250px"><iframe src="SiteSettings.html#thumb" loading="lazy" tabindex="-1" title="Site · Settings" style="width: 1440px; height: 1000px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site · Settings</span>
+<span class="meta">SiteSettings.html · 1440 × 1000</span>
+</a>
+<a class="card" href="Upstreams.html">
+<span class="thumb" style="height: 160px"><iframe src="Upstreams.html#thumb" loading="lazy" tabindex="-1" title="Upstreams" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Upstreams</span>
+<span class="meta">Upstreams.html · 1440 × 640</span>
+</a>
+<a class="card" href="Upstreams-user.html">
+<span class="thumb" style="height: 160px"><iframe src="Upstreams-user.html#thumb" loading="lazy" tabindex="-1" title="Upstreams · USER role (read-only)" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Upstreams · USER role (read-only)</span>
+<span class="meta">Upstreams-user.html · 1440 × 640</span>
+</a>
+<a class="card" href="ApiKeys.html">
+<span class="thumb" style="height: 180px"><iframe src="ApiKeys.html#thumb" loading="lazy" tabindex="-1" title="My API keys" style="width: 1440px; height: 720px; transform: scale(0.2500)"></iframe></span>
+<span class="name">My API keys</span>
+<span class="meta">ApiKeys.html · 1440 × 720</span>
+</a>
+<a class="card" href="Users.html">
+<span class="thumb" style="height: 155px"><iframe src="Users.html#thumb" loading="lazy" tabindex="-1" title="Users" style="width: 1440px; height: 620px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Users</span>
+<span class="meta">Users.html · 1440 × 620</span>
+</a>
+<a class="card" href="UserDetail.html">
+<span class="thumb" style="height: 260px"><iframe src="UserDetail.html#thumb" loading="lazy" tabindex="-1" title="User detail" style="width: 1440px; height: 1040px; transform: scale(0.2500)"></iframe></span>
+<span class="name">User detail</span>
+<span class="meta">UserDetail.html · 1440 × 1040</span>
+</a>
+<a class="card" href="AuditLogs.html">
+<span class="thumb" style="height: 250px"><iframe src="AuditLogs.html#thumb" loading="lazy" tabindex="-1" title="Audit logs" style="width: 1440px; height: 1000px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Audit logs</span>
+<span class="meta">AuditLogs.html · 1440 × 1000</span>
+</a>
+<a class="card" href="SystemStatus.html">
+<span class="thumb" style="height: 215px"><iframe src="SystemStatus.html#thumb" loading="lazy" tabindex="-1" title="System status" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">System status</span>
+<span class="meta">SystemStatus.html · 1440 × 860</span>
+</a>
+<a class="card" href="Plugins.html">
+<span class="thumb" style="height: 160px"><iframe src="Plugins.html#thumb" loading="lazy" tabindex="-1" title="Plugins (placeholder)" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Plugins (placeholder)</span>
+<span class="meta">Plugins.html · 1440 × 640</span>
+</a>
+<a class="card" href="Status.html">
+<span class="thumb" style="height: 155px"><iframe src="Status.html#thumb" loading="lazy" tabindex="-1" title="Not found / No access" style="width: 1440px; height: 620px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Not found / No access</span>
+<span class="meta">Status.html · 1440 × 620</span>
+</a>
+<a class="card" href="Status-403.html">
+<span class="thumb" style="height: 155px"><iframe src="Status-403.html#thumb" loading="lazy" tabindex="-1" title="No access (USER opens an admin page)" style="width: 1440px; height: 620px; transform: scale(0.2500)"></iframe></span>
+<span class="name">No access (USER opens an admin page)</span>
+<span class="meta">Status-403.html · 1440 × 620</span>
+</a>
+<a class="card" href="Login-expired.html">
+<span class="thumb" style="height: 215px"><iframe src="Login-expired.html#thumb" loading="lazy" tabindex="-1" title="Session expired → back to sign in" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Session expired → back to sign in</span>
+<span class="meta">Login-expired.html · 1440 × 860</span>
+</a>
+<a class="card" href="Rules-kong-rollback.html">
+<span class="thumb" style="height: 390px"><iframe src="Rules-kong-rollback.html#thumb" loading="lazy" tabindex="-1" title="Change failed: Kong did not respond, rolled back" style="width: 1440px; height: 1560px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Change failed: Kong did not respond, rolled back</span>
+<span class="meta">Rules-kong-rollback.html · 1440 × 1560</span>
+</a>
+</div>
+</section>
+<section id="states">
+<h2>4 Loading · empty · error <small>42</small></h2>
+<div class="grid">
+<a class="card" href="Overview-loading.html">
+<span class="thumb" style="height: 242px"><iframe src="Overview-loading.html#thumb" loading="lazy" tabindex="-1" title="Overview · loading" style="width: 1280px; height: 860px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Overview · loading</span>
+<span class="meta">Overview-loading.html · 1280 × 860</span>
+</a>
+<a class="card" href="Overview-empty.html">
+<span class="thumb" style="height: 242px"><iframe src="Overview-empty.html#thumb" loading="lazy" tabindex="-1" title="Overview · empty" style="width: 1280px; height: 860px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Overview · empty</span>
+<span class="meta">Overview-empty.html · 1280 × 860</span>
+</a>
+<a class="card" href="Overview-error.html">
+<span class="thumb" style="height: 242px"><iframe src="Overview-error.html#thumb" loading="lazy" tabindex="-1" title="Overview · error" style="width: 1280px; height: 860px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Overview · error</span>
+<span class="meta">Overview-error.html · 1280 × 860</span>
+</a>
+<a class="card" href="Sites-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="Sites-loading.html#thumb" loading="lazy" tabindex="-1" title="Sites · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Sites · loading</span>
+<span class="meta">Sites-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="Sites-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="Sites-empty.html#thumb" loading="lazy" tabindex="-1" title="Sites · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Sites · empty</span>
+<span class="meta">Sites-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="Sites-error.html">
+<span class="thumb" style="height: 180px"><iframe src="Sites-error.html#thumb" loading="lazy" tabindex="-1" title="Sites · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Sites · error</span>
+<span class="meta">Sites-error.html · 1280 × 640</span>
+</a>
+<a class="card" href="Site-overview-loading.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-overview-loading.html#thumb" loading="lazy" tabindex="-1" title="Site overview · loading" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site overview · loading</span>
+<span class="meta">Site-overview-loading.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-overview-empty.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-overview-empty.html#thumb" loading="lazy" tabindex="-1" title="Site overview · empty" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site overview · empty</span>
+<span class="meta">Site-overview-empty.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-overview-error.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-overview-error.html#thumb" loading="lazy" tabindex="-1" title="Site overview · error" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site overview · error</span>
+<span class="meta">Site-overview-error.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-domains-loading.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-domains-loading.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · loading" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Domains &amp; certificates · loading</span>
+<span class="meta">Site-domains-loading.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-domains-empty.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-domains-empty.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · empty" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Domains &amp; certificates · empty</span>
+<span class="meta">Site-domains-empty.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-domains-error.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-domains-error.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · error" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Domains &amp; certificates · error</span>
+<span class="meta">Site-domains-error.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-rules-loading.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-rules-loading.html#thumb" loading="lazy" tabindex="-1" title="Rules &amp; access control · loading" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Rules &amp; access control · loading</span>
+<span class="meta">Site-rules-loading.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-rules-empty.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-rules-empty.html#thumb" loading="lazy" tabindex="-1" title="Rules &amp; access control · empty" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Rules &amp; access control · empty</span>
+<span class="meta">Site-rules-empty.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-rules-error.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-rules-error.html#thumb" loading="lazy" tabindex="-1" title="Rules &amp; access control · error" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Rules &amp; access control · error</span>
+<span class="meta">Site-rules-error.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-releases-loading.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-releases-loading.html#thumb" loading="lazy" tabindex="-1" title="Releases · loading" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Releases · loading</span>
+<span class="meta">Site-releases-loading.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-releases-empty.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-releases-empty.html#thumb" loading="lazy" tabindex="-1" title="Releases · empty" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Releases · empty</span>
+<span class="meta">Site-releases-empty.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-releases-error.html">
+<span class="thumb" style="height: 214px"><iframe src="Site-releases-error.html#thumb" loading="lazy" tabindex="-1" title="Releases · error" style="width: 1280px; height: 760px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Releases · error</span>
+<span class="meta">Site-releases-error.html · 1280 × 760</span>
+</a>
+<a class="card" href="Site-keys-loading.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-keys-loading.html#thumb" loading="lazy" tabindex="-1" title="Access keys · loading" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Access keys · loading</span>
+<span class="meta">Site-keys-loading.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-keys-empty.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-keys-empty.html#thumb" loading="lazy" tabindex="-1" title="Access keys · empty" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Access keys · empty</span>
+<span class="meta">Site-keys-empty.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-keys-error.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-keys-error.html#thumb" loading="lazy" tabindex="-1" title="Access keys · error" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Access keys · error</span>
+<span class="meta">Site-keys-error.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-settings-loading.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-settings-loading.html#thumb" loading="lazy" tabindex="-1" title="Site settings · loading" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site settings · loading</span>
+<span class="meta">Site-settings-loading.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-settings-empty.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-settings-empty.html#thumb" loading="lazy" tabindex="-1" title="Site settings · empty" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site settings · empty</span>
+<span class="meta">Site-settings-empty.html · 1280 × 700</span>
+</a>
+<a class="card" href="Site-settings-error.html">
+<span class="thumb" style="height: 197px"><iframe src="Site-settings-error.html#thumb" loading="lazy" tabindex="-1" title="Site settings · error" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Site settings · error</span>
+<span class="meta">Site-settings-error.html · 1280 × 700</span>
+</a>
+<a class="card" href="Upstreams-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="Upstreams-loading.html#thumb" loading="lazy" tabindex="-1" title="Upstreams · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Upstreams · loading</span>
+<span class="meta">Upstreams-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="Upstreams-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="Upstreams-empty.html#thumb" loading="lazy" tabindex="-1" title="Upstreams · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Upstreams · empty</span>
+<span class="meta">Upstreams-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="Upstreams-error.html">
+<span class="thumb" style="height: 180px"><iframe src="Upstreams-error.html#thumb" loading="lazy" tabindex="-1" title="Upstreams · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Upstreams · error</span>
+<span class="meta">Upstreams-error.html · 1280 × 640</span>
+</a>
+<a class="card" href="Api-keys-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-keys-loading.html#thumb" loading="lazy" tabindex="-1" title="API keys · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">API keys · loading</span>
+<span class="meta">Api-keys-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="Api-keys-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-keys-empty.html#thumb" loading="lazy" tabindex="-1" title="API keys · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">API keys · empty</span>
+<span class="meta">Api-keys-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="Api-keys-error.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-keys-error.html#thumb" loading="lazy" tabindex="-1" title="API keys · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">API keys · error</span>
+<span class="meta">Api-keys-error.html · 1280 × 640</span>
+</a>
+<a class="card" href="Users-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="Users-loading.html#thumb" loading="lazy" tabindex="-1" title="Users · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Users · loading</span>
+<span class="meta">Users-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="Users-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="Users-empty.html#thumb" loading="lazy" tabindex="-1" title="Users · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Users · empty</span>
+<span class="meta">Users-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="Users-error.html">
+<span class="thumb" style="height: 180px"><iframe src="Users-error.html#thumb" loading="lazy" tabindex="-1" title="Users · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Users · error</span>
+<span class="meta">Users-error.html · 1280 × 640</span>
+</a>
+<a class="card" href="User-detail-loading.html">
+<span class="thumb" style="height: 197px"><iframe src="User-detail-loading.html#thumb" loading="lazy" tabindex="-1" title="User detail · loading" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">User detail · loading</span>
+<span class="meta">User-detail-loading.html · 1280 × 700</span>
+</a>
+<a class="card" href="User-detail-empty.html">
+<span class="thumb" style="height: 197px"><iframe src="User-detail-empty.html#thumb" loading="lazy" tabindex="-1" title="User detail · empty" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">User detail · empty</span>
+<span class="meta">User-detail-empty.html · 1280 × 700</span>
+</a>
+<a class="card" href="User-detail-error.html">
+<span class="thumb" style="height: 197px"><iframe src="User-detail-error.html#thumb" loading="lazy" tabindex="-1" title="User detail · error" style="width: 1280px; height: 700px; transform: scale(0.2813)"></iframe></span>
+<span class="name">User detail · error</span>
+<span class="meta">User-detail-error.html · 1280 × 700</span>
+</a>
+<a class="card" href="Audit-logs-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="Audit-logs-loading.html#thumb" loading="lazy" tabindex="-1" title="Audit logs · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Audit logs · loading</span>
+<span class="meta">Audit-logs-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="Audit-logs-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="Audit-logs-empty.html#thumb" loading="lazy" tabindex="-1" title="Audit logs · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Audit logs · empty</span>
+<span class="meta">Audit-logs-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="Audit-logs-error.html">
+<span class="thumb" style="height: 180px"><iframe src="Audit-logs-error.html#thumb" loading="lazy" tabindex="-1" title="Audit logs · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">Audit logs · error</span>
+<span class="meta">Audit-logs-error.html · 1280 × 640</span>
+</a>
+<a class="card" href="System-status-loading.html">
+<span class="thumb" style="height: 180px"><iframe src="System-status-loading.html#thumb" loading="lazy" tabindex="-1" title="System status · loading" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">System status · loading</span>
+<span class="meta">System-status-loading.html · 1280 × 640</span>
+</a>
+<a class="card" href="System-status-empty.html">
+<span class="thumb" style="height: 180px"><iframe src="System-status-empty.html#thumb" loading="lazy" tabindex="-1" title="System status · empty" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">System status · empty</span>
+<span class="meta">System-status-empty.html · 1280 × 640</span>
+</a>
+<a class="card" href="System-status-error.html">
+<span class="thumb" style="height: 180px"><iframe src="System-status-error.html#thumb" loading="lazy" tabindex="-1" title="System status · error" style="width: 1280px; height: 640px; transform: scale(0.2813)"></iframe></span>
+<span class="name">System status · error</span>
+<span class="meta">System-status-error.html · 1280 × 640</span>
+</a>
+</div>
+</section>
+<section id="flows">
+<h2>5 Dialogs and flow states <small>29</small></h2>
+<div class="grid">
+<a class="card" href="Login-bad-key.html">
+<span class="thumb" style="height: 215px"><iframe src="Login-bad-key.html#thumb" loading="lazy" tabindex="-1" title="Sign in · key rejected" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sign in · key rejected</span>
+<span class="meta">Login-bad-key.html · 1440 × 860</span>
+</a>
+<a class="card" href="Login-offline.html">
+<span class="thumb" style="height: 215px"><iframe src="Login-offline.html#thumb" loading="lazy" tabindex="-1" title="Sign in · gateway unreachable" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sign in · gateway unreachable</span>
+<span class="meta">Login-offline.html · 1440 × 860</span>
+</a>
+<a class="card" href="Login-busy.html">
+<span class="thumb" style="height: 215px"><iframe src="Login-busy.html#thumb" loading="lazy" tabindex="-1" title="Sign in · signing in" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sign in · signing in</span>
+<span class="meta">Login-busy.html · 1440 × 860</span>
+</a>
+<a class="card" href="New-site-invalid.html">
+<span class="thumb" style="height: 460px"><iframe src="New-site-invalid.html#thumb" loading="lazy" tabindex="-1" title="New site · validation errors" style="width: 1440px; height: 1840px; transform: scale(0.2500)"></iframe></span>
+<span class="name">New site · validation errors</span>
+<span class="meta">New-site-invalid.html · 1440 × 1840</span>
+</a>
+<a class="card" href="New-site-conflict.html">
+<span class="thumb" style="height: 460px"><iframe src="New-site-conflict.html#thumb" loading="lazy" tabindex="-1" title="New site · conflict from the gateway" style="width: 1440px; height: 1840px; transform: scale(0.2500)"></iframe></span>
+<span class="name">New site · conflict from the gateway</span>
+<span class="meta">New-site-conflict.html · 1440 × 1840</span>
+</a>
+<a class="card" href="Domains-add.html">
+<span class="thumb" style="height: 230px"><iframe src="Domains-add.html#thumb" loading="lazy" tabindex="-1" title="Add domains · paste" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Add domains · paste</span>
+<span class="meta">Domains-add.html · 1440 × 920</span>
+</a>
+<a class="card" href="Domains-result.html">
+<span class="thumb" style="height: 230px"><iframe src="Domains-result.html#thumb" loading="lazy" tabindex="-1" title="Add domains · per-line results" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Add domains · per-line results</span>
+<span class="meta">Domains-result.html · 1440 × 920</span>
+</a>
+<a class="card" href="Domains-remove.html">
+<span class="thumb" style="height: 230px"><iframe src="Domains-remove.html#thumb" loading="lazy" tabindex="-1" title="Remove domains · confirm" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Remove domains · confirm</span>
+<span class="meta">Domains-remove.html · 1440 × 920</span>
+</a>
+<a class="card" href="Domains-move.html">
+<span class="thumb" style="height: 230px"><iframe src="Domains-move.html#thumb" loading="lazy" tabindex="-1" title="Move domains · pick a site" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Move domains · pick a site</span>
+<span class="meta">Domains-move.html · 1440 × 920</span>
+</a>
+<a class="card" href="Releases-uploading.html">
+<span class="thumb" style="height: 240px"><iframe src="Releases-uploading.html#thumb" loading="lazy" tabindex="-1" title="Upload · progress" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Upload · progress</span>
+<span class="meta">Releases-uploading.html · 1440 × 960</span>
+</a>
+<a class="card" href="Releases-new.html">
+<span class="thumb" style="height: 240px"><iframe src="Releases-new.html#thumb" loading="lazy" tabindex="-1" title="Upload · new release is live" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Upload · new release is live</span>
+<span class="meta">Releases-new.html · 1440 × 960</span>
+</a>
+<a class="card" href="Releases-same.html">
+<span class="thumb" style="height: 240px"><iframe src="Releases-same.html#thumb" loading="lazy" tabindex="-1" title="Upload · same content, nothing published" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Upload · same content, nothing published</span>
+<span class="meta">Releases-same.html · 1440 × 960</span>
+</a>
+<a class="card" href="Releases-switch.html">
+<span class="thumb" style="height: 240px"><iframe src="Releases-switch.html#thumb" loading="lazy" tabindex="-1" title="Switch release · confirm" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Switch release · confirm</span>
+<span class="meta">Releases-switch.html · 1440 × 960</span>
+</a>
+<a class="card" href="Releases-no-rule.html">
+<span class="thumb" style="height: 240px"><iframe src="Releases-no-rule.html#thumb" loading="lazy" tabindex="-1" title="Releases · site has no static rule" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Releases · site has no static rule</span>
+<span class="meta">Releases-no-rule.html · 1440 × 960</span>
+</a>
+<a class="card" href="Api-key-create.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-key-create.html#thumb" loading="lazy" tabindex="-1" title="Create API key" style="width: 1440px; height: 720px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Create API key</span>
+<span class="meta">Api-key-create.html · 1440 × 720</span>
+</a>
+<a class="card" href="Api-key-once.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-key-once.html#thumb" loading="lazy" tabindex="-1" title="API key · shown once" style="width: 1440px; height: 720px; transform: scale(0.2500)"></iframe></span>
+<span class="name">API key · shown once</span>
+<span class="meta">Api-key-once.html · 1440 × 720</span>
+</a>
+<a class="card" href="Api-key-delete.html">
+<span class="thumb" style="height: 180px"><iframe src="Api-key-delete.html#thumb" loading="lazy" tabindex="-1" title="Delete API key · confirm" style="width: 1440px; height: 720px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Delete API key · confirm</span>
+<span class="meta">Api-key-delete.html · 1440 × 720</span>
+</a>
+<a class="card" href="Access-key-create.html">
+<span class="thumb" style="height: 215px"><iframe src="Access-key-create.html#thumb" loading="lazy" tabindex="-1" title="Create access key" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Create access key</span>
+<span class="meta">Access-key-create.html · 1440 × 860</span>
+</a>
+<a class="card" href="Access-key-once.html">
+<span class="thumb" style="height: 215px"><iframe src="Access-key-once.html#thumb" loading="lazy" tabindex="-1" title="Access key · shown once" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Access key · shown once</span>
+<span class="meta">Access-key-once.html · 1440 × 860</span>
+</a>
+<a class="card" href="Site-delete.html">
+<span class="thumb" style="height: 250px"><iframe src="Site-delete.html#thumb" loading="lazy" tabindex="-1" title="Delete site · type the name" style="width: 1440px; height: 1000px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Delete site · type the name</span>
+<span class="meta">Site-delete.html · 1440 × 1000</span>
+</a>
+<a class="card" href="Rules-leave.html">
+<span class="thumb" style="height: 390px"><iframe src="Rules-leave.html#thumb" loading="lazy" tabindex="-1" title="Rules · leaving with unsaved changes" style="width: 1440px; height: 1560px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Rules · leaving with unsaved changes</span>
+<span class="meta">Rules-leave.html · 1440 × 1560</span>
+</a>
+<a class="card" href="Upstream-new.html">
+<span class="thumb" style="height: 160px"><iframe src="Upstream-new.html#thumb" loading="lazy" tabindex="-1" title="Register upstream" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Register upstream</span>
+<span class="meta">Upstream-new.html · 1440 × 640</span>
+</a>
+<a class="card" href="User-new.html">
+<span class="thumb" style="height: 155px"><iframe src="User-new.html#thumb" loading="lazy" tabindex="-1" title="New user" style="width: 1440px; height: 620px; transform: scale(0.2500)"></iframe></span>
+<span class="name">New user</span>
+<span class="meta">User-new.html · 1440 × 620</span>
+</a>
+<a class="card" href="User-disable.html">
+<span class="thumb" style="height: 260px"><iframe src="User-disable.html#thumb" loading="lazy" tabindex="-1" title="Disable user · confirm" style="width: 1440px; height: 1040px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Disable user · confirm</span>
+<span class="meta">User-disable.html · 1440 × 1040</span>
+</a>
+<a class="card" href="User-builtin-admin.html">
+<span class="thumb" style="height: 260px"><iframe src="User-builtin-admin.html#thumb" loading="lazy" tabindex="-1" title="Built-in admin · locked actions" style="width: 1440px; height: 1040px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Built-in admin · locked actions</span>
+<span class="meta">User-builtin-admin.html · 1440 × 1040</span>
+</a>
+<a class="card" href="System-kong-down.html">
+<span class="thumb" style="height: 215px"><iframe src="System-kong-down.html#thumb" loading="lazy" tabindex="-1" title="Kong unreachable" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Kong unreachable</span>
+<span class="meta">System-kong-down.html · 1440 × 860</span>
+</a>
+<a class="card" href="System-drift-staging.html">
+<span class="thumb" style="height: 215px"><iframe src="System-drift-staging.html#thumb" loading="lazy" tabindex="-1" title="Config out of sync · staging CA" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Config out of sync · staging CA</span>
+<span class="meta">System-drift-staging.html · 1440 × 860</span>
+</a>
+<a class="card" href="System-issuance-off.html">
+<span class="thumb" style="height: 215px"><iframe src="System-issuance-off.html#thumb" loading="lazy" tabindex="-1" title="Issuance disabled · admin certificate failed" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Issuance disabled · admin certificate failed</span>
+<span class="meta">System-issuance-off.html · 1440 × 860</span>
+</a>
+<a class="card" href="Overview-kong-down.html">
+<span class="thumb" style="height: 313px"><iframe src="Overview-kong-down.html#thumb" loading="lazy" tabindex="-1" title="Top-bar health indicator · Kong unreachable" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Top-bar health indicator · Kong unreachable</span>
+<span class="meta">Overview-kong-down.html · 1440 × 1250</span>
+</a>
+</div>
+</section>
+<section id="dark">
+<h2>6 Dark <small>10</small></h2>
+<div class="grid">
+<a class="card" href="Dark-login.html">
+<span class="thumb" style="height: 215px"><iframe src="Dark-login.html#thumb" loading="lazy" tabindex="-1" title="Sign in · dark" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sign in · dark</span>
+<span class="meta">Dark-login.html · 1440 × 860</span>
+</a>
+<a class="card" href="Dark-overview.html">
+<span class="thumb" style="height: 313px"><iframe src="Dark-overview.html#thumb" loading="lazy" tabindex="-1" title="Overview · dark" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Overview · dark</span>
+<span class="meta">Dark-overview.html · 1440 × 1250</span>
+</a>
+<a class="card" href="Dark-search.html">
+<span class="thumb" style="height: 313px"><iframe src="Dark-search.html#thumb" loading="lazy" tabindex="-1" title="Global search · dark" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Global search · dark</span>
+<span class="meta">Dark-search.html · 1440 × 1250</span>
+</a>
+<a class="card" href="Dark-sites.html">
+<span class="thumb" style="height: 160px"><iframe src="Dark-sites.html#thumb" loading="lazy" tabindex="-1" title="Sites · dark" style="width: 1440px; height: 640px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Sites · dark</span>
+<span class="meta">Dark-sites.html · 1440 × 640</span>
+</a>
+<a class="card" href="Dark-site-overview.html">
+<span class="thumb" style="height: 260px"><iframe src="Dark-site-overview.html#thumb" loading="lazy" tabindex="-1" title="Site overview · dark" style="width: 1440px; height: 1040px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Site overview · dark</span>
+<span class="meta">Dark-site-overview.html · 1440 × 1040</span>
+</a>
+<a class="card" href="Dark-site-domains.html">
+<span class="thumb" style="height: 230px"><iframe src="Dark-site-domains.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · dark" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Domains &amp; certificates · dark</span>
+<span class="meta">Dark-site-domains.html · 1440 × 920</span>
+</a>
+<a class="card" href="Dark-site-rules.html">
+<span class="thumb" style="height: 390px"><iframe src="Dark-site-rules.html#thumb" loading="lazy" tabindex="-1" title="Rules &amp; access control · dark" style="width: 1440px; height: 1560px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Rules &amp; access control · dark</span>
+<span class="meta">Dark-site-rules.html · 1440 × 1560</span>
+</a>
+<a class="card" href="Dark-site-releases.html">
+<span class="thumb" style="height: 240px"><iframe src="Dark-site-releases.html#thumb" loading="lazy" tabindex="-1" title="Releases · dark" style="width: 1440px; height: 960px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Releases · dark</span>
+<span class="meta">Dark-site-releases.html · 1440 × 960</span>
+</a>
+<a class="card" href="Dark-site-keys.html">
+<span class="thumb" style="height: 215px"><iframe src="Dark-site-keys.html#thumb" loading="lazy" tabindex="-1" title="Access keys · dark" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Access keys · dark</span>
+<span class="meta">Dark-site-keys.html · 1440 × 860</span>
+</a>
+<a class="card" href="Dark-site-settings.html">
+<span class="thumb" style="height: 250px"><iframe src="Dark-site-settings.html#thumb" loading="lazy" tabindex="-1" title="Settings · dark" style="width: 1440px; height: 1000px; transform: scale(0.2500)"></iframe></span>
+<span class="name">Settings · dark</span>
+<span class="meta">Dark-site-settings.html · 1440 × 1000</span>
+</a>
+</div>
+</section>
+<section id="zh">
+<h2>7 简体中文 <small>5</small></h2>
+<div class="grid">
+<a class="card" href="ZH-login.html">
+<span class="thumb" style="height: 215px"><iframe src="ZH-login.html#thumb" loading="lazy" tabindex="-1" title="登录" style="width: 1440px; height: 860px; transform: scale(0.2500)"></iframe></span>
+<span class="name">登录</span>
+<span class="meta">ZH-login.html · 1440 × 860</span>
+</a>
+<a class="card" href="ZH-overview.html">
+<span class="thumb" style="height: 313px"><iframe src="ZH-overview.html#thumb" loading="lazy" tabindex="-1" title="总览(含导航和顶栏)" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">总览(含导航和顶栏)</span>
+<span class="meta">ZH-overview.html · 1440 × 1250</span>
+</a>
+<a class="card" href="ZH-new-site.html">
+<span class="thumb" style="height: 460px"><iframe src="ZH-new-site.html#thumb" loading="lazy" tabindex="-1" title="新建站点" style="width: 1440px; height: 1840px; transform: scale(0.2500)"></iframe></span>
+<span class="name">新建站点</span>
+<span class="meta">ZH-new-site.html · 1440 × 1840</span>
+</a>
+<a class="card" href="ZH-site-domains.html">
+<span class="thumb" style="height: 230px"><iframe src="ZH-site-domains.html#thumb" loading="lazy" tabindex="-1" title="站点详情 · 域名与证书" style="width: 1440px; height: 920px; transform: scale(0.2500)"></iframe></span>
+<span class="name">站点详情 · 域名与证书</span>
+<span class="meta">ZH-site-domains.html · 1440 × 920</span>
+</a>
+<a class="card" href="ZH-search.html">
+<span class="thumb" style="height: 313px"><iframe src="ZH-search.html#thumb" loading="lazy" tabindex="-1" title="全局搜索" style="width: 1440px; height: 1250px; transform: scale(0.2500)"></iframe></span>
+<span class="name">全局搜索</span>
+<span class="meta">ZH-search.html · 1440 × 1250</span>
+</a>
+</div>
+</section>
+<section id="narrow">
+<h2>8 Narrow 768 · 390 <small>7</small></h2>
+<div class="grid">
+<a class="card" href="N768-overview.html">
+<span class="thumb" style="height: 520px"><iframe src="N768-overview.html#thumb" loading="lazy" tabindex="-1" title="Overview · 768" style="width: 768px; height: 1960px; transform: scale(0.4688)"></iframe></span>
+<span class="name">Overview · 768</span>
+<span class="meta">N768-overview.html · 768 × 1960</span>
+</a>
+<a class="card" href="N768-sites.html">
+<span class="thumb" style="height: 328px"><iframe src="N768-sites.html#thumb" loading="lazy" tabindex="-1" title="Sites · 768" style="width: 768px; height: 700px; transform: scale(0.4688)"></iframe></span>
+<span class="name">Sites · 768</span>
+<span class="meta">N768-sites.html · 768 × 700</span>
+</a>
+<a class="card" href="N768-site-domains.html">
+<span class="thumb" style="height: 469px"><iframe src="N768-site-domains.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · 768" style="width: 768px; height: 1000px; transform: scale(0.4688)"></iframe></span>
+<span class="name">Domains &amp; certificates · 768</span>
+<span class="meta">N768-site-domains.html · 768 × 1000</span>
+</a>
+<a class="card" href="N390-overview.html">
+<span class="thumb" style="height: 520px"><iframe src="N390-overview.html#thumb" loading="lazy" tabindex="-1" title="Overview · 390" style="width: 390px; height: 2160px; transform: scale(0.9231)"></iframe></span>
+<span class="name">Overview · 390</span>
+<span class="meta">N390-overview.html · 390 × 2160</span>
+</a>
+<a class="card" href="N390-menu.html">
+<span class="thumb" style="height: 520px"><iframe src="N390-menu.html#thumb" loading="lazy" tabindex="-1" title="Menu drawer · 390" style="width: 390px; height: 844px; transform: scale(0.9231)"></iframe></span>
+<span class="name">Menu drawer · 390</span>
+<span class="meta">N390-menu.html · 390 × 844</span>
+</a>
+<a class="card" href="N390-sites.html">
+<span class="thumb" style="height: 520px"><iframe src="N390-sites.html#thumb" loading="lazy" tabindex="-1" title="Sites · 390 (cards)" style="width: 390px; height: 900px; transform: scale(0.9231)"></iframe></span>
+<span class="name">Sites · 390 (cards)</span>
+<span class="meta">N390-sites.html · 390 × 900</span>
+</a>
+<a class="card" href="N390-site-domains.html">
+<span class="thumb" style="height: 520px"><iframe src="N390-site-domains.html#thumb" loading="lazy" tabindex="-1" title="Domains &amp; certificates · 390" style="width: 390px; height: 1140px; transform: scale(0.9231)"></iframe></span>
+<span class="name">Domains &amp; certificates · 390</span>
+<span class="meta">N390-site-domains.html · 390 × 1140</span>
+</a>
+</div>
+</section>
+<section id="parts">
+<h2>9 Shared parts <small>5</small></h2>
+<div class="grid">
+<a class="card" href="Sider.html">
+<span class="thumb" style="height: 520px"><iframe src="Sider.html#thumb" loading="lazy" tabindex="-1" title="Sidebar" style="width: 232px; height: 520px; transform: scale(1.5517)"></iframe></span>
+<span class="name">Sidebar</span>
+<span class="meta">Sider.html · 232 × 520</span>
+</a>
+<a class="card" href="Topbar.html">
+<span class="thumb" style="height: 17px"><iframe src="Topbar.html#thumb" loading="lazy" tabindex="-1" title="Top bar" style="width: 1216px; height: 56px; transform: scale(0.2961)"></iframe></span>
+<span class="name">Top bar</span>
+<span class="meta">Topbar.html · 1216 × 56</span>
+</a>
+<a class="card" href="SiteHeader.html">
+<span class="thumb" style="height: 43px"><iframe src="SiteHeader.html#thumb" loading="lazy" tabindex="-1" title="Site header" style="width: 1168px; height: 140px; transform: scale(0.3082)"></iframe></span>
+<span class="name">Site header</span>
+<span class="meta">SiteHeader.html · 1168 × 140</span>
+</a>
+<a class="card" href="RulesForm.html">
+<span class="thumb" style="height: 438px"><iframe src="RulesForm.html#thumb" loading="lazy" tabindex="-1" title="Rules &amp; access control form" style="width: 1168px; height: 1420px; transform: scale(0.3082)"></iframe></span>
+<span class="name">Rules &amp; access control form</span>
+<span class="meta">RulesForm.html · 1168 × 1420</span>
+</a>
+<a class="card" href="KeyOnce.html">
+<span class="thumb" style="height: 355px"><iframe src="KeyOnce.html#thumb" loading="lazy" tabindex="-1" title="Show-once key dialog" style="width: 568px; height: 560px; transform: scale(0.6338)"></iframe></span>
+<span class="name">Show-once key dialog</span>
+<span class="meta">KeyOnce.html · 568 × 560</span>
+</a>
+</div>
+</section>
+</body>
+</html>

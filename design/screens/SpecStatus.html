@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spec · Status tags · Fairyland Gateway 设计稿</title>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body style="margin: 0">
+<div id="dc-root">
+<div class="gw" data-scheme="iris" data-mode="light" style="min-height: 0; padding: 48px 56px 56px; background: var(--bg)">
+<div class="col" style="gap: 32px">
+<div class="col g4"><span class="spec-k">Design spec · 2 of 4</span><h1 class="spec-h">Status tags</h1><p class="t2" style="max-width: 820px">One tag per state. Every state has its own icon and wording, so it never depends on colour alone. All of them are the Ant Design <span class="mono">Tag</span> with an <span class="mono">icon</span>; only “Expired” and “Unreachable” use a solid fill.</p></div>
+
+<div class="col" style="gap: 12px"><h2 class="h2">Certificate</h2>
+<table class="tbl spec-t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 20%">State from the API</th><th scope="col" style="width: 22%">Tag</th><th scope="col" style="width: 16%">中文</th><th scope="col" style="width: 12%">Colour</th><th scope="col" style="width: 30%">Meaning and action</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="mono">ACTIVE</span></th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Active</span></td><td>有效</td><td>Success</td><td>Working. Nothing to do.</td></tr>
+<tr><th scope="row"><span class="mono">ACTIVE</span> + failure reason</th><td><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleOutlined"></use></svg>Active · renewal failed</span></td><td>有效 · 续期失败</td><td>Warning</td><td>The old certificate still serves. Show the reason and offer Retry. Not an outage.</td></tr>
+<tr><th scope="row"><span class="mono">PENDING</span></th><td><span class="tag tag-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SyncOutlined"></use></svg>Pending</span></td><td>等待签发</td><td>Info</td><td>Issuance in progress. The icon spins unless reduced motion is on.</td></tr>
+<tr><th scope="row"><span class="mono">PENDING</span> + failure reason</th><td><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ClockCircleOutlined"></use></svg>Pending · DNS not ready</span></td><td>等待签发 · 域名未解析</td><td>Warning</td><td>The domain doesn’t point at the gateway yet. Rechecked every 5 minutes; the user has to fix DNS.</td></tr>
+<tr><th scope="row"><span class="mono">FAILED</span></th><td><span class="tag tag-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><use href="#CloseCircleOutlined"></use></svg>Failed</span></td><td>签发失败</td><td>Error</td><td>Never issued. Show the reason and offer Retry.</td></tr>
+<tr><th scope="row"><span class="mono">EXPIRED</span></th><td><span class="tag tag-ers"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExclamationCircleFilled"></use></svg>Expired</span></td><td>已过期</td><td>Error, solid</td><td>Most severe: visitors see a browser warning. Sorted first in every list.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="col" style="gap: 12px"><h2 class="h2">System</h2>
+<table class="tbl spec-t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 20%">Item</th><th scope="col" style="width: 22%">Good</th><th scope="col" style="width: 28%">Not good</th><th scope="col" style="width: 30%">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kong</th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Healthy</span></td><td><span class="tag tag-ers"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DisconnectOutlined"></use></svg>Unreachable</span></td><td>Unreachable also turns the top-bar indicator red.</td></tr>
+<tr><th scope="row">Configuration</th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>In sync</span></td><td><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SyncOutlined"></use></svg>Out of sync</span></td><td>Repaired automatically once a minute, so it is a warning.</td></tr>
+<tr><th scope="row">Certificate issuance</th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Enabled</span></td><td><span class="tag tag-n"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#StopOutlined"></use></svg>Disabled</span></td><td>Disabled is a choice, not a fault: neutral.</td></tr>
+<tr><th scope="row">Certificate authority</th><td><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SafetyCertificateOutlined"></use></svg>Production</span></td><td><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ExperimentOutlined"></use></svg>Staging</span></td><td>Staging certificates aren’t trusted by browsers. Always paired with an explanation.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="row wrap top" style="gap: 32px">
+<div class="col" style="gap: 12px; flex: 1 1 520px"><h2 class="h2">User and API key</h2>
+<table class="tbl spec-t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 34%">State</th><th scope="col" style="width: 36%">Tag</th><th scope="col" style="width: 30%">中文</th></tr></thead>
+<tbody>
+<tr><th scope="row">User enabled</th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Enabled</span></td><td>启用</td></tr>
+<tr><th scope="row">User disabled</th><td><span class="tag tag-n"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#StopOutlined"></use></svg>Disabled</span></td><td>停用</td></tr>
+<tr><th scope="row">Role admin</th><td><span class="tag tag-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SafetyCertificateOutlined"></use></svg>Admin</span></td><td>管理员</td></tr>
+<tr><th scope="row">Role user</th><td><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#UserOutlined"></use></svg>User</span></td><td>普通用户</td></tr>
+<tr><th scope="row">Key active</th><td><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckCircleOutlined"></use></svg>Active</span></td><td>有效</td></tr>
+<tr><th scope="row">Key expiring soon</th><td><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ClockCircleOutlined"></use></svg>Expires in 9 days</span></td><td>即将过期</td></tr>
+<tr><th scope="row">Key expired</th><td><span class="tag tag-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><use href="#CloseCircleOutlined"></use></svg>Expired</span></td><td>已过期</td></tr>
+<tr><th scope="row">Key never used</th><td><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#MinusCircleOutlined"></use></svg>Never used</span></td><td>从未使用</td></tr>
+<tr><th scope="row">Key of this session</th><td><span class="tag tag-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#LoginOutlined"></use></svg>This session</span></td><td>当前登录</td></tr>
+</tbody>
+</table>
+</div>
+<div class="col" style="gap: 12px; flex: 1 1 520px"><h2 class="h2">Release, rule type, audit log</h2>
+<table class="tbl spec-t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 34%">State</th><th scope="col" style="width: 36%">Tag</th><th scope="col" style="width: 30%">中文</th></tr></thead>
+<tbody>
+<tr><th scope="row">Release in use</th><td><span class="tag tag-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#CheckOutlined"></use></svg>In use</span></td><td>正在使用</td></tr>
+<tr><th scope="row">Rule <span class="mono">PROXY</span></th><td><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SwapOutlined"></use></svg>Proxy to upstream</span></td><td>转发到后端</td></tr>
+<tr><th scope="row">Rule <span class="mono">STATIC</span></th><td><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#FileTextOutlined"></use></svg>Static files</span></td><td>静态文件</td></tr>
+<tr><th scope="row">Method, changing</th><td><span class="row g4"><span class="tag tag-p mono">POST</span><span class="tag tag-p mono">PUT</span></span></td><td>POST / PUT</td></tr>
+<tr><th scope="row">Method, deleting</th><td><span class="tag tag-er mono">DELETE</span></td><td>DELETE</td></tr>
+<tr><th scope="row">Status 2xx</th><td><span class="tag tag-ok mono">200</span></td><td>成功</td></tr>
+<tr><th scope="row">Status 4xx</th><td><span class="tag tag-wn mono">409</span></td><td>被拒绝</td></tr>
+<tr><th scope="row">Status 5xx</th><td><span class="tag tag-er mono">502</span></td><td>失败</td></tr>
+<tr><th scope="row">Access control</th><td><span class="tags"><span class="tag"><svg class="i" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#SafetyOutlined"></use></svg>IP allowlist</span><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#StopOutlined"></use></svg>IP blocklist</span><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#KeyOutlined"></use></svg>Access key</span><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#ThunderboltOutlined"></use></svg>Rate limit</span></span></td><td>IP 白名单 / IP 黑名单 / 访问密钥 / 限流</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="t3">Rule types, methods and access-control tags are categories, not health, so they stay neutral or primary-tinted and never borrow success, warning or error colours — except DELETE and 4xx/5xx, where the colour is the point.</p>
+</div>
+</div>
+</div>
+<svg id="dc-sprite" width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="CheckCircleOutlined" viewBox="64 64 896 896"><path d="M699 353h-46.9c-10.2 0-19.9 4.9-25.9 13.3L469 584.3l-71.2-98.8c-6-8.3-15.6-13.3-25.9-13.3H325c-6.5 0-10.3 7.4-6.5 12.7l124.6 172.8a31.8 31.8 0 0051.7 0l210.6-292c3.9-5.3.1-12.7-6.4-12.7z M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"></path></symbol>
+<symbol id="CheckOutlined" viewBox="64 64 896 896"><path d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 00-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"></path></symbol>
+<symbol id="ClockCircleOutlined" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z"></path></symbol>
+<symbol id="CloseCircleOutlined" viewBox="64 64 896 896"><path d="M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z"></path></symbol>
+<symbol id="DisconnectOutlined" viewBox="64 64 896 896"><path d="M832.6 191.4c-84.6-84.6-221.5-84.6-306 0l-96.9 96.9 51 51 96.9-96.9c53.8-53.8 144.6-59.5 204 0 59.5 59.5 53.8 150.2 0 204l-96.9 96.9 51.1 51.1 96.9-96.9c84.4-84.6 84.4-221.5-.1-306.1zM446.5 781.6c-53.8 53.8-144.6 59.5-204 0-59.5-59.5-53.8-150.2 0-204l96.9-96.9-51.1-51.1-96.9 96.9c-84.6 84.6-84.6 221.5 0 306s221.5 84.6 306 0l96.9-96.9-51-51-96.8 97zM260.3 209.4a8.03 8.03 0 00-11.3 0L209.4 249a8.03 8.03 0 000 11.3l554.4 554.4c3.1 3.1 8.2 3.1 11.3 0l39.6-39.6c3.1-3.1 3.1-8.2 0-11.3L260.3 209.4z"></path></symbol>
+<symbol id="ExclamationCircleFilled" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z"></path></symbol>
+<symbol id="ExclamationCircleOutlined" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M464 688a48 48 0 1096 0 48 48 0 10-96 0zm24-112h48c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8z"></path></symbol>
+<symbol id="ExperimentOutlined" viewBox="64 64 896 896"><path d="M512 472a40 40 0 1080 0 40 40 0 10-80 0zm367 352.9L696.3 352V178H768v-68H256v68h71.7v174L145 824.9c-2.8 7.4-4.3 15.2-4.3 23.1 0 35.3 28.7 64 64 64h614.6c7.9 0 15.7-1.5 23.1-4.3 33-12.7 49.4-49.8 36.6-82.8zM395.7 364.7V180h232.6v184.7L719.2 600c-20.7-5.3-42.1-8-63.9-8-61.2 0-119.2 21.5-165.3 60a188.78 188.78 0 01-121.3 43.9c-32.7 0-64.1-8.3-91.8-23.7l118.8-307.5zM210.5 844l41.7-107.8c35.7 18.1 75.4 27.8 116.6 27.8 61.2 0 119.2-21.5 165.3-60 33.9-28.2 76.3-43.9 121.3-43.9 35 0 68.4 9.5 97.6 27.1L813.5 844h-603z"></path></symbol>
+<symbol id="FileTextOutlined" viewBox="64 64 896 896"><path d="M854.6 288.6L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494zM504 618H320c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h184c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8zM312 490v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H320c-4.4 0-8 3.6-8 8z"></path></symbol>
+<symbol id="KeyOutlined" viewBox="64 64 896 896"><path d="M608 112c-167.9 0-304 136.1-304 304 0 70.3 23.9 135 63.9 186.5L255.8 713.6l-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l62.3 62.3-44.9 44.9-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l110.3 111.2c3.1 3.1 8.2 3.1 11.3 0l253.6-253.6A304.1 304.1 0 00608 720c167.9 0 304-136.1 304-304S775.9 112 608 112m161.2 465.2C726.2 620.3 668.9 644 608 644s-118.2-23.7-161.2-66.8C403.7 534.2 380 476.9 380 416s23.7-118.2 66.8-161.2c43-43.1 100.3-66.8 161.2-66.8s118.2 23.7 161.2 66.8c43.1 43 66.8 100.3 66.8 161.2s-23.7 118.2-66.8 161.2"></path></symbol>
+<symbol id="LoginOutlined" viewBox="64 64 896 896"><path d="M521.7 82c-152.5-.4-286.7 78.5-363.4 197.7-3.4 5.3.4 12.3 6.7 12.3h70.3c4.8 0 9.3-2.1 12.3-5.8 7-8.5 14.5-16.7 22.4-24.5 32.6-32.5 70.5-58.1 112.7-75.9 43.6-18.4 90-27.8 137.9-27.8 47.9 0 94.3 9.3 137.9 27.8 42.2 17.8 80.1 43.4 112.7 75.9 32.6 32.5 58.1 70.4 76 112.5C865.7 417.8 875 464.1 875 512c0 47.9-9.4 94.2-27.8 137.8-17.8 42.1-43.4 80-76 112.5s-70.5 58.1-112.7 75.9A352.8 352.8 0 01520.6 866c-47.9 0-94.3-9.4-137.9-27.8A353.84 353.84 0 01270 762.3c-7.9-7.9-15.3-16.1-22.4-24.5-3-3.7-7.6-5.8-12.3-5.8H165c-6.3 0-10.2 7-6.7 12.3C234.9 863.2 368.5 942 520.6 942c236.2 0 428-190.1 430.4-425.6C953.4 277.1 761.3 82.6 521.7 82zM395.02 624v-76h-314c-4.4 0-8-3.6-8-8v-56c0-4.4 3.6-8 8-8h314v-76c0-6.7 7.8-10.5 13-6.3l141.9 112a8 8 0 010 12.6l-141.9 112c-5.2 4.1-13 .4-13-6.3z"></path></symbol>
+<symbol id="MinusCircleOutlined" viewBox="64 64 896 896"><path d="M696 480H328c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h368c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8z M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z"></path></symbol>
+<symbol id="SafetyCertificateOutlined" viewBox="64 64 896 896"><path d="M866.9 169.9L527.1 54.1C523 52.7 517.5 52 512 52s-11 .7-15.1 2.1L157.1 169.9c-8.3 2.8-15.1 12.4-15.1 21.2v482.4c0 8.8 5.7 20.4 12.6 25.9L499.3 968c3.5 2.7 8 4.1 12.6 4.1s9.2-1.4 12.6-4.1l344.7-268.6c6.9-5.4 12.6-17 12.6-25.9V191.1c.2-8.8-6.6-18.3-14.9-21.2zM810 654.3L512 886.5 214 654.3V226.7l298-101.6 298 101.6v427.6zm-405.8-201c-3-4.1-7.8-6.6-13-6.6H336c-6.5 0-10.3 7.4-6.5 12.7l126.4 174a16.1 16.1 0 0026 0l212.6-292.7c3.8-5.3 0-12.7-6.5-12.7h-55.2c-5.1 0-10 2.5-13 6.6L468.9 542.4l-64.7-89.1z"></path></symbol>
+<symbol id="SafetyOutlined" viewBox="64 64 896 896"><path d="M512 64L128 192v384c0 212.1 171.9 384 384 384s384-171.9 384-384V192L512 64zm312 512c0 172.3-139.7 312-312 312S200 748.3 200 576V246l312-110 312 110v330z M378.4 475.1a35.91 35.91 0 00-50.9 0 35.91 35.91 0 000 50.9l129.4 129.4 2.1 2.1a33.98 33.98 0 0048.1 0L730.6 434a33.98 33.98 0 000-48.1l-2.8-2.8a33.98 33.98 0 00-48.1 0L483 579.7 378.4 475.1z"></path></symbol>
+<symbol id="StopOutlined" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372 0-89 31.3-170.8 83.5-234.8l523.3 523.3C682.8 852.7 601 884 512 884zm288.5-137.2L277.2 223.5C341.2 171.3 423 140 512 140c205.4 0 372 166.6 372 372 0 89-31.3 170.8-83.5 234.8z"></path></symbol>
+<symbol id="SwapOutlined" viewBox="64 64 896 896"><path d="M847.9 592H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h605.2L612.9 851c-4.1 5.2-.4 13 6.3 13h72.5c4.9 0 9.5-2.2 12.6-6.1l168.8-214.1c16.5-21 1.6-51.8-25.2-51.8zM872 356H266.8l144.3-183c4.1-5.2.4-13-6.3-13h-72.5c-4.9 0-9.5 2.2-12.6 6.1L150.9 380.2c-16.5 21-1.6 51.8 25.1 51.8h696c4.4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z"></path></symbol>
+<symbol id="SyncOutlined" viewBox="64 64 896 896"><path d="M168 504.2c1-43.7 10-86.1 26.9-126 17.3-41 42.1-77.7 73.7-109.4S337 212.3 378 195c42.4-17.9 87.4-27 133.9-27s91.5 9.1 133.8 27A341.5 341.5 0 01755 268.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.7 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c0-6.7-7.7-10.5-12.9-6.3l-56.4 44.1C765.8 155.1 646.2 92 511.8 92 282.7 92 96.3 275.6 92 503.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8zm756 7.8h-60c-4.4 0-7.9 3.5-8 7.8-1 43.7-10 86.1-26.9 126-17.3 41-42.1 77.8-73.7 109.4A342.45 342.45 0 01512.1 856a342.24 342.24 0 01-243.2-100.8c-9.9-9.9-19.2-20.4-27.8-31.4l60.2-47a8 8 0 00-3-14.1l-175.7-43c-5-1.2-9.9 2.6-9.9 7.7l-.7 181c0 6.7 7.7 10.5 12.9 6.3l56.4-44.1C258.2 868.9 377.8 932 512.2 932c229.2 0 415.5-183.7 419.8-411.8a8 8 0 00-8-8.2z"></path></symbol>
+<symbol id="ThunderboltOutlined" viewBox="64 64 896 896"><path d="M848 359.3H627.7L825.8 109c4.1-5.3.4-13-6.3-13H436c-2.8 0-5.5 1.5-6.9 4L170 547.5c-3.1 5.3.7 12 6.9 12h174.4l-89.4 357.6c-1.9 7.8 7.5 13.3 13.3 7.7L853.5 373c5.2-4.9 1.7-13.7-5.5-13.7zM378.2 732.5l60.3-241H281.1l189.6-327.4h224.6L487 427.4h211L378.2 732.5z"></path></symbol>
+<symbol id="UserOutlined" viewBox="64 64 896 896"><path d="M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z"></path></symbol>
+</svg>
+<script src="js/runtime.js"></script>
+<script src="js/c/SpecStatus.js"></script>
+<script>DCR.mount("SpecStatus");</script>
+</body>
+</html>

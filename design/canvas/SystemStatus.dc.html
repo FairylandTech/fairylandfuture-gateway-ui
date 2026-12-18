@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System status</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="system" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="Administration / System Status" active="system" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<div class="ph">
+<div class="ph-t"><h1 class="h1">System status</h1><p class="t2">The parts of the gateway that every site depends on.</p></div>
+<div class="ph-a" style="align-items: center"><span class="t3 nowrap">Last refreshed <span class="num">14:32:08</span> · refreshes automatically</span><button class="btn btn-d"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Refresh now</button></div>
+</div>
+
+<div class="v-normal col">
+<sc-if value="{{kongDown}}" hint-placeholder-val="{{false}}"><div class="alert alert-er alert-lg" role="alert"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg><div class="alert-b"><b style="font-size: 16px">Kong can’t be reached</b><span>Changes can’t be applied until Kong is back. Any change you make now is rolled back and reported as failed.</span></div></div></sc-if>
+<sc-if value="{{drift}}" hint-placeholder-val="{{false}}"><div class="alert alert-wn alert-lg" role="status"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><div class="alert-b"><b style="font-size: 16px">Kong’s configuration differs from the database</b><span>The gateway repairs this automatically once a minute. If it stays out of sync, check that Kong is reachable.</span></div></div></sc-if>
+<div class="grid2" style="grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr))">
+<section class="card" aria-label="Kong">
+<div class="card-h"><h2 class="h2">Kong</h2><sc-if value="{{kongOk}}" hint-placeholder-val="{{true}}"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Healthy</span></sc-if><sc-if value="{{kongDown}}" hint-placeholder-val="{{false}}"><span class="tag tag-ers"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.disconnect}}"></path></svg>Unreachable</span></sc-if></div>
+<div class="card-b"><p class="t2">{{kongText}}</p></div>
+</section>
+<section class="card" aria-label="Configuration">
+<div class="card-h"><h2 class="h2">Configuration</h2><sc-if value="{{cfgOk}}" hint-placeholder-val="{{true}}"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>In sync</span></sc-if><sc-if value="{{drift}}" hint-placeholder-val="{{false}}"><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.sync}}"></path></svg>Out of sync</span></sc-if><sc-if value="{{kongDown}}" hint-placeholder-val="{{false}}"><span class="tag tag-n"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.questionCircle}}"></path></svg>Unknown</span></sc-if></div>
+<div class="card-b"><p class="t2">{{cfgText}}</p></div>
+</section>
+<section class="card" aria-label="Certificate issuance">
+<div class="card-h"><h2 class="h2">Certificate issuance</h2><sc-if value="{{issOn}}" hint-placeholder-val="{{true}}"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Enabled</span></sc-if><sc-if value="{{issOff}}" hint-placeholder-val="{{false}}"><span class="tag tag-n"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.stop}}"></path></svg>Disabled</span></sc-if></div>
+<div class="card-b col">
+<sc-if value="{{issOff}}" hint-placeholder-val="{{false}}"><p class="t2">No certificates are requested or renewed. Domains answer over HTTP only until issuance is enabled on the server.</p></sc-if>
+<sc-if value="{{issOn}}" hint-placeholder-val="{{true}}">
+<dl class="dl"><dt>Certificate authority</dt><dd><sc-if value="{{caProd}}" hint-placeholder-val="{{true}}"><span class="tag"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.safetyCertificate}}"></path></svg>Production</span></sc-if><sc-if value="{{caStaging}}" hint-placeholder-val="{{false}}"><span class="tag tag-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.experiment}}"></path></svg>Staging</span></sc-if></dd><dt>Directory URL</dt><dd class="mono" style="word-break: break-all">{{caUrl}}</dd></dl>
+<sc-if value="{{caStaging}}" hint-placeholder-val="{{false}}"><div class="alert alert-wn"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><div class="alert-b">Browsers don’t trust certificates from the staging environment. Visitors will see a security warning on every domain.</div></div></sc-if>
+</sc-if>
+</div>
+</section>
+<section class="card" aria-label="Admin domain">
+<div class="card-h"><h2 class="h2">Admin domain</h2><sc-if value="{{adminOk}}" hint-placeholder-val="{{true}}"><span class="tag tag-ok"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.checkCircle}}"></path></svg>Certificate active</span></sc-if><sc-if value="{{adminBad}}" hint-placeholder-val="{{false}}"><span class="tag tag-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircle}}"></path></svg>Certificate failed</span></sc-if></div>
+<div class="card-b col">
+<dl class="dl"><dt>Domain</dt><dd class="mono">gateway.example.com</dd><dt>Allowed IPs</dt><dd><span class="mono">203.0.113.0/24</span> <span class="t3">· empty means no restriction</span></dd><dt>Certificate</dt><dd>{{adminCertText}}</dd></dl>
+<sc-if value="{{adminBad}}" hint-placeholder-val="{{false}}"><div class="alert alert-er"><svg class="i" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg><div class="alert-b"><span class="reason" style="color: var(--tx)">DNS problem: NXDOMAIN looking up A for gateway.example.com</span></div><button class="btn btn-d btn-sm"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Request again</button></div></sc-if>
+</div>
+</section>
+</div>
+</div>
+
+<div class="v-loading grid2" style="grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr))" aria-busy="true" aria-label="Loading">
+<div class="card"><div class="card-h"><span class="sk sk-h w30"></span></div><div class="card-b col"><span class="sk w80"></span><span class="sk w50"></span></div></div>
+<div class="card"><div class="card-h"><span class="sk sk-h w40"></span></div><div class="card-b col"><span class="sk w80"></span><span class="sk w50"></span></div></div>
+<div class="card"><div class="card-h"><span class="sk sk-h w50"></span></div><div class="card-b col"><span class="sk w70"></span><span class="sk w80"></span></div></div>
+<div class="card"><div class="card-h"><span class="sk sk-h w40"></span></div><div class="card-b col"><span class="sk w60"></span><span class="sk w70"></span><span class="sk w50"></span></div></div>
+</div>
+
+<div class="v-empty card"><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.monitor}}"></path></svg><div class="empty-t">No status reported yet</div><p>The gateway has not finished its first check. This page refreshes by itself.</p></div></div>
+
+<div class="v-error card"><div class="result" role="alert">
+<svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg>
+<h2 class="result-t">Couldn’t load system status</h2>
+<p class="result-s">The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs.</p>
+<div class="trace"><span class="sm t3 nowrap">Trace ID</span><code>4bac66ceb4fc4ad8919d96eb2930409b</code><button class="btn btn-t btn-sm btn-ic" aria-label="Copy trace ID"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button></div>
+<div class="result-x"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Retry</button></div>
+</div></div>
+</main>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"view":{"editor":"enum","options":["normal","loading","empty","error"],"default":"normal","section":"State"},"health":{"editor":"enum","options":["ok","kong","drift"],"default":"ok","section":"State"},"ca":{"editor":"enum","options":["production","staging"],"default":"production","section":"State"},"issuance":{"editor":"enum","options":["enabled","disabled"],"default":"enabled","section":"State"},"adminCert":{"editor":"enum","options":["active","failed"],"default":"active","section":"State"},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"checkCircle":"M699 353h-46.9c-10.2 0-19.9 4.9-25.9 13.3L469 584.3l-71.2-98.8c-6-8.3-15.6-13.3-25.9-13.3H325c-6.5 0-10.3 7.4-6.5 12.7l124.6 172.8a31.8 31.8 0 0051.7 0l210.6-292c3.9-5.3.1-12.7-6.4-12.7z M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z","closeCircle":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","copy":"M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z","disconnect":"M832.6 191.4c-84.6-84.6-221.5-84.6-306 0l-96.9 96.9 51 51 96.9-96.9c53.8-53.8 144.6-59.5 204 0 59.5 59.5 53.8 150.2 0 204l-96.9 96.9 51.1 51.1 96.9-96.9c84.4-84.6 84.4-221.5-.1-306.1zM446.5 781.6c-53.8 53.8-144.6 59.5-204 0-59.5-59.5-53.8-150.2 0-204l96.9-96.9-51.1-51.1-96.9 96.9c-84.6 84.6-84.6 221.5 0 306s221.5 84.6 306 0l96.9-96.9-51-51-96.8 97zM260.3 209.4a8.03 8.03 0 00-11.3 0L209.4 249a8.03 8.03 0 000 11.3l554.4 554.4c3.1 3.1 8.2 3.1 11.3 0l39.6-39.6c3.1-3.1 3.1-8.2 0-11.3L260.3 209.4z","exclamationCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","experiment":"M512 472a40 40 0 1080 0 40 40 0 10-80 0zm367 352.9L696.3 352V178H768v-68H256v68h71.7v174L145 824.9c-2.8 7.4-4.3 15.2-4.3 23.1 0 35.3 28.7 64 64 64h614.6c7.9 0 15.7-1.5 23.1-4.3 33-12.7 49.4-49.8 36.6-82.8zM395.7 364.7V180h232.6v184.7L719.2 600c-20.7-5.3-42.1-8-63.9-8-61.2 0-119.2 21.5-165.3 60a188.78 188.78 0 01-121.3 43.9c-32.7 0-64.1-8.3-91.8-23.7l118.8-307.5zM210.5 844l41.7-107.8c35.7 18.1 75.4 27.8 116.6 27.8 61.2 0 119.2-21.5 165.3-60 33.9-28.2 76.3-43.9 121.3-43.9 35 0 68.4 9.5 97.6 27.1L813.5 844h-603z","monitor":"M692.8 412.7l.2-.2-34.6-44.3a7.97 7.97 0 00-11.2-1.4l-50.4 39.3-70.5-90.1a7.97 7.97 0 00-11.2-1.4l-37.9 29.7a7.97 7.97 0 00-1.4 11.2l70.5 90.2-.2.1 34.6 44.3c2.7 3.5 7.7 4.1 11.2 1.4l50.4-39.3 64.1 82c2.7 3.5 7.7 4.1 11.2 1.4l37.9-29.6c3.5-2.7 4.1-7.7 1.4-11.2l-64.1-82.1zM608 112c-167.9 0-304 136.1-304 304 0 70.3 23.9 135 63.9 186.5L114.3 856.1a8.03 8.03 0 000 11.3l42.3 42.3c3.1 3.1 8.2 3.1 11.3 0l253.6-253.6C473 696.1 537.7 720 608 720c167.9 0 304-136.1 304-304S775.9 112 608 112zm161.2 465.2C726.2 620.3 668.9 644 608 644s-118.2-23.7-161.2-66.8C403.7 534.2 380 476.9 380 416s23.7-118.2 66.8-161.2c43-43.1 100.3-66.8 161.2-66.8s118.2 23.7 161.2 66.8c43.1 43 66.8 100.3 66.8 161.2s-23.7 118.2-66.8 161.2z","questionCircle":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z M623.6 316.7C593.6 290.4 554 276 512 276s-81.6 14.5-111.6 40.7C369.2 344 352 380.7 352 420v7.6c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V420c0-44.1 43.1-80 96-80s96 35.9 96 80c0 31.1-22 59.6-56.1 72.7-21.2 8.1-39.2 22.3-52.1 40.9-13.1 19-19.9 41.8-19.9 64.9V620c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8v-22.7a48.3 48.3 0 0130.9-44.8c59-22.7 97.1-74.7 97.1-132.5.1-39.3-17.1-76-48.3-103.3zM472 732a40 40 0 1080 0 40 40 0 10-80 0z","reload":"M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z","safetyCertificate":"M866.9 169.9L527.1 54.1C523 52.7 517.5 52 512 52s-11 .7-15.1 2.1L157.1 169.9c-8.3 2.8-15.1 12.4-15.1 21.2v482.4c0 8.8 5.7 20.4 12.6 25.9L499.3 968c3.5 2.7 8 4.1 12.6 4.1s9.2-1.4 12.6-4.1l344.7-268.6c6.9-5.4 12.6-17 12.6-25.9V191.1c.2-8.8-6.6-18.3-14.9-21.2zM810 654.3L512 886.5 214 654.3V226.7l298-101.6 298 101.6v427.6zm-405.8-201c-3-4.1-7.8-6.6-13-6.6H336c-6.5 0-10.3 7.4-6.5 12.7l126.4 174a16.1 16.1 0 0026 0l212.6-292.7c3.8-5.3 0-12.7-6.5-12.7h-55.2c-5.1 0-10 2.5-13 6.6L468.9 542.4l-64.7-89.1z","stop":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372 0-89 31.3-170.8 83.5-234.8l523.3 523.3C682.8 852.7 601 884 512 884zm288.5-137.2L277.2 223.5C341.2 171.3 423 140 512 140c205.4 0 372 166.6 372 372 0 89-31.3 170.8-83.5 234.8z","sync":"M168 504.2c1-43.7 10-86.1 26.9-126 17.3-41 42.1-77.7 73.7-109.4S337 212.3 378 195c42.4-17.9 87.4-27 133.9-27s91.5 9.1 133.8 27A341.5 341.5 0 01755 268.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.7 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c0-6.7-7.7-10.5-12.9-6.3l-56.4 44.1C765.8 155.1 646.2 92 511.8 92 282.7 92 96.3 275.6 92 503.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8zm756 7.8h-60c-4.4 0-7.9 3.5-8 7.8-1 43.7-10 86.1-26.9 126-17.3 41-42.1 77.8-73.7 109.4A342.45 342.45 0 01512.1 856a342.24 342.24 0 01-243.2-100.8c-9.9-9.9-19.2-20.4-27.8-31.4l60.2-47a8 8 0 00-3-14.1l-175.7-43c-5-1.2-9.9 2.6-9.9 7.7l-.7 181c0 6.7 7.7 10.5 12.9 6.3l56.4-44.1C258.2 868.9 377.8 932 512.2 932c229.2 0 415.5-183.7 419.8-411.8a8 8 0 00-8-8.2z"};}
+renderVals(){
+const b=this._b(),p=this.props||{};
+const kongDown=b.health==='kong',drift=b.health==='drift';
+const staging=p.ca==='staging',issOff=p.issuance==='disabled',adminBad=p.adminCert==='failed';
+return Object.assign({},b,{role:'admin',I:this._I(),kongOk:!kongDown,kongDown:kongDown,drift:drift,cfgOk:!kongDown&&!drift,
+kongText:kongDown?'The gateway could not connect to Kong on its last check.':'The gateway can reach Kong and apply changes.',
+cfgText:kongDown?'Can’t be compared while Kong is unreachable.':drift?'Differences were found on the last check. Automatic repair runs once a minute.':'What Kong serves matches what is stored in the database.',
+issOn:!issOff,issOff:issOff,caProd:!staging,caStaging:staging,caUrl:staging?'https://acme-staging-v02.api.letsencrypt.org/directory':'https://acme-v02.api.letsencrypt.org/directory',
+adminOk:!adminBad,adminBad:adminBad,adminCertText:adminBad?'Not issued yet — the last attempt failed':'Active until 2027-02-16'});
+}
+}
+</script>
+</body>
+</html>

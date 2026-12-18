@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rules &amp; access control form · Fairyland Gateway 设计稿</title>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body style="margin: 0">
+<div id="dc-root">
+<div class="gwp sec">
+<section class="card" aria-label="Rules">
+<div class="card-h"><h2 class="h2">Rules</h2><span class="t3 num">3 / 50 rules</span></div>
+<div class="card-b col">
+<p class="t2">Each rule sends a path to an upstream or to static files. At least 1, at most 50, and paths must be unique.</p>
+
+<div class="rule">
+<div class="rule-h">
+<b class="nowrap">Rule 1</b>
+<label class="row" style="flex: 0 1 240px"><span class="t3">Path</span><input class="inp mono" value="/" aria-invalid="false" placeholder="/api/"></label>
+<div class="seg" role="group" aria-label="Type"><button aria-pressed="false"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SwapOutlined"></use></svg>Proxy to upstream</button><button aria-pressed="true"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#FileTextOutlined"></use></svg>Static files</button></div>
+<div class="grow"></div>
+<button class="btn btn-t btn-ic" aria-label="Remove rule" title="Remove rule"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DeleteOutlined"></use></svg></button>
+</div>
+<div class="rule-b">
+
+
+
+<div class="row wrap g24">
+<div class="row"><button class="sw" role="switch" aria-checked="true" aria-label="Single-page app"></button><span>Single-page app</span><span class="t3">Return index.html when a file isn’t found.</span></div>
+<div class="row"><button class="sw" role="switch" aria-checked="false" aria-label="Strip path prefix"></button><span>Strip path prefix</span><span class="t3">Remove the rule path before looking up the file.</span></div>
+</div>
+
+<div class="col" style="gap: 8px">
+<div class="row"><button class="sw" role="switch" aria-checked="false" aria-label="Rate limit"></button><span>Rate limit</span></div>
+
+</div>
+</div>
+</div>
+
+<div class="rule">
+<div class="rule-h">
+<b class="nowrap">Rule 2</b>
+<label class="row" style="flex: 0 1 240px"><span class="t3">Path</span><input class="inp mono" value="/api/" aria-invalid="false" placeholder="/api/"></label>
+<div class="seg" role="group" aria-label="Type"><button aria-pressed="true"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SwapOutlined"></use></svg>Proxy to upstream</button><button aria-pressed="false"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#FileTextOutlined"></use></svg>Static files</button></div>
+<div class="grow"></div>
+<button class="btn btn-t btn-ic" aria-label="Remove rule" title="Remove rule"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DeleteOutlined"></use></svg></button>
+</div>
+<div class="rule-b">
+
+
+<div class="grid2">
+<label class="fi"><span class="lbl">Upstream</span><span class="inp sel"><select><option value="order-api" selected>order-api — backend:8080</option><option value="billing">billing — 10.0.3.12:9000, 10.0.3.13:9000</option></select><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DownOutlined"></use></svg></span><a class="only-admin" href="Upstreams.html" style="align-self: flex-start">Register a new upstream</a></label>
+<label class="fi"><span class="lbl">Read timeout</span><span class="inp"><input type="number" min="1" max="3600" value="" placeholder="60"><span class="suf">seconds</span></span><span class="help">1–3600. Empty means 60, or 3600 with WebSocket.</span></label>
+</div>
+<div class="row wrap g24">
+<div class="row"><button class="sw" role="switch" aria-checked="false" aria-label="WebSocket support"></button><span>WebSocket support</span></div>
+<div class="row"><button class="sw" role="switch" aria-checked="true" aria-label="Require access key"></button><span>Require access key</span><span class="t3">Callers send it in the X-API-Key header.</span></div>
+</div>
+
+
+<div class="col" style="gap: 8px">
+<div class="row"><button class="sw" role="switch" aria-checked="true" aria-label="Rate limit"></button><span>Rate limit</span></div>
+
+<div class="row wrap g12">
+<label class="inp" style="flex: 1 1 150px; max-width: 200px"><input type="number" min="1" value="10" aria-label="per second" aria-invalid="false"><span class="suf">per second</span></label>
+<label class="inp" style="flex: 1 1 150px; max-width: 200px"><input type="number" min="1" value="300" aria-label="per minute" aria-invalid="false"><span class="suf">per minute</span></label>
+<label class="inp" style="flex: 1 1 150px; max-width: 200px"><input type="number" min="1" value="" aria-label="per hour" aria-invalid="false"><span class="suf">per hour</span></label>
+</div>
+
+
+</div>
+</div>
+</div>
+
+<div class="rule">
+<div class="rule-h">
+<b class="nowrap">Rule 3</b>
+<label class="row" style="flex: 0 1 240px"><span class="t3">Path</span><input class="inp mono" value="/ws" aria-invalid="false" placeholder="/api/"></label>
+<div class="seg" role="group" aria-label="Type"><button aria-pressed="true"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#SwapOutlined"></use></svg>Proxy to upstream</button><button aria-pressed="false"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#FileTextOutlined"></use></svg>Static files</button></div>
+<div class="grow"></div>
+<button class="btn btn-t btn-ic" aria-label="Remove rule" title="Remove rule"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DeleteOutlined"></use></svg></button>
+</div>
+<div class="rule-b">
+
+
+<div class="grid2">
+<label class="fi"><span class="lbl">Upstream</span><span class="inp sel"><select><option value="order-api" selected>order-api — backend:8080</option><option value="billing">billing — 10.0.3.12:9000, 10.0.3.13:9000</option></select><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#DownOutlined"></use></svg></span><a class="only-admin" href="Upstreams.html" style="align-self: flex-start">Register a new upstream</a></label>
+<label class="fi"><span class="lbl">Read timeout</span><span class="inp"><input type="number" min="1" max="3600" value="" placeholder="3600"><span class="suf">seconds</span></span><span class="help">1–3600. Empty means 60, or 3600 with WebSocket.</span></label>
+</div>
+<div class="row wrap g24">
+<div class="row"><button class="sw" role="switch" aria-checked="true" aria-label="WebSocket support"></button><span>WebSocket support</span></div>
+<div class="row"><button class="sw" role="switch" aria-checked="false" aria-label="Require access key"></button><span>Require access key</span><span class="t3">Callers send it in the X-API-Key header.</span></div>
+</div>
+
+
+<div class="col" style="gap: 8px">
+<div class="row"><button class="sw" role="switch" aria-checked="false" aria-label="Rate limit"></button><span>Rate limit</span></div>
+
+</div>
+</div>
+</div>
+
+<div class="row"><button class="btn btn-d"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#PlusOutlined"></use></svg>Add rule</button></div>
+<details class="clp"><summary><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#RightOutlined"></use></svg>How paths are matched</summary><ul class="clp-b" style="list-style: disc; padding-left: 52px"><li><span class="mono">/auth</span> matches <span class="mono">/auth</span> and <span class="mono">/auth/login</span>, but not <span class="mono">/authorize</span>.</li><li>When several rules match, the longest path wins.</li><li>Requests that match no rule get 404.</li></ul></details>
+</div>
+</section>
+<section class="card" aria-label="Access control">
+<div class="card-h"><h2 class="h2">Access control</h2></div>
+<div class="card-b col">
+<div class="grid2">
+<label class="fi"><span class="lbl">IP allowlist</span><textarea class="inp" rows="4" aria-invalid="false" placeholder="203.0.113.10"></textarea><span class="row wrap between"><span class="help num">0 / 200 · IPs or CIDR ranges, one per line</span></span></label>
+<label class="fi"><span class="lbl">IP blocklist</span><textarea class="inp" rows="4" aria-invalid="false" placeholder="198.51.100.0/24">198.51.100.0/24
+203.0.113.77</textarea><span class="row wrap between"><span class="help num">2 / 200 · IPs or CIDR ranges, one per line</span></span></label>
+</div>
+<div class="alert alert-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><use href="#InfoCircleFilled"></use></svg><ul class="alert-b"><li>When the allowlist isn’t empty, only listed IPs can reach the site.</li><li>An IP on both lists is blocked.</li><li>Don’t use IP lists when a CDN sits in front of the gateway.</li></ul></div>
+</div>
+</section>
+</div>
+</div>
+<svg id="dc-sprite" width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="DeleteOutlined" viewBox="64 64 896 896"><path d="M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z"></path></symbol>
+<symbol id="DownOutlined" viewBox="64 64 896 896"><path d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"></path></symbol>
+<symbol id="FileTextOutlined" viewBox="64 64 896 896"><path d="M854.6 288.6L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c17.7 0 32-14.3 32-32V311.3c0-8.5-3.4-16.7-9.4-22.7zM790.2 326H602V137.8L790.2 326zm1.8 562H232V136h302v216a42 42 0 0042 42h216v494zM504 618H320c-4.4 0-8 3.6-8 8v48c0 4.4 3.6 8 8 8h184c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8zM312 490v48c0 4.4 3.6 8 8 8h384c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H320c-4.4 0-8 3.6-8 8z"></path></symbol>
+<symbol id="InfoCircleFilled" viewBox="64 64 896 896"><path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm32 664c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V456c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272zm-32-344a48.01 48.01 0 010-96 48.01 48.01 0 010 96z"></path></symbol>
+<symbol id="PlusOutlined" viewBox="64 64 896 896"><path d="M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z"></path></symbol>
+<symbol id="RightOutlined" viewBox="64 64 896 896"><path d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"></path></symbol>
+<symbol id="SwapOutlined" viewBox="64 64 896 896"><path d="M847.9 592H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h605.2L612.9 851c-4.1 5.2-.4 13 6.3 13h72.5c4.9 0 9.5-2.2 12.6-6.1l168.8-214.1c16.5-21 1.6-51.8-25.2-51.8zM872 356H266.8l144.3-183c4.1-5.2.4-13-6.3-13h-72.5c-4.9 0-9.5 2.2-12.6 6.1L150.9 380.2c-16.5 21-1.6 51.8 25.1 51.8h696c4.4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z"></path></symbol>
+</svg>
+<script src="js/runtime.js"></script>
+<script src="js/c/RulesForm.js"></script>
+<script>DCR.mount("RulesForm");</script>
+</body>
+</html>

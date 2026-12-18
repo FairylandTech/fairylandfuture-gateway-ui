@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>User detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="gw.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="gw" data-scheme="{{scheme}}" data-mode="{{mode}}" data-role="{{role}}" data-view="{{view}}" lang="{{lang}}">
+<div class="app">
+<div class="sd-slot"><dc-import name="Sider" active="users" role="{{role}}" lang="{{lang}}" hint-size="232px,640px"></dc-import></div>
+<div class="main">
+<div class="hd-slot"><dc-import name="Topbar" crumbs="{{crumbs}}" active="users" role="{{role}}" lang="{{lang}}" mode-pref="{{modePref}}" health="{{health}}" palette="{{palette}}" on-mode="{{setMode}}" on-lang="{{setLang}}" hint-size="100%,56px"></dc-import></div>
+<main class="page">
+<div class="ph">
+<div class="ph-t" style="gap: 8px">
+<div class="row wrap g12"><span class="av" style="width: 32px; height: 32px; font-size: 14px" aria-hidden="true">a</span><h1 class="h1 mono" style="font-size: 22px">{{who}}</h1><sc-if value="{{builtin}}" hint-placeholder-val="{{false}}"><span class="tag">Built-in</span></sc-if><span class="tag {{roleCls}}">{{roleL}}</span><span class="tag {{stCls}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{stIc}}"></path></svg>{{stL}}</span></div>
+<p class="t2">Created {{created}} · owns {{sitesL}}</p>
+</div>
+</div>
+
+<div class="v-normal col">
+<sc-if value="{{builtin}}" hint-placeholder-val="{{false}}"><div class="alert alert-in"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.infoCircleFill}}"></path></svg><div class="alert-b">The built-in admin can’t be disabled, demoted or deleted. Its key lives in the server’s <span class="mono">.env</span> as <span class="mono">GATEWAY_ADMIN_KEY</span>.</div></div></sc-if>
+<section class="card" aria-label="Role and status">
+<div class="card-h"><h2 class="h2">Role and status</h2></div>
+<div class="card-b col">
+<div class="row wrap g24 top">
+<label class="fi" style="flex: 0 1 260px"><span class="lbl">Role</span><span class="inp sel {{disCls}}"><select value="{{uRole}}" onChange="{{setRole}}" disabled="{{builtin}}"><option value="USER">User</option><option value="ADMIN">Admin</option></select><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.down}}"></path></svg></span></label>
+<div class="fi"><span class="lbl">Sign-in</span><div class="row" style="min-height: 32px"><button class="sw" role="switch" aria-checked="{{enabled}}" onClick="{{togEnabled}}" disabled="{{builtin}}" aria-label="User enabled"></button><span>{{enabledL}}</span></div></div>
+</div>
+<span class="help">Disabling a user revokes all of their keys at once. Their sites keep running.</span>
+</div>
+</section>
+
+<section class="card" aria-label="API keys">
+<div class="card-h"><h2 class="h2">API keys of {{who}}</h2><button class="btn btn-d" onClick="{{openCreate}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Create key for {{who}}</button></div>
+<div class="tbl-x">
+<table class="tbl" style="width: 100%; min-width: 760px">
+<thead><tr><th scope="col" style="width: 26%">Name</th><th scope="col" style="width: 16%">Key</th><th scope="col" style="width: 16%">Created</th><th scope="col" style="width: 16%">Expires</th><th scope="col" style="width: 16%">Last used</th><th scope="col" style="width: 10%"><span class="act" style="margin-right: 0">Actions</span></th></tr></thead>
+<tbody>
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="2">
+<tr><th scope="row">{{k.name}}</th><td><span class="mono">{{k.prefix}}</span></td><td><span class="num nowrap">{{k.at}}</span></td><td><span class="num nowrap">{{k.exp}}</span></td><td><span class="num nowrap">{{k.used}}</span></td><td><span class="act"><button class="btn btn-ldg" onClick="{{k.del}}">Delete</button></span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card danger" aria-label="Danger zone">
+<div class="card-h"><h2 class="h2 ter">Danger zone</h2></div>
+<div class="card-b row wrap g16">
+<div class="col g4 grow" style="flex-basis: 360px"><b>Delete this user</b><span class="t2">{{delWhy}}</span></div>
+<button class="btn btn-dg" disabled="{{yes}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.delete}}"></path></svg>Delete user</button>
+</div>
+</section>
+</div>
+
+<div class="v-loading col" aria-busy="true" aria-label="Loading">
+<div class="card"><div class="card-h"><span class="sk sk-h w20"></span></div><div class="card-b col"><div class="row g24"><span class="sk sk-b" style="width: 260px"></span><span class="sk sk-b" style="width: 120px"></span></div><span class="sk w50"></span></div></div>
+<div class="card"><div class="card-h"><span class="sk sk-h w30"></span></div><div class="sk-rows"><div><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div><div><span class="sk w30"></span><span class="sk w20"></span><span class="sk w20"></span><span class="sk w20"></span></div></div></div>
+</div>
+
+<div class="v-empty col">
+<div class="card"><div class="card-h"><h2 class="h2">API keys of {{who}}</h2><button class="btn btn-d" onClick="{{openCreate}}"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.plus}}"></path></svg>Create key for {{who}}</button></div><div class="empty"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.key}}"></path></svg><div class="empty-t">This user has no API keys</div><p>Without a key they can’t sign in or call the API. Create one and hand it over securely.</p></div></div>
+</div>
+
+<div class="v-error card"><div class="result" role="alert">
+<svg class="i ter" viewBox="64 64 896 896" fill-rule="evenodd" aria-hidden="true"><path d="{{I.closeCircleFill}}"></path></svg>
+<h2 class="result-t">Couldn’t load this user</h2>
+<p class="result-s">The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs.</p>
+<div class="trace"><span class="sm t3 nowrap">Trace ID</span><code>4bac66ceb4fc4ad8919d96eb2930409b</code><button class="btn btn-t btn-sm btn-ic" aria-label="Copy trace ID"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.copy}}"></path></svg></button></div>
+<div class="result-x"><button class="btn btn-p"><svg class="i" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.reload}}"></path></svg>Retry</button></div>
+</div></div>
+</main>
+</div>
+</div>
+<sc-if value="{{mDisable}}" hint-placeholder-val="{{false}}">
+<div class="mask"><div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="du-t">
+<div class="modal-t"><svg class="i twn" viewBox="64 64 896 896" aria-hidden="true"><path d="{{I.exclamationCircleFill}}"></path></svg><span id="du-t">Disable {{who}}?</span></div>
+<div class="modal-b" style="padding-left: 34px"><p>All of this user’s keys stop working immediately. Their sites keep running. You can enable the user again later.</p></div>
+<div class="modal-f"><button class="btn btn-d" onClick="{{close}}">Cancel</button><button class="btn btn-pdg" onClick="{{confirmDisable}}">Disable user</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{mOnce}}" hint-placeholder-val="{{false}}">
+<div class="mask"><div style="position: sticky; top: 76px; margin: 76px 0 24px; max-width: 100%"><dc-import name="KeyOnce" kind="api" key-name="{{newName}}" on-done="{{close}}" hint-size="520px,480px"></dc-import></div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["iris","evergreen","graphite"],"default":"iris","section":"Theme"},"mode":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Theme"},"view":{"editor":"enum","options":["normal","loading","empty","error"],"default":"normal","section":"State"},"who":{"editor":"enum","options":["alice","admin"],"default":"alice","section":"State"},"modal":{"editor":"enum","options":["","disable","once"],"default":"","section":"State"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+_b(){
+const s=this.state||{},p=this.props||{};
+const pref=s.mode??p.mode??'light';
+let mode=pref;
+if(pref==='system'){mode=(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+const lang=s.lang??p.lang??'en';
+return {scheme:p.scheme??'iris',mode:mode,modePref:pref,lang:lang,zh:lang==='zh',role:p.role??'admin',view:p.view??'normal',health:p.health??'ok',palette:p.palette??'',
+setMode:(m)=>this.setState({mode:m}),setLang:(l)=>this.setState({lang:l})};
+}
+_I(){return {"checkCircle":"M699 353h-46.9c-10.2 0-19.9 4.9-25.9 13.3L469 584.3l-71.2-98.8c-6-8.3-15.6-13.3-25.9-13.3H325c-6.5 0-10.3 7.4-6.5 12.7l124.6 172.8a31.8 31.8 0 0051.7 0l210.6-292c3.9-5.3.1-12.7-6.4-12.7z M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z","closeCircleFill":"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z","copy":"M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h496v688c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.6 9.4 22.6l173.3 173.3c2.2 2.2 4.7 4 7.4 5.5v1.9h4.2c3.5 1.3 7.2 2 11 2H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32zM350 856.2L263.9 770H350v86.2zM664 888H414V746c0-22.1-17.9-40-40-40H232V264h432v624z","delete":"M360 184h-8c4.4 0 8-3.6 8-8v8h304v-8c0 4.4 3.6 8 8 8h-8v72h72v-80c0-35.3-28.7-64-64-64H352c-35.3 0-64 28.7-64 64v80h72v-72zm504 72H160c-17.7 0-32 14.3-32 32v32c0 4.4 3.6 8 8 8h60.4l24.7 523c1.6 34.1 29.8 61 63.9 61h454c34.2 0 62.3-26.8 63.9-61l24.7-523H888c4.4 0 8-3.6 8-8v-32c0-17.7-14.3-32-32-32zM731.3 840H292.7l-24.2-512h487l-24.2 512z","down":"M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z","exclamationCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm-32 232c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V296zm32 440a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","infoCircleFill":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm32 664c0 4.4-3.6 8-8 8h-48c-4.4 0-8-3.6-8-8V456c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v272zm-32-344a48.01 48.01 0 010-96 48.01 48.01 0 010 96z","key":"M608 112c-167.9 0-304 136.1-304 304 0 70.3 23.9 135 63.9 186.5L255.8 713.6l-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l62.3 62.3-44.9 44.9-62.3-62.3a8.19 8.19 0 00-11.4 0l-39.8 39.8a8.19 8.19 0 000 11.4l110.3 111.2c3.1 3.1 8.2 3.1 11.3 0l253.6-253.6A304.1 304.1 0 00608 720c167.9 0 304-136.1 304-304S775.9 112 608 112m161.2 465.2C726.2 620.3 668.9 644 608 644s-118.2-23.7-161.2-66.8C403.7 534.2 380 476.9 380 416s23.7-118.2 66.8-161.2c43-43.1 100.3-66.8 161.2-66.8s118.2 23.7 161.2 66.8c43.1 43 66.8 100.3 66.8 161.2s-23.7 118.2-66.8 161.2","plus":"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z M192 474h672q8 0 8 8v60q0 8-8 8H160q-8 0-8-8v-60q0-8 8-8z","reload":"M909.1 209.3l-56.4 44.1C775.8 155.1 656.2 92 521.9 92 290 92 102.3 279.5 102 511.5 101.7 743.7 289.8 932 521.9 932c181.3 0 335.8-115 394.6-276.1 1.5-4.2-.7-8.9-4.9-10.3l-56.7-19.5a8 8 0 00-10.1 4.8c-1.8 5-3.8 10-5.9 14.9-17.3 41-42.1 77.8-73.7 109.4A344.77 344.77 0 01655.9 829c-42.3 17.9-87.4 27-133.8 27-46.5 0-91.5-9.1-133.8-27A341.5 341.5 0 01279 755.2a342.16 342.16 0 01-73.7-109.4c-17.9-42.4-27-87.4-27-133.9s9.1-91.5 27-133.9c17.3-41 42.1-77.8 73.7-109.4 31.6-31.6 68.4-56.4 109.3-73.8 42.3-17.9 87.4-27 133.8-27 46.5 0 91.5 9.1 133.8 27a341.5 341.5 0 01109.3 73.8c9.9 9.9 19.2 20.4 27.8 31.4l-60.2 47a8 8 0 003 14.1l175.6 43c5 1.2 9.9-2.6 9.9-7.7l.8-180.9c-.1-6.6-7.8-10.3-13-6.2z","stop":"M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372 0-89 31.3-170.8 83.5-234.8l523.3 523.3C682.8 852.7 601 884 512 884zm288.5-137.2L277.2 223.5C341.2 171.3 423 140 512 140c205.4 0 372 166.6 372 372 0 89-31.3 170.8-83.5 234.8z"};}
+
+renderVals(){
+const b=this._b(),s=this.state||{},p=this.props||{},I=this._I();
+const who=p.who??'alice',builtin=who==='admin';
+const role=s.role??(builtin?'ADMIN':'USER');
+const enabled=s.enabled??true;
+const modal=s.modal??p.modal??'';
+const keys=s.keys??(builtin?[{id:1,name:'laptop',prefix:'gwk_3fK9…',at:'2026-11-02',exp:'2027-11-02',used:'Just now'}]:[{id:1,name:'alice-laptop',prefix:'gwk_Yt5r…',at:'2026-09-02',exp:'2027-09-02',used:'2026-12-18 14:32'},{id:2,name:'orders-ci',prefix:'gwk_b7Nq…',at:'2026-10-11',exp:'No expiry',used:'2026-12-17 23:05'}]);
+return Object.assign({},b,{I:I,yes:true,who:who,builtin:builtin,crumbs:'Administration / Users / '+who,
+roleCls:role==='ADMIN'?'tag-p':'',roleL:role==='ADMIN'?'Admin':'User',stCls:enabled?'tag-ok':'tag-n',stIc:enabled?I.checkCircle:I.stop,stL:enabled?'Enabled':'Disabled',
+created:builtin?'2026-08-14':'2026-09-02',sitesL:builtin?'2 sites':'1 site',uRole:role,setRole:(e)=>this.setState({role:e.target.value}),disCls:builtin?'is-dis':'',
+enabled:enabled,enabledL:enabled?'Enabled':'Disabled — all keys revoked',togEnabled:()=>{if(enabled)this.setState({modal:'disable'});else this.setState({enabled:true});},
+keys:keys.map((k)=>Object.assign({},k,{del:()=>this.setState({keys:keys.filter((x)=>x.id!==k.id)})})),
+delWhy:builtin?'The built-in admin can’t be deleted.':who+' still owns 1 site (Order API). Transfer it to another user before deleting.',
+mDisable:modal==='disable',mOnce:modal==='once',newName:who+'-key',close:()=>this.setState({modal:''}),confirmDisable:()=>this.setState({modal:'',enabled:false}),
+openCreate:()=>this.setState({modal:'once',keys:[{id:Date.now(),name:who+'-key',prefix:'gwk_3fK9…',at:'2026-12-18',exp:'2027-03-18',used:'Never'}].concat(keys)})});
+}
+}
+</script>
+</body>
+</html>
