@@ -1,5 +1,10 @@
 import type { Page, Route } from '@playwright/test';
 
+/**
+ * 端到端测试用的假网关:在浏览器里拦截 /api/v1/ 的请求,用内存里的数据回答。
+ * 返回格式、错误码和权限与 manager 一致,只实现测试用得到的部分。
+ */
+
 export interface MockUser {
   id: number;
   name: string;
@@ -9,20 +14,241 @@ export interface MockUser {
 export const ADMIN = { id: 1, name: 'admin', role: 'ADMIN' } satisfies MockUser;
 export const ALICE = { id: 2, name: 'alice', role: 'USER' } satisfies MockUser;
 
-/** 模拟网关接受的密钥 */
+/** 假网关接受的密钥 */
 export const KEYS: Record<string, MockUser> = {
   gwk_admin_e2e_key: ADMIN,
   gwk_alice_e2e_key: ALICE,
 };
 
-interface MockGatewayState {
+interface MockRule {
+  path: string;
+  type: 'PROXY' | 'STATIC';
+  upstream?: string;
+  websocket?: boolean;
+  requireKey?: boolean;
+  readTimeout?: number;
+  spaFallback?: boolean;
+  stripPrefix?: boolean;
+  rateLimit?: { second?: number; minute?: number; hour?: number };
+}
+
+interface MockSite {
+  id: number;
+  name: string;
+  owner: string;
+  domains: string[];
+  forceHttps: boolean;
+  ipAllow: string[];
+  ipDeny: string[];
+  rules: MockRule[];
+  currentRelease: number | null;
+  externalRef: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface MockCertificate {
+  domain: string;
+  state: 'PENDING' | 'ACTIVE' | 'FAILED' | 'EXPIRED';
+  expiresAt: string | null;
+  nextAttemptAt: string | null;
+  lastError: string | null;
+}
+
+interface MockRelease {
+  number: number;
+  size: number;
+  fileCount: number;
+  sha256: string;
+  current: boolean;
+  createdAt: string;
+}
+
+export interface MockGatewayState {
   /** 为 true 时任何请求都返回 401,用来模拟密钥失效 */
   isKeyRevoked: boolean;
   /** 收到的请求,用来检查有没有发请求、密钥有没有出现在地址里 */
   requests: { method: string; url: string; authorization: string | null }[];
+  sites: MockSite[];
+  certificates: Map<number, MockCertificate[]>;
+  releases: Map<number, MockRelease[]>;
+  keys: Map<number, { id: number; name: string; prefix: string; createdAt: string }[]>;
+  upstreams: { id: number; name: string; targets: string[] }[];
 }
 
-function success(route: Route, data: unknown, status = 200) {
+const NOW = '2026-12-18T06:32:00Z';
+/** 域名已被别的用户的站点占用,增加时返回 conflict */
+export const TAKEN_DOMAIN = 'taken.example.com';
+
+function portalDomains(count: number): string[] {
+  const named = [
+    'acme.portal.example.net',
+    'globex.portal.example.net',
+    'legacy.portal.example.net',
+    'shop.example.org',
+  ];
+  return [
+    ...named,
+    ...Array.from(
+      { length: count - named.length },
+      (_, index) => `tenant-${String(index + 1).padStart(4, '0')}.portal.example.net`,
+    ),
+  ];
+}
+
+function createState(): MockGatewayState {
+  const portal = portalDomains(1248);
+  const sites: MockSite[] = [
+    {
+      id: 1,
+      name: 'Customer portals',
+      owner: 'admin',
+      domains: portal,
+      forceHttps: true,
+      ipAllow: [],
+      ipDeny: ['198.51.100.0/24'],
+      rules: [
+        { path: '/', type: 'STATIC', spaFallback: true, stripPrefix: true },
+        {
+          path: '/api/',
+          type: 'PROXY',
+          upstream: 'order-api',
+          websocket: false,
+          requireKey: true,
+          rateLimit: { second: 10, minute: 300 },
+        },
+      ],
+      currentRelease: 7,
+      externalRef: 'crm-4412',
+      createdAt: '2026-10-08T03:02:00Z',
+      updatedAt: NOW,
+    },
+    {
+      id: 2,
+      name: 'Marketing site',
+      owner: 'admin',
+      domains: ['www.example.com', 'example.com'],
+      forceHttps: true,
+      ipAllow: [],
+      ipDeny: [],
+      rules: [{ path: '/', type: 'STATIC', spaFallback: false, stripPrefix: true }],
+      currentRelease: null,
+      externalRef: 'mkt-web',
+      createdAt: '2026-11-01T01:00:00Z',
+      updatedAt: '2026-12-11T01:20:00Z',
+    },
+    {
+      id: 3,
+      name: 'Order API',
+      owner: 'alice',
+      domains: ['api.example.com', TAKEN_DOMAIN],
+      forceHttps: true,
+      ipAllow: ['203.0.113.0/24'],
+      ipDeny: [],
+      rules: [
+        { path: '/', type: 'PROXY', upstream: 'order-api', websocket: false, requireKey: false },
+      ],
+      currentRelease: null,
+      externalRef: 'orders-01',
+      createdAt: '2026-11-03T01:00:00Z',
+      updatedAt: '2026-12-18T05:58:00Z',
+    },
+  ];
+  const certificates = new Map<number, MockCertificate[]>();
+  certificates.set(
+    1,
+    portal.map((domain, index) => {
+      if (domain === 'legacy.portal.example.net') {
+        return {
+          domain,
+          state: 'EXPIRED',
+          expiresAt: '2026-12-02T00:00:00Z',
+          nextAttemptAt: NOW,
+          lastError: 'DNS problem: SERVFAIL looking up A for legacy.portal.example.net',
+        };
+      }
+      if (domain === 'shop.example.org') {
+        return {
+          domain,
+          state: 'FAILED',
+          expiresAt: null,
+          nextAttemptAt: NOW,
+          lastError: 'DNS problem: NXDOMAIN looking up A for shop.example.org',
+        };
+      }
+      if (index % 250 === 7) {
+        return { domain, state: 'PENDING', expiresAt: null, nextAttemptAt: NOW, lastError: null };
+      }
+      return {
+        domain,
+        state: 'ACTIVE',
+        expiresAt: '2027-03-02T00:00:00Z',
+        nextAttemptAt: '2027-02-01T00:00:00Z',
+        lastError: null,
+      };
+    }),
+  );
+  certificates.set(
+    2,
+    sites[1]!.domains.map((domain) => ({
+      domain,
+      state: 'ACTIVE',
+      expiresAt: '2027-03-02T00:00:00Z',
+      nextAttemptAt: null,
+      lastError: null,
+    })),
+  );
+  certificates.set(
+    3,
+    sites[2]!.domains.map((domain) => ({
+      domain,
+      state: 'ACTIVE',
+      expiresAt: '2027-03-02T00:00:00Z',
+      nextAttemptAt: null,
+      lastError: null,
+    })),
+  );
+  const releases = new Map<number, MockRelease[]>();
+  releases.set(1, [
+    {
+      number: 7,
+      size: 4_400_000,
+      fileCount: 312,
+      sha256: '9f2c'.padEnd(60, '0') + 'e41a',
+      current: true,
+      createdAt: '2026-12-16T02:12:00Z',
+    },
+    {
+      number: 6,
+      size: 4_300_000,
+      fileCount: 309,
+      sha256: '51ad'.padEnd(60, '1') + '7c03',
+      current: false,
+      createdAt: '2026-12-09T08:40:00Z',
+    },
+  ]);
+  const keys = new Map<number, { id: number; name: string; prefix: string; createdAt: string }[]>();
+  keys.set(1, [
+    { id: 1, name: 'mobile-app', prefix: 'gsk_7Qm2', createdAt: '2026-11-04T02:20:00Z' },
+  ]);
+  return {
+    isKeyRevoked: false,
+    requests: [],
+    sites,
+    certificates,
+    releases,
+    keys,
+    upstreams: [
+      { id: 1, name: 'order-api', targets: ['backend:8080'] },
+      { id: 2, name: 'billing', targets: ['10.0.3.12:9000', '10.0.3.13:9000'] },
+    ],
+  };
+}
+
+function respond(route: Route, data: unknown, status = 200) {
+  if (status === 204) {
+    return route.fulfill({ status: 204 });
+  }
   return route.fulfill({
     status,
     contentType: 'application/json',
@@ -31,7 +257,12 @@ function success(route: Route, data: unknown, status = 200) {
   });
 }
 
-function failure(route: Route, status: number, errorCode: string) {
+function failure(
+  route: Route,
+  status: number,
+  errorCode: string,
+  details?: Record<string, unknown>,
+) {
   return route.fulfill({
     status,
     contentType: 'application/json',
@@ -41,13 +272,221 @@ function failure(route: Route, status: number, errorCode: string) {
       data: null,
       traceId: 'e2e-trace',
       errorCode,
+      ...(details ? { details } : {}),
     }),
   });
 }
 
-/** 用模拟数据代替网关的管理 API */
+function isValidDomain(domain: string): boolean {
+  return /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*$/.test(domain);
+}
+
+async function handle(route: Route, state: MockGatewayState, user: MockUser): Promise<void> {
+  const request = route.request();
+  const method = request.method();
+  const { pathname } = new URL(request.url());
+  const path = pathname.replace(/^\/api\/v1/, '');
+  const isAdmin = user.role === 'ADMIN';
+  const visibleSites = () => state.sites.filter((site) => isAdmin || site.owner === user.name);
+  const findSite = (id: string | undefined) =>
+    visibleSites().find((site) => String(site.id) === id);
+  const body = () => request.postDataJSON() as Record<string, unknown>;
+  let match: RegExpExecArray | null;
+
+  if (path === '/me' && method === 'GET') {
+    return respond(route, user);
+  }
+  if (path === '/system/status' && method === 'GET') {
+    return isAdmin
+      ? respond(route, {
+          kongReachable: true,
+          inSync: true,
+          acme: { enabled: true, directory: 'acme://letsencrypt.org' },
+          adminDomain: null,
+        })
+      : failure(route, 403, 'FORBIDDEN');
+  }
+  if (path === '/upstreams' && method === 'GET') {
+    return respond(route, state.upstreams);
+  }
+  if (path === '/upstreams' && method === 'POST') {
+    const input = body() as { name: string; targets: string[] };
+    const upstream = { id: state.upstreams.length + 1, name: input.name, targets: input.targets };
+    state.upstreams.push(upstream);
+    return respond(route, upstream, 201);
+  }
+  if (path === '/users' && method === 'GET') {
+    return isAdmin
+      ? respond(
+          route,
+          [ADMIN, ALICE].map((item) => ({ ...item, enabled: true, createdAt: NOW })),
+        )
+      : failure(route, 403, 'FORBIDDEN');
+  }
+  if (path === '/sites' && method === 'GET') {
+    return respond(route, visibleSites());
+  }
+  if (path === '/sites' && method === 'POST') {
+    const input = body() as Omit<
+      MockSite,
+      'id' | 'createdAt' | 'updatedAt' | 'currentRelease' | 'owner' | 'externalRef'
+    > & {
+      owner?: string;
+      externalRef?: string;
+    };
+    const taken = input.domains.filter((domain) =>
+      state.sites.some((site) => site.domains.includes(domain)),
+    );
+    if (taken.length > 0) {
+      return failure(route, 409, 'DOMAIN_CONFLICT', { domains: taken });
+    }
+    const site: MockSite = {
+      ...input,
+      id: Math.max(...state.sites.map((item) => item.id)) + 1,
+      owner: input.owner ?? user.name,
+      externalRef: input.externalRef ?? null,
+      currentRelease: null,
+      createdAt: NOW,
+      updatedAt: NOW,
+    };
+    state.sites.push(site);
+    state.certificates.set(site.id, []);
+    return respond(route, site, 201);
+  }
+  if ((match = /^\/sites\/(\d+)$/.exec(path))) {
+    const site = findSite(match[1]);
+    if (!site) {
+      return failure(route, 404, 'SITE_NOT_FOUND');
+    }
+    if (method === 'GET') {
+      return respond(route, site);
+    }
+    if (method === 'PUT') {
+      Object.assign(site, body(), { updatedAt: NOW });
+      return respond(route, site);
+    }
+    if (method === 'DELETE') {
+      state.sites = state.sites.filter((item) => item.id !== site.id);
+      return respond(route, null, 204);
+    }
+  }
+  if ((match = /^\/sites\/(\d+)\/domains$/.exec(path)) && method === 'POST') {
+    const site = findSite(match[1]);
+    if (!site) {
+      return failure(route, 404, 'SITE_NOT_FOUND');
+    }
+    const results = (body().domains as string[]).map((input) => {
+      const domain = input.trim().toLowerCase();
+      if (!isValidDomain(domain)) {
+        return { input, domain: null, status: 'invalid', message: '域名格式不正确' };
+      }
+      if (site.domains.includes(domain)) {
+        return { input, domain, status: 'exists', message: '域名已在本站点' };
+      }
+      if (state.sites.some((other) => other.domains.includes(domain))) {
+        return { input, domain, status: 'conflict', message: '域名已被其他站点占用' };
+      }
+      site.domains.push(domain);
+      state.certificates
+        .get(site.id)
+        ?.push({ domain, state: 'PENDING', expiresAt: null, nextAttemptAt: null, lastError: null });
+      return { input, domain, status: 'added', message: null };
+    });
+    return respond(route, results);
+  }
+  if ((match = /^\/sites\/(\d+)\/domains\/([^/]+)$/.exec(path)) && method === 'DELETE') {
+    const site = findSite(match[1]);
+    const domain = decodeURIComponent(match[2] ?? '');
+    if (site) {
+      site.domains = site.domains.filter((item) => item !== domain);
+    }
+    return respond(route, null, 204);
+  }
+  if ((match = /^\/sites\/(\d+)\/certificates$/.exec(path)) && method === 'GET') {
+    const site = findSite(match[1]);
+    return site
+      ? respond(
+          route,
+          (state.certificates.get(site.id) ?? []).filter((item) =>
+            site.domains.includes(item.domain),
+          ),
+        )
+      : failure(route, 404, 'SITE_NOT_FOUND');
+  }
+  if ((match = /^\/sites\/(\d+)\/certificates\/([^/]+)\/retry$/.exec(path)) && method === 'POST') {
+    const certificate = state.certificates
+      .get(Number(match[1]))
+      ?.find((item) => item.domain === decodeURIComponent(match![2] ?? ''));
+    return certificate
+      ? respond(route, { ...certificate, nextAttemptAt: NOW })
+      : failure(route, 404, 'DOMAIN_NOT_FOUND');
+  }
+  if ((match = /^\/sites\/(\d+)\/releases$/.exec(path))) {
+    const site = findSite(match[1]);
+    if (!site) {
+      return failure(route, 404, 'SITE_NOT_FOUND');
+    }
+    const releases = state.releases.get(site.id) ?? [];
+    if (method === 'GET') {
+      return respond(route, releases);
+    }
+    if (method === 'POST') {
+      if (!site.rules.some((rule) => rule.type === 'STATIC')) {
+        return failure(route, 409, 'STATIC_RULE_REQUIRED');
+      }
+      const buffer = request.postDataBuffer() ?? Buffer.alloc(0);
+      const sha256 = buffer.length.toString(16).padStart(64, 'a');
+      const current = releases.find((release) => release.current);
+      if (current?.sha256 === sha256) {
+        return respond(route, current, 200);
+      }
+      const release: MockRelease = {
+        number: Math.max(0, ...releases.map((item) => item.number)) + 1,
+        size: buffer.length * 3,
+        fileCount: 12,
+        sha256,
+        current: true,
+        createdAt: NOW,
+      };
+      releases.forEach((item) => {
+        item.current = false;
+      });
+      releases.unshift(release);
+      state.releases.set(site.id, releases);
+      site.currentRelease = release.number;
+      return respond(route, release, 201);
+    }
+  }
+  if ((match = /^\/sites\/(\d+)\/releases\/(\d+)\/activate$/.exec(path)) && method === 'POST') {
+    const site = findSite(match[1]);
+    const releases = site ? (state.releases.get(site.id) ?? []) : [];
+    const target = releases.find((release) => String(release.number) === match![2]);
+    if (!site || !target) {
+      return failure(route, 404, 'RELEASE_NOT_FOUND');
+    }
+    releases.forEach((release) => {
+      release.current = release === target;
+    });
+    site.currentRelease = target.number;
+    return respond(route, target);
+  }
+  if ((match = /^\/sites\/(\d+)\/keys$/.exec(path))) {
+    const siteId = Number(match[1]);
+    const keys = state.keys.get(siteId) ?? [];
+    if (method === 'GET') {
+      return respond(route, keys);
+    }
+    const name = body().name as string;
+    const key = { id: keys.length + 10, name, prefix: 'gsk_e2eN', createdAt: NOW };
+    state.keys.set(siteId, [...keys, key]);
+    return respond(route, { id: key.id, name, key: 'gsk_e2eNewAccessKey0123456789' }, 201);
+  }
+  return failure(route, 404, 'NOT_FOUND');
+}
+
+/** 用假网关代替管理 API。每个页面一份独立的数据 */
 export async function mockGateway(page: Page): Promise<MockGatewayState> {
-  const state: MockGatewayState = { isKeyRevoked: false, requests: [] };
+  const state = createState();
   await page.route('**/api/v1/**', async (route) => {
     const request = route.request();
     const authorization = request.headers().authorization ?? null;
@@ -56,22 +495,7 @@ export async function mockGateway(page: Page): Promise<MockGatewayState> {
     if (!user || state.isKeyRevoked) {
       return failure(route, 401, 'UNAUTHORIZED');
     }
-    const { pathname } = new URL(request.url());
-    switch (pathname) {
-      case '/api/v1/me':
-        return success(route, user);
-      case '/api/v1/system/status':
-        return user.role === 'ADMIN'
-          ? success(route, {
-              kongReachable: true,
-              inSync: true,
-              acme: { enabled: true, directory: 'acme://letsencrypt.org' },
-              adminDomain: null,
-            })
-          : failure(route, 403, 'FORBIDDEN');
-      default:
-        return failure(route, 404, 'NOT_FOUND');
-    }
+    return handle(route, state, user);
   });
   return state;
 }
