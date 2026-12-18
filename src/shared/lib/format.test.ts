@@ -6,6 +6,8 @@ import {
   formatDateTime,
   formatNumber,
   formatRelativeTime,
+  formatTimeWithSeconds,
+  isSameDay,
 } from './format';
 
 describe('formatDateTime', () => {
@@ -17,6 +19,14 @@ describe('formatDateTime', () => {
 
   it('无法识别的时间返回空字符串', () => {
     expect(formatDateTime('not a date')).toBe('');
+  });
+
+  it('只显示时间;按本地时区判断是不是同一天', () => {
+    const date = new Date(2026, 11, 18, 9, 5, 30);
+    expect(formatTimeWithSeconds(date)).toBe('09:05:30');
+    expect(isSameDay(date, new Date(2026, 11, 18, 23, 59))).toBe(true);
+    expect(isSameDay(date, new Date(2026, 11, 19, 0, 0))).toBe(false);
+    expect(isSameDay('not a date', date)).toBe(false);
   });
 });
 

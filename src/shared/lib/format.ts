@@ -41,6 +41,26 @@ export function formatTime(value: DateInput): string {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+/** 14:32:08,浏览器的时区 */
+export function formatTimeWithSeconds(value: DateInput): string {
+  const date = toDate(value);
+  if (!date) {
+    return '';
+  }
+  return `${formatTime(date)}:${pad(date.getSeconds())}`;
+}
+
+/** 在浏览器的时区里是不是同一天 */
+export function isSameDay(left: DateInput, right: DateInput): boolean {
+  const leftDate = toDate(left);
+  const rightDate = toDate(right);
+  return (
+    leftDate !== undefined &&
+    rightDate !== undefined &&
+    formatDate(leftDate) === formatDate(rightDate)
+  );
+}
+
 /** 2026-12-18,浏览器的时区 */
 export function formatDate(value: DateInput): string {
   const date = toDate(value);

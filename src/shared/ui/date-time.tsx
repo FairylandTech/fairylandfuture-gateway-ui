@@ -6,6 +6,8 @@ import {
   formatDateTimeWithSeconds,
   formatFullDateTime,
   formatRelativeTime,
+  formatTime,
+  formatTimeWithSeconds,
 } from '@/shared/lib/format';
 
 export interface DateTimeProps {
@@ -15,16 +17,27 @@ export interface DateTimeProps {
   isRelative?: boolean;
   /** 精确到秒 */
   hasSeconds?: boolean;
+  /** 只显示时间,不显示日期。用在已经知道是哪一天的地方 */
+  isTimeOnly?: boolean;
 }
 
 /** 时间按浏览器的时区显示,悬停时显示完整的时间 */
-export function DateTime({ value, isRelative = false, hasSeconds = false }: DateTimeProps) {
+export function DateTime({
+  value,
+  isRelative = false,
+  hasSeconds = false,
+  isTimeOnly = false,
+}: DateTimeProps) {
   const language = useLanguage();
   const text = isRelative
     ? formatRelativeTime(value, language)
-    : hasSeconds
-      ? formatDateTimeWithSeconds(value)
-      : formatDateTime(value);
+    : isTimeOnly
+      ? hasSeconds
+        ? formatTimeWithSeconds(value)
+        : formatTime(value)
+      : hasSeconds
+        ? formatDateTimeWithSeconds(value)
+        : formatDateTime(value);
   return (
     <Tooltip title={formatFullDateTime(value, language)}>
       <time dateTime={value}>{text}</time>
