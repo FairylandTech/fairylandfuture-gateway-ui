@@ -40,7 +40,11 @@ export function renderWithProviders(ui: ReactElement, { path = '/', user }: Rend
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
         <SessionProvider store={sessionStore}>
-          <ConfigProvider button={{ autoInsertSpace: false, loadingIcon: <LoadingOutlined /> }}>
+          {/* jsdom 里动画不会结束,关掉动画,对话框关闭后立即移除内容 */}
+          <ConfigProvider
+            button={{ autoInsertSpace: false, loadingIcon: <LoadingOutlined /> }}
+            theme={{ token: { motion: false } }}
+          >
             <AntApp>
               <RouterProvider router={router} />
             </AntApp>

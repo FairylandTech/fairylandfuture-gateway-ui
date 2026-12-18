@@ -24,6 +24,11 @@ if (typeof window.matchMedia !== 'function') {
   });
 }
 
+// 全局搜索用它把当前项滚到可见的位置
+if (typeof Element.prototype.scrollIntoView !== 'function') {
+  Element.prototype.scrollIntoView = () => undefined;
+}
+
 if (typeof window.ResizeObserver !== 'function') {
   window.ResizeObserver = class {
     observe() {
