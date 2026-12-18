@@ -5,7 +5,7 @@ Fairyland Gateway 的管理前端:一个 React 单页应用,打包成 Docker 镜
 ## 现在的状态
 
 - **设计已经完成**,在 [`design/`](design/README.md)。
-- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。业务模块目前只有 `auth` 和 `system`(顶栏的健康指示),其他路由先用 `src/pages/pending-page.tsx` 占位,实现后删掉占位页。
+- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。站点(列表、新建、详情的各个标签页)已经完成,其他路由先用 `src/pages/pending-page.tsx` 占位,实现后删掉占位页。
 - 完整的实现需求在 gateway 仓库:`../gateway/docs/prompts/03-admin-ui-frontend.md`。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
 
 ## 先读什么
