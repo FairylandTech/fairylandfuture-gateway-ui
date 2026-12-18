@@ -46,6 +46,12 @@ function findLocalePairs(directory: string): [string, string][] {
     return [[englishFile, join(directory, 'zh-CN.json')]];
   } catch {
     const englishDirectory = join(directory, 'en');
+    try {
+      statSync(englishDirectory);
+    } catch {
+      // 目录里没有语言文件,下面报告缺少 en.json
+      return [[englishFile, join(directory, 'zh-CN.json')]];
+    }
     return readdirSync(englishDirectory)
       .filter((name) => name.endsWith('.json'))
       .map((name) => [join(englishDirectory, name), join(directory, 'zh-CN', name)]);
