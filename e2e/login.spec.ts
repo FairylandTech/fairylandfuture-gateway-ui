@@ -87,6 +87,8 @@ test('请求返回 401 后回到登录页,登录后回到原来的页面', async
   await page.goto('/login');
   await signIn(page, 'gwk_admin_e2e_key');
   await expectSignedIn(page);
+  // 等总览的请求都完成:否则旧页面上还没返回的请求会先拿到 401,在换页之前就结束会话
+  await page.waitForLoadState('networkidle');
 
   gateway.isKeyRevoked = true;
   await page.goto('/upstreams?q=order');
