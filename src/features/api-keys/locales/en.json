@@ -1,0 +1,69 @@
+{
+  "page": {
+    "title": "My API keys",
+    "description": "API keys call the management API and sign you in to this console. They start with <code>gwk_</code>.",
+    "errorTitle": "Couldn’t load API keys",
+    "emptyTitle": "No API keys of your own yet",
+    "emptyDescription": "You are signed in with the built-in admin key from the server’s <code>.env</code>. Create a key of your own, so that the built-in one stays on the server."
+  },
+  "list": {
+    "columns": {
+      "name": "Name",
+      "key": "Key",
+      "created": "Created",
+      "expires": "Expires",
+      "lastUsed": "Last used",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "noExpiry": "No expiry",
+    "count_one": "{{count, number}} key",
+    "count_other": "{{count, number}} keys"
+  },
+  "create": {
+    "button": "Create API key",
+    "title": "Create API key",
+    "titleForUser": "Create API key for {{name}}",
+    "name": "Name",
+    "nameHelp": "Name it after where the key is used, such as a laptop or a CI job.",
+    "nameRequired": "Enter a name.",
+    "nameTooLong": "Use at most 100 characters.",
+    "expires": "Expires",
+    "choices": {
+      "30d": "30 days",
+      "90d": "90 days",
+      "1y": "1 year",
+      "custom": "Custom",
+      "never": "No expiry"
+    },
+    "customDate": "Expiry date",
+    "expiresOn": "Expires on {{date}}.",
+    "neverExpires": "The key works until it is deleted.",
+    "limit": "A new key can’t outlive the key you are signed in with, which expires on {{date}}.",
+    "tooLate": "Pick a date no later than {{date}}.",
+    "dateRequired": "Pick an expiry date.",
+    "onceNote": "The full key is shown only once, right after it is created.",
+    "submit": "Create",
+    "cancel": "Cancel",
+    "failed": "Couldn’t create the API key"
+  },
+  "once": {
+    "title": "API key “{{name}}” created",
+    "label": "API key"
+  },
+  "delete": {
+    "button": "Delete",
+    "label": "Delete API key {{name}}",
+    "title": "Delete API key “{{name}}”?",
+    "description": "Anything that uses this key stops working immediately. This can’t be undone.",
+    "currentDescription": "This is the key you are signed in with. Deleting it signs you out right away, and anything else that uses it stops working. This can’t be undone.",
+    "confirm": "Delete key",
+    "done": "API key {{name}} deleted"
+  },
+  "user": {
+    "title": "API keys of {{name}}",
+    "create": "Create key for {{name}}",
+    "emptyTitle": "This user has no API keys",
+    "emptyDescription": "Without a key they can’t sign in or call the API. Create one and hand it over securely."
+  }
+}

@@ -1,0 +1,17 @@
+.alert {
+  margin-bottom: var(--ant-margin);
+}
+
+.datePicker {
+  width: 100%;
+}
+
+.card {
+  margin-top: var(--ant-margin);
+}
+
+.borderedTable {
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}

@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useCallback, useContext } from 'react';
 import { useStore } from 'zustand';
 
 import { isAdmin, type CurrentUser } from '../model/session';
@@ -30,4 +30,15 @@ export function useIsAdmin(): boolean {
 export function useSignOut(): () => void {
   const endSession = useSession((state) => state.endSession);
   return () => endSession('signed-out');
+}
+
+/**
+ * 判断一个 API Key 是不是当前登录用的:与当前密钥开头相同。只返回判断的函数,不把密钥交给调用方。
+ */
+export function useIsCurrentApiKey(): (prefix: string) => boolean {
+  const apiKey = useSession((state) => state.apiKey);
+  return useCallback(
+    (prefix: string) => apiKey !== null && prefix !== '' && apiKey.startsWith(prefix),
+    [apiKey],
+  );
 }

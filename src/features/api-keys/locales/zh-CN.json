@@ -1,0 +1,68 @@
+{
+  "page": {
+    "title": "我的 API Key",
+    "description": "API Key 用来调用管理 API 和登录这个页面,以 <code>gwk_</code> 开头。",
+    "errorTitle": "API Key 加载失败",
+    "emptyTitle": "你还没有自己的 API Key",
+    "emptyDescription": "你现在用的是服务器 <code>.env</code> 里的内置管理员密钥。建议为自己创建单独的密钥,内置的密钥留在服务器上。"
+  },
+  "list": {
+    "columns": {
+      "name": "名称",
+      "key": "密钥",
+      "created": "创建时间",
+      "expires": "过期时间",
+      "lastUsed": "最近使用",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "noExpiry": "不过期",
+    "count_other": "{{count, number}} 个密钥"
+  },
+  "create": {
+    "button": "创建 API Key",
+    "title": "创建 API Key",
+    "titleForUser": "为 {{name}} 创建 API Key",
+    "name": "名称",
+    "nameHelp": "用使用它的地方命名,例如笔记本电脑或者某个 CI 任务。",
+    "nameRequired": "请填写名称。",
+    "nameTooLong": "最多 100 个字符。",
+    "expires": "过期时间",
+    "choices": {
+      "30d": "30 天",
+      "90d": "90 天",
+      "1y": "1 年",
+      "custom": "自定义",
+      "never": "不过期"
+    },
+    "customDate": "过期日期",
+    "expiresOn": "{{date}} 过期。",
+    "neverExpires": "删除之前一直有效。",
+    "limit": "新密钥的有效期不能超过当前登录用的密钥,它在 {{date}} 过期。",
+    "tooLate": "请选择不晚于 {{date}} 的日期。",
+    "dateRequired": "请选择过期日期。",
+    "onceNote": "完整的密钥只在创建后显示一次。",
+    "submit": "创建",
+    "cancel": "取消",
+    "failed": "无法创建 API Key"
+  },
+  "once": {
+    "title": "已创建 API Key“{{name}}”",
+    "label": "API Key"
+  },
+  "delete": {
+    "button": "删除",
+    "label": "删除 API Key {{name}}",
+    "title": "删除 API Key“{{name}}”?",
+    "description": "使用这个密钥的程序立即无法访问,不能恢复。",
+    "currentDescription": "这是你现在登录用的密钥。删除后你会立即退出登录,使用它的其他程序也立即无法访问,不能恢复。",
+    "confirm": "删除密钥",
+    "done": "已删除 API Key {{name}}"
+  },
+  "user": {
+    "title": "{{name}} 的 API Key",
+    "create": "为 {{name}} 创建密钥",
+    "emptyTitle": "这个用户还没有 API Key",
+    "emptyDescription": "没有密钥就不能登录和调用 API。创建一个,并通过安全的方式交给对方。"
+  }
+}

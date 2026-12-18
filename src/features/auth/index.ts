@@ -4,7 +4,13 @@ import zhCN from './locales/zh-CN.json';
 export { clearQueriesOnSignOut, connectSessionToHttpClient } from './api/session-client';
 export { LoginForm, type LoginFormProps } from './components/login-form';
 export { SessionGate } from './components/session-gate';
-export { useCurrentUser, useIsAdmin, useSession, useSignOut } from './components/session-hooks';
+export {
+  useCurrentUser,
+  useIsAdmin,
+  useIsCurrentApiKey,
+  useSession,
+  useSignOut,
+} from './components/session-hooks';
 export { SessionProvider } from './components/session-provider';
 export { UserMenu } from './components/user-menu';
 export { isAdmin, type CurrentUser, type UserRole } from './model/session';
