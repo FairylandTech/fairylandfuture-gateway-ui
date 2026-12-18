@@ -22,6 +22,14 @@
   margin-top: var(--ant-margin-sm);
 }
 
+/*
+ * 窄屏放不下时,Ant Design 在 tablist 里加一个“更多”按钮,不符合 tablist 只含 tab 的要求。
+ * 标签可以横向滑动,两端有渐隐提示;用左右键切换时当前标签会滚进可见范围。
+ */
+.tabs.tabs :global(.ant-tabs-nav-operations) {
+  display: none;
+}
+
 .count.count {
   margin: 0;
   font-variant-numeric: tabular-nums;

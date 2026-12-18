@@ -27,6 +27,17 @@ export function AppLayout() {
 
   return (
     <Layout className={styles.appLayout}>
+      {/* 键盘用户跳过导航和顶栏。用按钮式的处理,不改动地址 */}
+      <a
+        href="#main-content"
+        className={styles.skipLink}
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
+        {t('nav.skipToContent')}
+      </a>
       {isWide ? (
         <Layout.Sider
           width={SIDER_WIDTH}
@@ -74,10 +85,9 @@ export function AppLayout() {
       )}
       <Layout>
         <AppHeader onOpenNavigation={isWide ? undefined : () => setIsDrawerOpen(true)} />
-        <Layout.Content className={styles.content}>
-          <main>
-            <Outlet />
-          </main>
+        {/* Layout.Content 渲染成 <main> */}
+        <Layout.Content id="main-content" tabIndex={-1} className={styles.content}>
+          <Outlet />
         </Layout.Content>
       </Layout>
     </Layout>

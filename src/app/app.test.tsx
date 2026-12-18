@@ -174,7 +174,7 @@ describe('语言', () => {
     await waitFor(() => expect(document.title).toBe('后端 · Fairyland Gateway'));
 
     const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: '语言' }));
+    await user.click(screen.getByRole('button', { name: '语言:简体中文' }));
     await user.click(await screen.findByRole('menuitem', { name: 'English' }));
 
     await waitFor(() => expect(window.location.pathname).toBe('/upstreams'));

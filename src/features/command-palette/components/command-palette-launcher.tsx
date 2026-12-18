@@ -54,12 +54,14 @@ export function CommandPaletteLauncher({ isCompact = false }: CommandPaletteLaun
         <Button
           className={styles.trigger}
           icon={<SearchOutlined aria-hidden />}
-          aria-label={label}
           aria-keyshortcuts="Meta+K Control+K"
           onClick={() => setIsOpen(true)}
         >
           <span className={styles.text}>{t('trigger.text')}</span>
-          <kbd className={styles.kbd}>{shortcut}</kbd>
+          {/* 名称就是“搜索”,快捷键由 aria-keyshortcuts 说明 */}
+          <kbd className={styles.kbd} aria-hidden>
+            {shortcut}
+          </kbd>
         </Button>
       )}
       <CommandPalette isOpen={isOpen} onClose={() => setIsOpen(false)} />

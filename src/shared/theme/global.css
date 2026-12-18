@@ -27,6 +27,17 @@ textarea.ant-input:focus-visible {
   outline: none;
 }
 
+/* 段落和提示框里的链接加下划线,不只靠颜色与旁边的文字区分 */
+.ant-typography a,
+.ant-alert a {
+  text-decoration: underline;
+}
+
+/* 提示框的底色上,链接用提示框的文字颜色才有足够的对比度 */
+.ant-alert a {
+  color: inherit;
+}
+
 /* 菜单选中项的字重 */
 .ant-menu-item-selected {
   font-weight: 500;

@@ -51,7 +51,12 @@ export function LanguageSwitch({ variant = 'menu' }: LanguageSwitchProps) {
       }}
     >
       <Tooltip title={t('language.label')}>
-        <Button type="text" icon={<GlobalOutlined aria-hidden />} aria-label={t('language.label')}>
+        <Button
+          type="text"
+          icon={<GlobalOutlined aria-hidden />}
+          // 读屏的名称要包含画面上的文字(当前语言)
+          aria-label={t('language.current', { language: t(`language.${language}`) })}
+        >
           {t(`language.${language}`)}
         </Button>
       </Tooltip>

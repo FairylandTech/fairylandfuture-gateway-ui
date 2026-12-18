@@ -36,7 +36,8 @@
     "label": "Language",
     "en": "English",
     "zh-CN": "简体中文",
-    "switchTo": "Switch language to {{language}}"
+    "switchTo": "Switch language to {{language}}",
+    "current": "Language: {{language}}"
   },
   "theme": {
     "label": "Theme",

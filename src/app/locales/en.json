@@ -32,7 +32,8 @@
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
     "openMenu": "Open navigation",
-    "closeMenu": "Close navigation"
+    "closeMenu": "Close navigation",
+    "skipToContent": "Skip to main content"
   },
   "header": {
     "breadcrumb": "Breadcrumb",

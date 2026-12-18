@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
+import { useKeyboardScrollableTable } from '@/shared/hooks/use-keyboard-scrollable-table';
 import { DateTime } from '@/shared/ui/date-time';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { ErrorAlert } from '@/shared/ui/error-alert';
@@ -32,6 +33,7 @@ export function AuditLogsList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const filters = parseAuditLogFilters(searchParams);
   const logsQuery = useAuditLogsInfiniteQuery();
+  const tableRef = useKeyboardScrollableTable<HTMLDivElement>(t('page.title'));
   const logs = useMemo(() => logsQuery.data?.pages.flat() ?? [], [logsQuery.data]);
   const users = useMemo(
     () =>
@@ -132,97 +134,100 @@ export function AuditLogsList() {
           className={styles.filter}
         />
       </Flex>
-      <Table<AuditLog>
-        size="middle"
-        rowKey="id"
-        pagination={false}
-        dataSource={visible}
-        scroll={{ x: 1100 }}
-        className={styles.table}
-        locale={{
-          emptyText: (
-            <EmptyState
-              icon={<SearchOutlined aria-hidden />}
-              title={t('filters.noMatchTitle')}
-              description={t('filters.noMatchDescription')}
-              action={
-                <Typography.Link
-                  onClick={() => updateFilters({ user: null, method: null, status: null })}
+      <div ref={tableRef}>
+        <Table<AuditLog>
+          size="middle"
+          rowKey="id"
+          pagination={false}
+          dataSource={visible}
+          scroll={{ x: 1100 }}
+          className={styles.table}
+          locale={{
+            emptyText: (
+              <EmptyState
+                icon={<SearchOutlined aria-hidden />}
+                title={t('filters.noMatchTitle')}
+                description={t('filters.noMatchDescription')}
+                action={
+                  <Typography.Link
+                    onClick={() => updateFilters({ user: null, method: null, status: null })}
+                  >
+                    {t('common:actions.clearFilters')}
+                  </Typography.Link>
+                }
+              />
+            ),
+          }}
+          footer={() => (
+            <Flex vertical align="center" gap={8}>
+              {logsQuery.isFetchNextPageError ? (
+                <ErrorAlert error={logsQuery.error} title={t('page.loadMoreFailed')} />
+              ) : null}
+              {logsQuery.hasNextPage ? (
+                <Button
+                  icon={<DownOutlined aria-hidden />}
+                  loading={logsQuery.isFetchingNextPage}
+                  onClick={() => void logsQuery.fetchNextPage()}
                 >
-                  {t('common:actions.clearFilters')}
-                </Typography.Link>
-              }
-            />
-          ),
-        }}
-        footer={() => (
-          <Flex vertical align="center" gap={8}>
-            {logsQuery.isFetchNextPageError ? (
-              <ErrorAlert error={logsQuery.error} title={t('page.loadMoreFailed')} />
-            ) : null}
-            {logsQuery.hasNextPage ? (
-              <Button
-                icon={<DownOutlined aria-hidden />}
-                loading={logsQuery.isFetchingNextPage}
-                onClick={() => void logsQuery.fetchNextPage()}
-              >
-                {t('page.loadMore', { count: AUDIT_LOG_PAGE_SIZE })}
-              </Button>
-            ) : (
-              <Typography.Text type="secondary">{t('page.end')}</Typography.Text>
-            )}
-            <Typography.Text type="secondary">
-              {isAuditLogFiltered(filters)
-                ? t('page.filteredCount', { count: visible.length, total: logs.length })
-                : t('page.count', { count: logs.length })}
-            </Typography.Text>
-          </Flex>
-        )}
-        columns={[
-          {
-            key: 'time',
-            title: t('columns.time'),
-            width: 190,
-            render: (_, log) => <DateTime value={log.createdAt} hasSeconds />,
-          },
-          {
-            key: 'user',
-            title: t('columns.user'),
-            width: 120,
-            render: (_, log) => <MonoText>{log.user}</MonoText>,
-          },
-          {
-            key: 'method',
-            title: t('columns.method'),
-            width: 100,
-            render: (_, log) => <MethodTag method={log.method} />,
-          },
-          {
-            key: 'path',
-            title: t('columns.path'),
-            width: 300,
-            render: (_, log) => <MonoText isEllipsis>{log.path}</MonoText>,
-          },
-          {
-            key: 'status',
-            title: t('columns.status'),
-            width: 90,
-            render: (_, log) => <StatusCodeTag status={log.status} />,
-          },
-          {
-            key: 'detail',
-            title: t('columns.detail'),
-            // 后端生成的说明,原样显示
-            render: (_, log) => log.detail ?? <Typography.Text type="secondary">—</Typography.Text>,
-          },
-          {
-            key: 'ip',
-            title: t('columns.ip'),
-            width: 150,
-            render: (_, log) => <MonoText>{log.ip}</MonoText>,
-          },
-        ]}
-      />
+                  {t('page.loadMore', { count: AUDIT_LOG_PAGE_SIZE })}
+                </Button>
+              ) : (
+                <Typography.Text type="secondary">{t('page.end')}</Typography.Text>
+              )}
+              <Typography.Text type="secondary">
+                {isAuditLogFiltered(filters)
+                  ? t('page.filteredCount', { count: visible.length, total: logs.length })
+                  : t('page.count', { count: logs.length })}
+              </Typography.Text>
+            </Flex>
+          )}
+          columns={[
+            {
+              key: 'time',
+              title: t('columns.time'),
+              width: 190,
+              render: (_, log) => <DateTime value={log.createdAt} hasSeconds />,
+            },
+            {
+              key: 'user',
+              title: t('columns.user'),
+              width: 120,
+              render: (_, log) => <MonoText>{log.user}</MonoText>,
+            },
+            {
+              key: 'method',
+              title: t('columns.method'),
+              width: 100,
+              render: (_, log) => <MethodTag method={log.method} />,
+            },
+            {
+              key: 'path',
+              title: t('columns.path'),
+              width: 300,
+              render: (_, log) => <MonoText isEllipsis>{log.path}</MonoText>,
+            },
+            {
+              key: 'status',
+              title: t('columns.status'),
+              width: 90,
+              render: (_, log) => <StatusCodeTag status={log.status} />,
+            },
+            {
+              key: 'detail',
+              title: t('columns.detail'),
+              // 后端生成的说明,原样显示
+              render: (_, log) =>
+                log.detail ?? <Typography.Text type="secondary">—</Typography.Text>,
+            },
+            {
+              key: 'ip',
+              title: t('columns.ip'),
+              width: 150,
+              render: (_, log) => <MonoText>{log.ip}</MonoText>,
+            },
+          ]}
+        />
+      </div>
     </>
   );
 }

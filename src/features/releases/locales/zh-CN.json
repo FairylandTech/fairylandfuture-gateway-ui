@@ -32,7 +32,7 @@
     },
     "copySha": "复制 SHA-256",
     "switch": "切换到这个版本",
-    "switchTo": "切换到版本 #{{number}}",
+    "switchTo": "切换到这个版本(#{{number}})",
     "emptyTitle": "还没有发布",
     "emptyDescription": "上传的第一个 zip 会成为版本 #1,并立即生效。",
     "errorTitle": "发布版本加载失败"

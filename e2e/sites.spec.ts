@@ -110,7 +110,7 @@ test.describe('站点', () => {
     await expect(page.getByText('Release #8 is live')).toBeVisible();
     await expect(page.getByRole('row', { name: /#8.*In use/ })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Switch to release #7' }).click();
+    await page.getByRole('button', { name: 'Switch to this release (#7)' }).click();
     await page.getByRole('button', { name: 'Switch release' }).click();
     await expect(page.getByText('Release #7 is now in use')).toBeVisible();
     await expect(page.getByRole('row', { name: /#7.*In use/ })).toBeVisible();

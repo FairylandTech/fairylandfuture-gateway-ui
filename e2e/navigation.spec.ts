@@ -37,7 +37,7 @@ test('切换语言后停留在同一个页面,地址的前缀改变', async ({ p
   await signIn(page, 'gwk_admin_e2e_key');
   await expect(page).toHaveURL('/upstreams?q=order');
 
-  await page.getByRole('button', { name: 'Language' }).click();
+  await page.getByRole('button', { name: 'Language: English' }).click();
   await page.getByRole('menuitem', { name: '简体中文' }).click();
 
   await expect(page).toHaveURL('/zh-CN/upstreams?q=order');

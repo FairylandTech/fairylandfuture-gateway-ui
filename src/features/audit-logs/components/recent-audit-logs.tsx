@@ -3,6 +3,7 @@ import { Card, Flex, Skeleton, Table } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTE_PATHS } from '@/shared/config/route-paths';
+import { useKeyboardScrollableTable } from '@/shared/hooks/use-keyboard-scrollable-table';
 import { useNow } from '@/shared/hooks/use-now';
 import { LocalizedLink } from '@/shared/i18n/localized-link';
 import { isSameDay } from '@/shared/lib/format';
@@ -24,6 +25,7 @@ export function RecentAuditLogs() {
   const logsQuery = useRecentAuditLogsQuery(RECENT_LIMIT);
   const now = useNow(60_000);
   const logs = logsQuery.data;
+  const tableRef = useKeyboardScrollableTable<HTMLDivElement>(t('recent.title'));
 
   return (
     <Card
@@ -37,48 +39,50 @@ export function RecentAuditLogs() {
       styles={{ body: { padding: 0 } }}
     >
       {logs ? (
-        <Table<AuditLog>
-          rowKey="id"
-          size="middle"
-          pagination={false}
-          dataSource={logs}
-          scroll={{ x: 'max-content' }}
-          locale={{ emptyText: t('recent.empty') }}
-          columns={[
-            {
-              key: 'time',
-              title: t('columns.time'),
-              render: (_, log) => (
-                <DateTime
-                  value={log.createdAt}
-                  hasSeconds
-                  isTimeOnly={isSameDay(log.createdAt, now)}
-                />
-              ),
-            },
-            {
-              key: 'user',
-              title: t('columns.user'),
-              render: (_, log) => <MonoText>{log.user || '—'}</MonoText>,
-            },
-            {
-              key: 'request',
-              title: t('columns.request'),
-              render: (_, log) => (
-                <Flex align="center" gap={8}>
-                  <MethodTag method={log.method} />
-                  <MonoText>{log.path}</MonoText>
-                </Flex>
-              ),
-            },
-            {
-              key: 'status',
-              title: t('columns.status'),
-              align: 'end',
-              render: (_, log) => <StatusCodeTag status={log.status} />,
-            },
-          ]}
-        />
+        <div ref={tableRef}>
+          <Table<AuditLog>
+            rowKey="id"
+            size="middle"
+            pagination={false}
+            dataSource={logs}
+            scroll={{ x: 'max-content' }}
+            locale={{ emptyText: t('recent.empty') }}
+            columns={[
+              {
+                key: 'time',
+                title: t('columns.time'),
+                render: (_, log) => (
+                  <DateTime
+                    value={log.createdAt}
+                    hasSeconds
+                    isTimeOnly={isSameDay(log.createdAt, now)}
+                  />
+                ),
+              },
+              {
+                key: 'user',
+                title: t('columns.user'),
+                render: (_, log) => <MonoText>{log.user || '—'}</MonoText>,
+              },
+              {
+                key: 'request',
+                title: t('columns.request'),
+                render: (_, log) => (
+                  <Flex align="center" gap={8}>
+                    <MethodTag method={log.method} />
+                    <MonoText>{log.path}</MonoText>
+                  </Flex>
+                ),
+              },
+              {
+                key: 'status',
+                title: t('columns.status'),
+                align: 'end',
+                render: (_, log) => <StatusCodeTag status={log.status} />,
+              },
+            ]}
+          />
+        </div>
       ) : logsQuery.isError ? (
         <ErrorState
           title={t('recent.errorTitle')}

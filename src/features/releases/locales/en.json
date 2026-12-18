@@ -33,7 +33,7 @@
     },
     "copySha": "Copy SHA-256",
     "switch": "Switch to this release",
-    "switchTo": "Switch to release #{{number}}",
+    "switchTo": "Switch to this release (#{{number}})",
     "emptyTitle": "No releases yet",
     "emptyDescription": "The first zip you upload becomes release #1 and goes live right away.",
     "errorTitle": "Couldn’t load releases"

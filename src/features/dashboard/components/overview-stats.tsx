@@ -53,12 +53,14 @@ function CertificatesCard({ overview }: { overview: Overview }) {
   const extras = useThemeExtras();
   const totals = overview.certificates;
   const total = countCertificates(totals);
+  // 文字的颜色;状态条上“已过期”用实心标签的颜色,与“签发失败”区分
   const colors: Record<CertificateSegment, string> = {
     active: token.colorSuccess,
     pending: token.colorInfo,
     failed: token.colorError,
-    expired: extras.errorSolid,
+    expired: token.colorError,
   };
+  const barColors: Record<CertificateSegment, string> = { ...colors, expired: extras.errorSolid };
 
   return (
     <Card className={styles.card}>
@@ -95,7 +97,7 @@ function CertificatesCard({ overview }: { overview: Overview }) {
             <span
               key={segment}
               className={styles.segment}
-              style={{ flexGrow: totals[segment], background: colors[segment] }}
+              style={{ flexGrow: totals[segment], background: barColors[segment] }}
             />
           ))}
         </div>

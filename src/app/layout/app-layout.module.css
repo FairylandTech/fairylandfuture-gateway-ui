@@ -40,6 +40,27 @@
   border-top: var(--ant-line-width) solid var(--ant-color-border-secondary);
 }
 
+.skipLink {
+  position: fixed;
+  top: var(--ant-margin-xs);
+  left: var(--ant-margin-xs);
+  z-index: 1100;
+  padding: var(--ant-padding-xs) var(--ant-padding);
+  color: var(--ant-color-text-light-solid);
+  background: var(--ant-color-primary);
+  border-radius: var(--ant-border-radius);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+/* 主要内容由“跳到主要内容”聚焦,不需要焦点环 */
+.content:focus {
+  outline: none;
+}
+
 .content {
   padding: var(--ant-padding-lg);
   min-width: 0;
