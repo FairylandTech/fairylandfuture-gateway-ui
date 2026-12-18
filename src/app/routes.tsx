@@ -16,7 +16,10 @@ import type { RouteHandle } from './route-handle';
 const SITES_PARENT = [
   { titleKey: 'sites', path: ROUTE_PATHS.sites },
 ] satisfies RouteHandle['parents'];
+const ADMIN_PARENT = [{ titleKey: 'administration' }] satisfies RouteHandle['parents'];
 const USERS_PARENT = [
+  ...ADMIN_PARENT,
+
   { titleKey: 'users', path: ROUTE_PATHS.users },
 ] satisfies RouteHandle['parents'];
 
@@ -84,14 +87,34 @@ const siteRoutes: RouteObject[] = [
 ];
 
 const adminRoutes: RouteObject[] = [
-  page(trimLeadingSlash(ROUTE_PATHS.users), { titleKey: 'users' }, loadPendingPage),
-  page('users/:userId', { titleKey: 'userDetail', parents: USERS_PARENT }, loadPendingPage),
-  page(trimLeadingSlash(ROUTE_PATHS.auditLogs), { titleKey: 'auditLogs' }, loadPendingPage),
-  page(trimLeadingSlash(ROUTE_PATHS.system), { titleKey: 'system' }, loadPendingPage),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.users),
+    { titleKey: 'users', parents: ADMIN_PARENT },
+    lazyPage(() => import('@/pages/users-page'), 'UsersPage'),
+  ),
+  page(
+    'users/:userId',
+    { titleKey: 'userDetail', parents: USERS_PARENT, hasDetail: true, isDetailTitle: true },
+    lazyPage(() => import('@/pages/user-detail-page'), 'UserDetailPage'),
+  ),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.auditLogs),
+    { titleKey: 'auditLogs', parents: ADMIN_PARENT },
+    lazyPage(() => import('@/pages/audit-logs-page'), 'AuditLogsPage'),
+  ),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.system),
+    { titleKey: 'system', parents: ADMIN_PARENT },
+    lazyPage(() => import('@/pages/system-page'), 'SystemPage'),
+  ),
 ];
 if (FEATURE_FLAGS.plugins) {
   adminRoutes.push(
-    page(trimLeadingSlash(ROUTE_PATHS.plugins), { titleKey: 'plugins' }, loadPendingPage),
+    page(
+      trimLeadingSlash(ROUTE_PATHS.plugins),
+      { titleKey: 'plugins', parents: ADMIN_PARENT },
+      loadPendingPage,
+    ),
   );
 }
 
@@ -112,8 +135,16 @@ const signedInRoutes: RouteObject[] = [
     lazy: lazyPage(() => import('@/pages/site-detail-layout'), 'SiteDetailLayout'),
     children: siteRoutes,
   },
-  page(trimLeadingSlash(ROUTE_PATHS.upstreams), { titleKey: 'upstreams' }, loadPendingPage),
-  page(trimLeadingSlash(ROUTE_PATHS.apiKeys), { titleKey: 'apiKeys' }, loadPendingPage),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.upstreams),
+    { titleKey: 'upstreams' },
+    lazyPage(() => import('@/pages/upstreams-page'), 'UpstreamsPage'),
+  ),
+  page(
+    trimLeadingSlash(ROUTE_PATHS.apiKeys),
+    { titleKey: 'apiKeys' },
+    lazyPage(() => import('@/pages/api-keys-page'), 'ApiKeysPage'),
+  ),
   { element: <RequireAdmin />, children: adminRoutes },
   { path: '*', handle: { titleKey: 'notFound' } satisfies RouteHandle, Component: NotFoundPage },
 ];

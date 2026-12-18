@@ -74,6 +74,52 @@ export interface MockGatewayState {
   releases: Map<number, MockRelease[]>;
   keys: Map<number, { id: number; name: string; prefix: string; createdAt: string }[]>;
   upstreams: { id: number; name: string; targets: string[] }[];
+  users: (MockUser & { enabled: boolean; createdAt: string })[];
+  apiKeys: MockApiKey[];
+  auditLogs: {
+    id: number;
+    createdAt: string;
+    user: string;
+    method: string;
+    path: string;
+    status: number;
+    detail: string | null;
+    ip: string;
+  }[];
+}
+
+interface MockApiKey {
+  id: number;
+  userId: number;
+  name: string;
+  prefix: string;
+  createdAt: string;
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+}
+
+/** 新建的 API Key 的完整内容 */
+export const NEW_API_KEY = 'gwk_e2eCreatedKey0123456789abcdef';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function createAuditLogs(count: number): MockGatewayState['auditLogs'] {
+  const users = ['admin', 'alice', 'bob'];
+  const methods = ['POST', 'PUT', 'DELETE'];
+  const statuses = [200, 201, 204, 409, 502];
+  return Array.from({ length: count }, (_, index) => {
+    const id = count - index;
+    return {
+      id,
+      createdAt: new Date(Date.parse(NOW) - index * 60_000).toISOString(),
+      user: users[index % users.length] ?? 'admin',
+      method: methods[index % methods.length] ?? 'POST',
+      path: `/api/v1/sites/${String(id)}/domains`,
+      status: statuses[index % statuses.length] ?? 200,
+      detail: index % 4 === 0 ? null : `站点 ${String(id)}`,
+      ip: '203.0.113.5',
+    };
+  });
 }
 
 const NOW = '2026-12-18T06:32:00Z';
@@ -242,6 +288,60 @@ function createState(): MockGatewayState {
       { id: 1, name: 'order-api', targets: ['backend:8080'] },
       { id: 2, name: 'billing', targets: ['10.0.3.12:9000', '10.0.3.13:9000'] },
     ],
+    users: [
+      { ...ADMIN, enabled: true, createdAt: '2026-08-14T00:00:00Z' },
+      { ...ALICE, enabled: true, createdAt: '2026-09-02T00:00:00Z' },
+      { id: 3, name: 'bob', role: 'USER', enabled: false, createdAt: '2026-09-17T00:00:00Z' },
+    ],
+    apiKeys: [
+      // 与登录用的 gwk_admin_e2e_key 开头相同,是“当前登录”的那一个
+      {
+        id: 1,
+        userId: 1,
+        name: 'laptop',
+        prefix: 'gwk_admin_',
+        createdAt: '2026-11-02T00:00:00Z',
+        expiresAt: null,
+        lastUsedAt: new Date().toISOString(),
+      },
+      {
+        id: 2,
+        userId: 1,
+        name: 'ci-deploy',
+        prefix: 'gwk_x81b0a',
+        createdAt: '2026-09-28T00:00:00Z',
+        expiresAt: new Date(Date.now() + 5 * DAY_MS).toISOString(),
+        lastUsedAt: '2026-12-17T01:14:00Z',
+      },
+      {
+        id: 3,
+        userId: 1,
+        name: 'old-script',
+        prefix: 'gwk_Q0pz1c',
+        createdAt: '2025-12-01T00:00:00Z',
+        expiresAt: '2026-12-01T00:00:00Z',
+        lastUsedAt: '2026-11-30T14:41:00Z',
+      },
+      {
+        id: 4,
+        userId: 1,
+        name: 'backup-cron',
+        prefix: 'gwk_m4Tt9e',
+        createdAt: '2026-12-10T00:00:00Z',
+        expiresAt: null,
+        lastUsedAt: null,
+      },
+      {
+        id: 5,
+        userId: 2,
+        name: 'alice-laptop',
+        prefix: 'gwk_alice_',
+        createdAt: '2026-09-02T00:00:00Z',
+        expiresAt: '2027-09-02T00:00:00Z',
+        lastUsedAt: '2026-12-18T06:32:00Z',
+      },
+    ],
+    auditLogs: createAuditLogs(230),
   };
 }
 
@@ -315,13 +415,88 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     state.upstreams.push(upstream);
     return respond(route, upstream, 201);
   }
+  if (path === '/api-keys' && method === 'GET') {
+    return respond(
+      route,
+      state.apiKeys.filter((key) => key.userId === user.id),
+    );
+  }
+  if (path === '/api-keys' && method === 'POST') {
+    const input = body() as { name: string; expiresAt?: string };
+    return respond(route, createApiKey(state, user.id, input), 201);
+  }
+  if ((match = /^\/api-keys\/(\d+)$/.exec(path)) && method === 'DELETE') {
+    const keyId = match[1];
+    state.apiKeys = state.apiKeys.filter((key) => String(key.id) !== keyId);
+    return respond(route, null, 204);
+  }
+  if (
+    (path.startsWith('/users') || path.startsWith('/audit-logs') || path.startsWith('/system')) &&
+    !isAdmin
+  ) {
+    return failure(route, 403, 'FORBIDDEN');
+  }
   if (path === '/users' && method === 'GET') {
-    return isAdmin
-      ? respond(
-          route,
-          [ADMIN, ALICE].map((item) => ({ ...item, enabled: true, createdAt: NOW })),
-        )
-      : failure(route, 403, 'FORBIDDEN');
+    return respond(route, state.users);
+  }
+  if (path === '/users' && method === 'POST') {
+    const input = body() as { name: string; role: 'ADMIN' | 'USER' };
+    if (state.users.some((item) => item.name === input.name)) {
+      return failure(route, 409, 'CONFLICT');
+    }
+    const created = {
+      id: Math.max(...state.users.map((item) => item.id)) + 1,
+      ...input,
+      enabled: true,
+      createdAt: NOW,
+    };
+    state.users.push(created);
+    return respond(route, created, 201);
+  }
+  if ((match = /^\/users\/(\d+)$/.exec(path))) {
+    const userId = match[1];
+    const target = state.users.find((item) => String(item.id) === userId);
+    if (!target) {
+      return failure(route, 404, 'NOT_FOUND');
+    }
+    if (method === 'GET') {
+      return respond(route, target);
+    }
+    if (method === 'PUT') {
+      const input = body() as { role: 'ADMIN' | 'USER'; enabled: boolean };
+      if (target.id === 1 && (input.role !== 'ADMIN' || !input.enabled)) {
+        return failure(route, 409, 'CONFLICT');
+      }
+      Object.assign(target, input);
+      return respond(route, target);
+    }
+    if (method === 'DELETE') {
+      if (target.id === 1 || state.sites.some((site) => site.owner === target.name)) {
+        return failure(route, 409, 'CONFLICT');
+      }
+      state.users = state.users.filter((item) => item !== target);
+      return respond(route, null, 204);
+    }
+  }
+  if ((match = /^\/users\/(\d+)\/api-keys$/.exec(path))) {
+    const userId = Number(match[1]);
+    if (method === 'GET') {
+      return respond(
+        route,
+        state.apiKeys.filter((key) => key.userId === userId),
+      );
+    }
+    return respond(
+      route,
+      createApiKey(state, userId, body() as { name: string; expiresAt?: string }),
+      201,
+    );
+  }
+  if (path === '/audit-logs' && method === 'GET') {
+    const url = new URL(request.url());
+    const limit = Number(url.searchParams.get('limit') ?? '100');
+    const before = Number(url.searchParams.get('before') ?? String(Number.MAX_SAFE_INTEGER));
+    return respond(route, state.auditLogs.filter((log) => log.id < before).slice(0, limit));
   }
   if (path === '/sites' && method === 'GET') {
     return respond(route, visibleSites());
@@ -482,6 +657,24 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     return respond(route, { id: key.id, name, key: 'gsk_e2eNewAccessKey0123456789' }, 201);
   }
   return failure(route, 404, 'NOT_FOUND');
+}
+
+function createApiKey(
+  state: MockGatewayState,
+  userId: number,
+  input: { name: string; expiresAt?: string },
+) {
+  const key: MockApiKey = {
+    id: Math.max(...state.apiKeys.map((item) => item.id)) + 1,
+    userId,
+    name: input.name,
+    prefix: NEW_API_KEY.slice(0, 10),
+    createdAt: NOW,
+    expiresAt: input.expiresAt ?? null,
+    lastUsedAt: null,
+  };
+  state.apiKeys.push(key);
+  return { id: key.id, name: key.name, key: NEW_API_KEY, expiresAt: key.expiresAt };
 }
 
 /** 用假网关代替管理 API。每个页面一份独立的数据 */
