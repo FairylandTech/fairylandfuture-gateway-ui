@@ -1,0 +1,12 @@
+.errorState {
+  padding: var(--ant-margin-xxl) var(--ant-padding-lg);
+}
+
+.icon.icon {
+  color: var(--ant-color-error);
+}
+
+.message.message {
+  max-width: 60ch;
+  margin: 0 auto var(--ant-margin-xs);
+}

@@ -1,0 +1,4 @@
+.monoText.monoText {
+  font-family: var(--ant-font-family-code);
+  font-size: calc(var(--ant-font-size) - 1px);
+}

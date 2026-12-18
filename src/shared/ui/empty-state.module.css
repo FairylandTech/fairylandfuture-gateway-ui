@@ -1,0 +1,20 @@
+/* 空状态和出错状态的上下留白是 48 */
+.emptyState {
+  padding: var(--ant-margin-xxl) var(--ant-padding-lg);
+}
+
+.icon {
+  display: inline-flex;
+  font-size: var(--ant-font-size-heading-1);
+  color: var(--ant-color-text-tertiary);
+}
+
+.title {
+  display: block;
+  font-size: var(--ant-font-size-lg);
+}
+
+.description.description {
+  max-width: 56ch;
+  margin: var(--ant-margin-xs) auto 0;
+}

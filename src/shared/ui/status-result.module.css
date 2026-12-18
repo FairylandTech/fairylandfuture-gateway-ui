@@ -1,0 +1,23 @@
+.statusResult {
+  padding: var(--ant-margin-xxl) var(--ant-padding-lg);
+}
+
+.icon,
+.errorIcon {
+  display: inline-flex;
+  font-size: var(--ant-font-size-heading-1);
+  color: var(--ant-color-text-tertiary);
+}
+
+.errorIcon {
+  color: var(--ant-color-error);
+}
+
+/* 与 Result 自带的标题同样大小,只是换成 h1 */
+.title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  color: inherit;
+}

@@ -1,0 +1,49 @@
+{
+  "appName": "Fairyland Gateway",
+  "documentTitle": "{{page}} · Fairyland Gateway",
+  "actions": {
+    "retry": "重试",
+    "reload": "重新加载",
+    "cancel": "取消",
+    "close": "关闭",
+    "save": "保存",
+    "delete": "删除",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "无法复制,请选中文字后手动复制。",
+    "clearFilters": "清除筛选"
+  },
+  "state": {
+    "loading": "正在加载…",
+    "optional": "(可选)"
+  },
+  "error": {
+    "loadTitle": "无法加载这个页面",
+    "traceId": "Trace ID",
+    "copyTraceId": "复制 Trace ID"
+  },
+  "time": {
+    "never": "从未",
+    "justNow": "刚刚"
+  },
+  "units": {
+    "bytes": "{{value}} B",
+    "kilobytes": "{{value}} KB",
+    "megabytes": "{{value}} MB",
+    "gigabytes": "{{value}} GB"
+  },
+  "language": {
+    "label": "语言",
+    "en": "English",
+    "zh-CN": "简体中文",
+    "switchTo": "切换语言为 {{language}}"
+  },
+  "theme": {
+    "label": "主题",
+    "light": "亮色",
+    "dark": "暗色",
+    "system": "跟随系统",
+    "switchToDark": "切换到暗色主题",
+    "switchToLight": "切换到亮色主题"
+  }
+}

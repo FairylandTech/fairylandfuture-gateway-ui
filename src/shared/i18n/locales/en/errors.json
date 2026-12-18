@@ -1,0 +1,44 @@
+{
+  "generic": "Something went wrong.",
+  "serverSaid": "The gateway said: {{message}}",
+  "rolledBack": "The change was rolled back.",
+  "network": "Can’t reach the gateway. Check that it is running and that this address is correct, then try again.",
+  "timeout": "The gateway took too long to answer. Try again.",
+  "invalidResponse": "The gateway returned a response this console doesn’t understand. Try again, or use the trace ID below to find the cause in the server logs.",
+  "proxy": {
+    "forbidden": "The gateway refused this request. Your IP address may not be on the admin allowlist (GATEWAY_ADMIN_ALLOW).",
+    "httpsRequired": "The management API only accepts HTTPS. Open this console over HTTPS. If your API key was sent over plain HTTP, replace it now.",
+    "unavailable": "The management API did not respond. Try again, or use the trace ID below to find the cause in the server logs."
+  },
+  "codes": {
+    "BAD_REQUEST": "The gateway couldn’t read this request.",
+    "UNAUTHORIZED": "Your API key was rejected. It may be wrong or expired, or its user may be disabled.",
+    "FORBIDDEN": "This action needs an admin.",
+    "NOT_FOUND": "It doesn’t exist, or it belongs to someone else.",
+    "METHOD_NOT_ALLOWED": "The gateway doesn’t support this action.",
+    "UNSUPPORTED_MEDIA_TYPE": "The gateway doesn’t accept this kind of content.",
+    "CONFLICT": "This conflicts with the current state of the gateway.",
+    "VALIDATION_FAILED": "Some of the content isn’t valid.",
+    "INTERNAL_ERROR": "The gateway hit an internal error. Use the trace ID below to find the cause in the server logs.",
+    "SITE_NOT_FOUND": "This site doesn’t exist, or it belongs to someone else.",
+    "UPSTREAM_NOT_FOUND": "Upstream “{{upstream}}” doesn’t exist. Register it first, or pick another one.",
+    "DOMAIN_NOT_FOUND": "These domains aren’t on this site: {{domains}}",
+    "DOMAIN_INVALID": "These domains aren’t valid: {{domains}}",
+    "DOMAIN_CONFLICT": "These domains are already used by another site, or reserved for the management API: {{domains}}",
+    "DOMAIN_LIMIT_EXCEEDED": "A site can have at most {{limit}} domains. This change would make {{count}}.",
+    "EXTERNAL_REF_CONFLICT": "External ref “{{externalRef}}” is already used by site #{{siteId}}.",
+    "RETRY_COOLDOWN": "This certificate was tried less than 15 minutes ago. You can retry after {{retryAt}}.",
+    "NO_FAILED_CERTIFICATE": "No certificate has failed, so there is nothing to retry.",
+    "STATIC_RULE_REQUIRED": "This site has no static-files rule, so it can’t take a release. Add one under Rules first.",
+    "RELEASE_NOT_FOUND": "This release doesn’t exist. It may have been cleaned up.",
+    "PACKAGE_TOO_LARGE": "The package is too large.",
+    "PACKAGE_INVALID": "The zip is damaged, has no index.html at its root, or contains a path that isn’t allowed.",
+    "KONG_REJECTED": "Kong didn’t accept the new configuration, so the change was rolled back. Adjust the content and try again.",
+    "KONG_UNAVAILABLE": "Kong didn’t respond, so the change was rolled back. Nothing was changed. Try again."
+  },
+  "packageLimits": {
+    "maxUploadBytes": "The zip is larger than the limit of {{limit}}.",
+    "maxExtractedBytes": "Unpacked, the files are larger than the limit of {{limit}}.",
+    "maxFiles": "The zip has more than {{limit}} files and folders."
+  }
+}

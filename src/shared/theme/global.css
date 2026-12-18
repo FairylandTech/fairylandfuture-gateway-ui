@@ -1,0 +1,45 @@
+/*
+ * 全局样式。颜色取自 Ant Design 的 CSS 变量(--ant-*),它们定义在 antd App 组件的根元素上,
+ * 页面内容都在它里面。
+ */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* 默认的焦点环太浅:2px 主色,向外偏移 2px。输入框使用 Ant Design 自带的焦点边框 */
+:focus-visible {
+  outline: 2px solid var(--ant-color-primary);
+  outline-offset: 2px;
+}
+
+.ant-input:focus-visible,
+.ant-input-affix-wrapper :focus-visible,
+.ant-select-selection-search-input:focus-visible,
+.ant-input-number-input:focus-visible,
+.ant-picker-input > input:focus-visible,
+textarea.ant-input:focus-visible {
+  outline: none;
+}
+
+/* 菜单选中项的字重 */
+.ant-menu-item-selected {
+  font-weight: 500;
+}
+
+/* 尊重“减少动态效果”:骨架屏不闪动,加载图标不旋转,过渡立即完成 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

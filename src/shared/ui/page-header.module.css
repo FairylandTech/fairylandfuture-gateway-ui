@@ -1,0 +1,20 @@
+.pageHeader {
+  margin-bottom: var(--ant-margin-lg);
+}
+
+.heading {
+  min-width: 0;
+}
+
+/* 页面标题:24 / 32,字重 600 */
+.title.title {
+  margin: 0;
+  font-size: var(--ant-font-size-heading-3);
+  line-height: var(--ant-line-height-heading-3);
+  font-weight: 600;
+}
+
+.description.description {
+  margin: var(--ant-margin-xxs) 0 0;
+  max-width: 72ch;
+}

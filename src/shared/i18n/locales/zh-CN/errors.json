@@ -1,0 +1,44 @@
+{
+  "generic": "出错了。",
+  "serverSaid": "网关返回:{{message}}",
+  "rolledBack": "修改已经回滚。",
+  "network": "无法连接网关。请确认网关正在运行、地址正确,然后重试。",
+  "timeout": "网关响应超时,请重试。",
+  "invalidResponse": "网关返回了无法识别的内容。请重试,或者用下面的 Trace ID 在服务器日志里查找原因。",
+  "proxy": {
+    "forbidden": "网关拒绝了这个请求。你的 IP 可能不在管理域名的白名单(GATEWAY_ADMIN_ALLOW)里。",
+    "httpsRequired": "管理 API 只接受 HTTPS,请用 HTTPS 打开这个页面。如果密钥已经用 HTTP 发出,请立即更换。",
+    "unavailable": "管理 API 没有响应。请重试,或者用下面的 Trace ID 在服务器日志里查找原因。"
+  },
+  "codes": {
+    "BAD_REQUEST": "网关无法识别这个请求。",
+    "UNAUTHORIZED": "API Key 无效。它可能不正确、已过期,或者所属用户已被停用。",
+    "FORBIDDEN": "这个操作需要管理员权限。",
+    "NOT_FOUND": "不存在,或者属于其他用户。",
+    "METHOD_NOT_ALLOWED": "网关不支持这个操作。",
+    "UNSUPPORTED_MEDIA_TYPE": "网关不接受这种格式的内容。",
+    "CONFLICT": "与网关当前的状态冲突。",
+    "VALIDATION_FAILED": "部分内容不合法。",
+    "INTERNAL_ERROR": "网关内部出错。请用下面的 Trace ID 在服务器日志里查找原因。",
+    "SITE_NOT_FOUND": "站点不存在,或者属于其他用户。",
+    "UPSTREAM_NOT_FOUND": "后端“{{upstream}}”不存在。请先登记,或者选择其他后端。",
+    "DOMAIN_NOT_FOUND": "这些域名不在本站点:{{domains}}",
+    "DOMAIN_INVALID": "这些域名格式不正确:{{domains}}",
+    "DOMAIN_CONFLICT": "这些域名已被其他站点使用,或者保留给管理 API:{{domains}}",
+    "DOMAIN_LIMIT_EXCEEDED": "一个站点最多 {{limit}} 个域名,这次修改后会有 {{count}} 个。",
+    "EXTERNAL_REF_CONFLICT": "外部标识“{{externalRef}}”已被站点 #{{siteId}} 使用。",
+    "RETRY_COOLDOWN": "这个证书在 15 分钟内尝试过,{{retryAt}} 之后可以重试。",
+    "NO_FAILED_CERTIFICATE": "没有签发失败的证书,不需要重试。",
+    "STATIC_RULE_REQUIRED": "站点没有静态文件规则,不能上传。请先在“规则”里添加。",
+    "RELEASE_NOT_FOUND": "这个版本不存在,可能已被自动清理。",
+    "PACKAGE_TOO_LARGE": "文件包过大。",
+    "PACKAGE_INVALID": "zip 已损坏、根目录没有 index.html,或者包含不允许的路径。",
+    "KONG_REJECTED": "Kong 没有接受新的配置,修改已经回滚。请调整内容后重试。",
+    "KONG_UNAVAILABLE": "Kong 没有响应,修改已经回滚,没有任何改动。请重试。"
+  },
+  "packageLimits": {
+    "maxUploadBytes": "zip 超过了 {{limit}} 的上限。",
+    "maxExtractedBytes": "解压后的大小超过了 {{limit}} 的上限。",
+    "maxFiles": "zip 里的文件和目录超过了 {{limit}} 个。"
+  }
+}
