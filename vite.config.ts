@@ -69,6 +69,8 @@ export default defineConfig(({ mode }) => {
           test: {
             name: 'app',
             environment: 'jsdom',
+            // 组件测试在 jsdom 里渲染完整的 Ant Design 组件,并发时单个测试可能超过默认的 5 秒
+            testTimeout: 20_000,
             setupFiles: ['./src/test/setup.ts'],
             include: ['src/**/*.test.{ts,tsx}'],
             css: { modules: { classNameStrategy: 'non-scoped' } },

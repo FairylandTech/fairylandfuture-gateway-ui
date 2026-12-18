@@ -1,9 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 
 import { server } from './msw-server';
+
+// jsdom 里渲染 Ant Design 比较慢,并发跑时 findBy 默认等 1 秒不够
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom 没有这些浏览器接口,Ant Design 的响应式布局和组件需要它们
 if (typeof window.matchMedia !== 'function') {
