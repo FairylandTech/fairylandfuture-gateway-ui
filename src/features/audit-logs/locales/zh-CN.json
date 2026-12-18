@@ -1,0 +1,38 @@
+{
+  "page": {
+    "title": "操作日志",
+    "description": "通过 API 或这个页面做的每一次修改,新的在前。被拒绝的操作也会记录。不记录密钥。",
+    "errorTitle": "操作日志加载失败",
+    "emptyTitle": "还没有任何修改",
+    "emptyDescription": "有人新建、修改或删除内容后,这里会出现记录。查询操作不记录。",
+    "loadMore": "再加载 {{count, number}} 条",
+    "loadMoreFailed": "无法加载更多记录",
+    "end": "已经是最早的记录。",
+    "count_other": "已加载 {{count, number}} 条",
+    "filteredCount": "已加载的 {{total, number}} 条中有 {{count, number}} 条符合"
+  },
+  "filters": {
+    "user": "按用户筛选",
+    "method": "按请求方法筛选",
+    "status": "按状态码筛选",
+    "allUsers": "全部用户",
+    "allMethods": "全部方法",
+    "allStatuses": "全部状态码",
+    "statusClasses": {
+      "2xx": "2xx · 成功",
+      "4xx": "4xx · 被拒绝",
+      "5xx": "5xx · 失败"
+    },
+    "noMatchTitle": "已加载的记录里没有符合的",
+    "noMatchDescription": "筛选只针对已经加载的记录。可以继续加载,或者清除筛选。"
+  },
+  "columns": {
+    "time": "时间",
+    "user": "用户",
+    "method": "方法",
+    "path": "路径",
+    "status": "状态码",
+    "detail": "说明",
+    "ip": "来源 IP"
+  }
+}

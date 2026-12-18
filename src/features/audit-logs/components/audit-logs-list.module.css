@@ -1,0 +1,19 @@
+.toolbar {
+  margin-bottom: var(--ant-margin);
+}
+
+.filter {
+  min-width: 180px;
+}
+
+.table {
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 575px) {
+  .filter {
+    width: 100%;
+  }
+}

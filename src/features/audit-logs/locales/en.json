@@ -1,0 +1,39 @@
+{
+  "page": {
+    "title": "Audit logs",
+    "description": "Every change made through the API or this console, newest first. Rejected attempts are recorded too. Keys are never logged.",
+    "errorTitle": "Couldn’t load audit logs",
+    "emptyTitle": "Nothing has been changed yet",
+    "emptyDescription": "Entries appear here as soon as someone creates, changes or deletes something. Reads are not logged.",
+    "loadMore": "Load {{count, number}} more",
+    "loadMoreFailed": "Couldn’t load more entries",
+    "end": "That’s the oldest entry.",
+    "count_one": "{{count, number}} entry loaded",
+    "count_other": "{{count, number}} entries loaded",
+    "filteredCount": "{{count, number}} of {{total, number}} loaded entries"
+  },
+  "filters": {
+    "user": "Filter by user",
+    "method": "Filter by method",
+    "status": "Filter by status code",
+    "allUsers": "All users",
+    "allMethods": "All methods",
+    "allStatuses": "All status codes",
+    "statusClasses": {
+      "2xx": "2xx — succeeded",
+      "4xx": "4xx — rejected",
+      "5xx": "5xx — failed"
+    },
+    "noMatchTitle": "No loaded entries match",
+    "noMatchDescription": "Filters apply to the entries loaded so far. Load more, or clear the filters."
+  },
+  "columns": {
+    "time": "Time",
+    "user": "User",
+    "method": "Method",
+    "path": "Path",
+    "status": "Status",
+    "detail": "Description",
+    "ip": "Source IP"
+  }
+}
