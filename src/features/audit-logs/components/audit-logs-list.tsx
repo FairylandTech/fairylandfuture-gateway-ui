@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import { CodeTag } from '@/shared/ui/code-tag';
 import { DateTime } from '@/shared/ui/date-time';
 import { EmptyState } from '@/shared/ui/empty-state';
 import { ErrorAlert } from '@/shared/ui/error-alert';
@@ -16,7 +15,6 @@ import { useAuditLogsInfiniteQuery } from '../api/audit-log-queries';
 import {
   AUDIT_LOG_PAGE_SIZE,
   filterAuditLogs,
-  getStatusClass,
   isAuditLogFiltered,
   METHODS,
   parseAuditLogFilters,
@@ -24,37 +22,9 @@ import {
   STATUS_CLASSES,
   type AuditLog,
   type AuditLogFilters,
-  type StatusClass,
 } from '../model/audit-log';
+import { MethodTag, StatusCodeTag } from './audit-log-tags';
 import styles from './audit-logs-list.module.css';
-
-const STATUS_TONES: Record<StatusClass, 'success' | 'warning' | 'error'> = {
-  '2xx': 'success',
-  '4xx': 'warning',
-  '5xx': 'error',
-};
-
-function MethodTag({ method }: { method: string }) {
-  // 请求方法是类别,不借用状态色;DELETE 例外
-  return (
-    <CodeTag
-      tone={
-        method === 'DELETE'
-          ? 'error'
-          : method === 'POST' || method === 'PUT'
-            ? 'primarySoft'
-            : 'default'
-      }
-    >
-      {method}
-    </CodeTag>
-  );
-}
-
-function StatusCodeTag({ status }: { status: number }) {
-  const statusClass = getStatusClass(status);
-  return <CodeTag tone={statusClass ? STATUS_TONES[statusClass] : 'default'}>{status}</CodeTag>;
-}
 
 /** 操作日志(管理员):时间倒序,向下加载更多,筛选已经加载的内容 */
 export function AuditLogsList() {

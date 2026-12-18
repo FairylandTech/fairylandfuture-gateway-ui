@@ -1,0 +1,7 @@
+.card {
+  height: 100%;
+}
+
+.loading {
+  padding: var(--ant-padding-lg);
+}

@@ -34,6 +34,13 @@
     "path": "Path",
     "status": "Status",
     "detail": "Description",
-    "ip": "Source IP"
+    "ip": "Source IP",
+    "request": "Request"
+  },
+  "recent": {
+    "title": "Recent activity",
+    "viewAll": "View audit log",
+    "empty": "Nothing has been changed yet",
+    "errorTitle": "Couldn’t load recent activity"
   }
 }

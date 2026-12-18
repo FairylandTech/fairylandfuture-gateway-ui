@@ -33,6 +33,13 @@
     "path": "路径",
     "status": "状态码",
     "detail": "说明",
-    "ip": "来源 IP"
+    "ip": "来源 IP",
+    "request": "请求"
+  },
+  "recent": {
+    "title": "最近操作",
+    "viewAll": "查看操作日志",
+    "empty": "还没有任何修改",
+    "errorTitle": "最近操作加载失败"
   }
 }
