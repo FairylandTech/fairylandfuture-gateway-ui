@@ -2,7 +2,6 @@ import { UserOutlined } from '@ant-design/icons';
 import { Card, Flex, Skeleton } from 'antd';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
 
 import { UserApiKeysCard } from '@/features/api-keys';
 import { useSitesQuery } from '@/features/sites';
@@ -12,11 +11,11 @@ import {
   UserRoleCard,
   useUserQuery,
   type OwnedSite,
-  type UserDetailLocationState,
 } from '@/features/users';
 import { isApiError } from '@/shared/api/api-error';
 import { buildUserPath, ROUTE_PATHS } from '@/shared/config/route-paths';
 import { usePageDetail } from '@/shared/hooks/page-detail-store';
+import { useCreateIntent } from '@/shared/hooks/use-create-intent';
 import { useNumericParam } from '@/shared/hooks/use-numeric-param';
 import { ButtonLink } from '@/shared/ui/button-link';
 import { ErrorState } from '@/shared/ui/error-state';
@@ -28,7 +27,6 @@ export function UserDetailPage() {
   const userId = useNumericParam('userId');
   const userQuery = useUserQuery(userId ?? 0);
   const sitesQuery = useSitesQuery();
-  const location = useLocation();
   const user = userQuery.data;
   usePageDetail(user ? { label: user.name, path: buildUserPath(user.id) } : null);
   const ownedSites = useMemo<OwnedSite[] | undefined>(
@@ -40,8 +38,7 @@ export function UserDetailPage() {
         : undefined,
     [user, sitesQuery.data],
   );
-  const shouldCreateKey =
-    (location.state as UserDetailLocationState | null)?.shouldCreateKey === true;
+  const shouldCreateKey = useCreateIntent();
 
   if (userId === null || (isApiError(userQuery.error) && userQuery.error.status === 404)) {
     return (

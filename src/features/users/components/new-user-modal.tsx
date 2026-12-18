@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { hasErrorCode } from '@/shared/api/api-error';
 import { buildUserPath } from '@/shared/config/route-paths';
+import { CREATE_INTENT_STATE } from '@/shared/hooks/use-create-intent';
 import { useLocalizedNavigate } from '@/shared/i18n/use-localized-navigate';
 import { ErrorAlert } from '@/shared/ui/error-alert';
 
@@ -13,11 +14,6 @@ import styles from './users.module.css';
 export interface NewUserModalProps {
   isOpen: boolean;
   onClose: () => void;
-}
-
-/** 进入用户详情时一起传过去:直接打开为他创建密钥的对话框 */
-export interface UserDetailLocationState {
-  shouldCreateKey?: boolean;
 }
 
 /** 新建用户。新用户没有密钥,创建后进入详情为他创建 */
@@ -42,9 +38,8 @@ function NewUserForm({ onClose }: { onClose: () => void }) {
       {
         onSuccess: (user) => {
           onClose();
-          navigate(buildUserPath(user.id), {
-            state: { shouldCreateKey: true } satisfies UserDetailLocationState,
-          });
+          // 新用户没有密钥,进入详情后直接打开为他创建密钥的对话框
+          navigate(buildUserPath(user.id), { state: CREATE_INTENT_STATE });
         },
         onError: (error) => {
           // 用户名重复没有单独的错误码,是通用的 CONFLICT

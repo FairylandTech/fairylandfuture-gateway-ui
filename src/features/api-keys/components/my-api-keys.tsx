@@ -17,13 +17,18 @@ import { useConfirmDeleteApiKey } from './use-confirm-delete-api-key';
 import { useCurrentKeyExpiry } from './use-current-key-expiry';
 
 /** 我的 API Key:列表、创建、删除。完整的密钥只在创建后显示一次 */
-export function MyApiKeys() {
+export interface MyApiKeysProps {
+  /** 一打开就显示创建的对话框 */
+  shouldStartCreating?: boolean;
+}
+
+export function MyApiKeys({ shouldStartCreating = false }: MyApiKeysProps) {
   const { t } = useTranslation('api-keys');
   const keysQuery = useMyApiKeysQuery();
   const isCurrentKey = useIsCurrentApiKey();
   const expiryLimit = useCurrentKeyExpiry();
   const confirmDelete = useConfirmDeleteApiKey();
-  const [isCreating, setIsCreating] = useState(false);
+  const [isCreating, setIsCreating] = useState(shouldStartCreating);
   // 关闭对话框后不再保留完整的密钥
   const [created, setCreated] = useState<CreatedApiKey | null>(null);
 

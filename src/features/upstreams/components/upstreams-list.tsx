@@ -21,17 +21,21 @@ export interface UpstreamsListProps {
    * 普通用户只能看到自己的站点,不传
    */
   usage?: ReadonlyMap<string, readonly string[]>;
+  /** 一打开就显示登记后端的对话框(只对管理员有效) */
+  shouldStartCreating?: boolean;
 }
 
 /** 后端列表。管理员可以登记、修改、删除;普通用户只读 */
-export function UpstreamsList({ usage }: UpstreamsListProps) {
+export function UpstreamsList({ usage, shouldStartCreating = false }: UpstreamsListProps) {
   const { t } = useTranslation('upstreams');
   const { modal, message } = App.useApp();
   const describeError = useApiErrorText();
   const isAdmin = useIsAdmin();
   const upstreamsQuery = useUpstreamsQuery();
   const deleteUpstream = useDeleteUpstreamMutation();
-  const [editing, setEditing] = useState<Upstream | 'new' | null>(null);
+  const [editing, setEditing] = useState<Upstream | 'new' | null>(
+    shouldStartCreating && isAdmin ? 'new' : null,
+  );
 
   const confirmDelete = (upstream: Upstream) => {
     modal.confirm({
