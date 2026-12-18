@@ -10,17 +10,19 @@ export interface StatusTagProps {
   count?: number;
   /** 悬停时的补充说明,例如证书的失败原因 */
   title?: string;
+  /** 代替预设的文案,颜色和图标不变。例如“转发 · 2” */
+  label?: string;
 }
 
 /** 各处的状态都用它显示,颜色、图标、文案集中在 STATUS_TAG_PRESETS 和 status 命名空间里 */
-export function StatusTag({ status, count, title }: StatusTagProps) {
+export function StatusTag({ status, count, title, label }: StatusTagProps) {
   const { t } = useTranslation('status');
   const preset: StatusTagPreset = STATUS_TAG_PRESETS[status];
   const toneProps = useToneProps(preset.tone);
   const Icon = preset.icon;
   return (
     <Tag {...toneProps} icon={<Icon spin={preset.isSpinning ?? false} />} title={title}>
-      {count === undefined ? t(status) : t(status, { count })}
+      {label ?? (count === undefined ? t(status) : t(status, { count }))}
     </Tag>
   );
 }

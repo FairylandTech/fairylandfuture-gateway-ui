@@ -14,6 +14,8 @@ export interface BreadcrumbItem {
 export interface RouteHandle {
   titleKey: PageTitleKey;
   parents?: BreadcrumbItem[];
+  /** 详情页:面包屑在上级和当前页之间显示对象的名称,例如站点名称 */
+  hasDetail?: boolean;
 }
 
 function isRouteHandle(value: unknown): value is RouteHandle {

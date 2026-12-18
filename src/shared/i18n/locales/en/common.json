@@ -45,5 +45,22 @@
     "system": "System",
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme"
+  },
+  "unsaved": {
+    "title": "Leave without saving?",
+    "description": "Your changes have not been saved and will be lost.",
+    "leave": "Leave",
+    "stay": "Keep editing",
+    "badge": "Unsaved changes"
+  },
+  "secret": {
+    "onlyOnce": "The full key is shown only this once",
+    "onlyOnceDescription": "Copy it now and keep it somewhere safe. After you close this dialog, only its first characters stay visible.",
+    "example": "Example",
+    "saved": "I’ve saved it",
+    "copyKey": "Copy key"
+  },
+  "count": {
+    "none": "None"
   }
 }

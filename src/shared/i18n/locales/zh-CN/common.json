@@ -45,5 +45,22 @@
     "system": "跟随系统",
     "switchToDark": "切换到暗色主题",
     "switchToLight": "切换到亮色主题"
+  },
+  "unsaved": {
+    "title": "不保存就离开?",
+    "description": "修改还没有保存,离开后会丢失。",
+    "leave": "离开",
+    "stay": "继续编辑",
+    "badge": "有未保存的修改"
+  },
+  "secret": {
+    "onlyOnce": "完整的密钥只显示这一次",
+    "onlyOnceDescription": "请现在复制并妥善保存。关闭这个对话框后,只能看到它的开头几位。",
+    "example": "使用示例",
+    "saved": "我已保存",
+    "copyKey": "复制密钥"
+  },
+  "count": {
+    "none": "无"
   }
 }

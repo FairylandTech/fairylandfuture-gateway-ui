@@ -64,3 +64,9 @@ export function isAbortError(error: unknown): boolean {
     (error as { name?: unknown }).name === 'AbortError'
   );
 }
+
+/** details 里的一个值,只取文字和数字 */
+export function readDetailText(error: ApiError, name: string): string | undefined {
+  const value = error.details?.[name];
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : undefined;
+}
