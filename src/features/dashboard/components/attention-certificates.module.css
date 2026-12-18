@@ -1,0 +1,23 @@
+.padded {
+  padding: var(--ant-padding-lg);
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.reasonColumn {
+  min-width: 240px;
+}
+
+.reason {
+  margin: 0;
+  font-family: var(--ant-font-family-code);
+  font-size: var(--ant-font-size-sm);
+  word-break: break-all;
+}
+
+.footer {
+  padding: var(--ant-padding) var(--ant-padding-lg);
+  border-top: var(--ant-line-width) solid var(--ant-color-split);
+}

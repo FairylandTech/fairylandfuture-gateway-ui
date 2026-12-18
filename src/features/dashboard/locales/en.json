@@ -1,0 +1,55 @@
+{
+  "page": {
+    "title": "Overview",
+    "scopeGateway": "Scope: entire gateway",
+    "scopeMine": "Scope: your sites",
+    "gatewayDescription": "Every site, upstream and certificate on this gateway.",
+    "mineDescription": "Only the sites, certificates and keys that belong to you.",
+    "errorTitle": "Couldn’t load the overview"
+  },
+  "actions": {
+    "createApiKey": "Create API key",
+    "registerUpstream": "Register upstream",
+    "newSite": "New site"
+  },
+  "stats": {
+    "sites": "Sites",
+    "domains": "Domains",
+    "upstreams": "Upstreams",
+    "certificates": "Certificates"
+  },
+  "attention": {
+    "title": "Needs attention",
+    "items_one": "{{count, number}} item",
+    "items_other": "{{count, number}} items",
+    "columns": {
+      "domain": "Domain",
+      "site": "Site",
+      "certificate": "Certificate",
+      "reason": "Reason",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "viewLabel": "View {{domain}}",
+    "viewAllInSite_one": "View it in {{site}}",
+    "viewAllInSite_other": "View all {{count, number}} in {{site}}",
+    "loaded": "Showing {{count, number}} of {{total, number}}, most severe first",
+    "loadMore": "Load more",
+    "loadMoreFailed": "Couldn’t load more certificates",
+    "clearTitle": "All clear",
+    "clearDescription": "Every certificate is active and renewing on schedule.",
+    "errorTitle": "Couldn’t load the certificates that need attention"
+  },
+  "setup": {
+    "title": "Set up your gateway",
+    "description": "Nothing is being served yet. Three steps get your first site online.",
+    "upstreamTitle": "Register an upstream",
+    "upstreamDescription": "Give your backend a name and one or more host:port targets the gateway can reach.",
+    "adminsOnly": "Only admins can register upstreams.",
+    "siteTitle": "Create a site and bind domains",
+    "siteDescription": "Add the domains and the rules that send requests to an upstream or to static files.",
+    "certificateTitle": "Enable certificate issuance",
+    "certificateDescription": "With issuance on, every domain gets a Let’s Encrypt certificate that renews automatically.",
+    "checkSystem": "Check system status"
+  }
+}

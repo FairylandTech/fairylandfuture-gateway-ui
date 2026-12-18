@@ -1,0 +1,11 @@
+/* 卡片里的小标题:16 / 24,字重 600 */
+.title.title {
+  margin: 0 0 var(--ant-margin-xxs);
+  font-size: var(--ant-font-size-lg);
+  line-height: var(--ant-line-height-lg);
+  font-weight: 600;
+}
+
+.stepBody {
+  padding-bottom: var(--ant-padding-md);
+}

@@ -1,0 +1,36 @@
+.card {
+  height: 100%;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ant-margin-xxs) var(--ant-margin);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counts li {
+  display: inline-flex;
+  gap: var(--ant-margin-xxs);
+  align-items: center;
+}
+
+.count {
+  color: inherit;
+}
+
+.bar {
+  display: flex;
+  gap: calc(var(--ant-line-width) * 2);
+  height: var(--ant-margin-xs);
+  overflow: hidden;
+  background: var(--ant-color-fill-secondary);
+  border-radius: var(--ant-border-radius-sm);
+}
+
+.segment {
+  /* 数量很少时也看得见 */
+  min-width: var(--ant-margin-xxs);
+}

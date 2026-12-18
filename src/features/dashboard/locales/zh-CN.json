@@ -1,0 +1,53 @@
+{
+  "page": {
+    "title": "总览",
+    "scopeGateway": "范围:整个网关",
+    "scopeMine": "范围:我的站点",
+    "gatewayDescription": "这台网关上的全部站点、后端和证书。",
+    "mineDescription": "只显示属于你的站点、证书和密钥。",
+    "errorTitle": "总览加载失败"
+  },
+  "actions": {
+    "createApiKey": "创建 API Key",
+    "registerUpstream": "登记后端",
+    "newSite": "新建站点"
+  },
+  "stats": {
+    "sites": "站点",
+    "domains": "域名",
+    "upstreams": "后端",
+    "certificates": "证书"
+  },
+  "attention": {
+    "title": "需要处理",
+    "items_other": "{{count, number}} 项",
+    "columns": {
+      "domain": "域名",
+      "site": "站点",
+      "certificate": "证书",
+      "reason": "原因",
+      "actions": "操作"
+    },
+    "view": "查看",
+    "viewLabel": "查看 {{domain}}",
+    "viewAllInSite_other": "在 {{site}} 中查看全部 {{count, number}} 项",
+    "loaded": "已显示 {{count, number}} / {{total, number}} 项,最严重的在前",
+    "loadMore": "加载更多",
+    "loadMoreFailed": "无法加载更多证书",
+    "clearTitle": "一切正常",
+    "clearDescription": "所有证书均有效,并会按计划自动续期。",
+    "errorTitle": "需要处理的证书加载失败"
+  },
+  "setup": {
+    "title": "开始配置网关",
+    "description": "网关还没有对外提供任何站点。完成下面三步,第一个站点就能上线。",
+    "upstreamTitle": "登记后端",
+    "upstreamDescription": "给后端起一个名称,并填写网关可以访问的一个或多个 主机:端口 地址。",
+    "adminsOnly": "只有管理员可以登记后端。",
+    "siteTitle": "新建站点并绑定域名",
+    "siteDescription": "添加域名,并设置把请求转发到后端或静态文件的规则。",
+    "certificateTitle": "启用证书签发",
+    "certificateDescription": "启用后,每个域名都会自动获得 Let’s Encrypt 证书并自动续期。",
+    "checkSystem": "查看系统状态"
+  }
+}

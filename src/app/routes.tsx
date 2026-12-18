@@ -119,7 +119,11 @@ if (FEATURE_FLAGS.plugins) {
 }
 
 const signedInRoutes: RouteObject[] = [
-  page(undefined, { titleKey: 'overview' }, loadPendingPage),
+  page(
+    undefined,
+    { titleKey: 'overview' },
+    lazyPage(() => import('@/pages/overview-page'), 'OverviewPage'),
+  ),
   page(
     trimLeadingSlash(ROUTE_PATHS.sites),
     { titleKey: 'sites' },
