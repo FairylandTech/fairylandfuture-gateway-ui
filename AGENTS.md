@@ -6,18 +6,18 @@ Fairyland Gateway 的管理前端:一个 React 单页应用,打包成 Docker 镜
 
 - **设计已经完成**,在 [`design/`](design/README.md)。
 - **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。全部页面已经完成:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索,以及插件的预留页面(由 `src/shared/config/feature-flags.ts` 的开关控制是否显示)。端到端测试覆盖需求文档第 14 节的全部场景,并用 axe 检查 WCAG 2.1 AA。还没有与真实的网关联调,也还没有发布过版本。
-- 完整的实现需求在 gateway 仓库:`../gateway/docs/prompts/03-admin-ui-frontend.md`。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
+- 完整的实现需求在 gateway 仓库:`../fairylandfuture-gateway/docs/prompts/03-admin-ui-frontend.md`。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
 
 ## 先读什么
 
-gateway 仓库在同级目录 `../gateway`。**它是只读的**,不要修改里面的任何文件。读不到时先问用户。
+gateway 仓库在同级目录 `../fairylandfuture-gateway`。**它是只读的**,不要修改里面的任何文件。读不到时先问用户。
 
 | 文件 | 看什么 |
 |---|---|
-| `../gateway/docs/prompts/03-admin-ui-frontend.md` | 实现需求的全文 |
-| `../gateway/docs/api.md` | 全部接口、返回格式、错误码、权限、各种上限。**接口以它为准** |
-| `../gateway/docs/operations.md` | 前端怎么被接入和访问 |
-| `../gateway/README.md` | 产品功能、架构、安全约定 |
+| `../fairylandfuture-gateway/docs/prompts/03-admin-ui-frontend.md` | 实现需求的全文 |
+| `../fairylandfuture-gateway/docs/api.md` | 全部接口、返回格式、错误码、权限、各种上限。**接口以它为准** |
+| `../fairylandfuture-gateway/docs/operations.md` | 前端怎么被接入和访问 |
+| `../fairylandfuture-gateway/README.md` | 产品功能、架构、安全约定 |
 | `design/README.md` | 设计稿怎么看,以及出现分歧时以什么为准 |
 
 ## 设计稿
@@ -142,7 +142,7 @@ features/sites/
 - 有不明确的地方直接问用户,不要猜测。需求文档没有写到、又会影响结构或行为的事情,先问再做。
 - 每一步结束时,代码检查、类型检查、测试和构建都要通过。没有运行的检查要明说,不要说成通过。
 - 发现后端接口有问题或不够用时,告诉用户。不要在前端绕过,也不要修改 gateway 仓库。
-- 需要连接真实的网关联调,或者要改动 `../gateway` 的 `.env`、启动或停止它的容器时,先问用户。
+- 需要连接真实的网关联调,或者要改动 `../fairylandfuture-gateway` 的 `.env`、启动或停止它的容器时,先问用户。
 - 不做范围以外的事情:不加监控图表,不做多套网关的管理,不提供直接编辑 Kong 配置的入口。
 
 ## 常用命令
