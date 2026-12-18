@@ -1,0 +1,17 @@
+.appBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ant-margin-xs);
+  color: var(--ant-color-text);
+  font-size: var(--ant-font-size-lg);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.appBrand:hover {
+  color: var(--ant-color-text);
+}
+
+.first {
+  font-weight: 600;
+}

@@ -1,0 +1,35 @@
+.loginPage {
+  min-height: 100vh;
+  padding: var(--ant-padding-lg);
+  background: var(--ant-color-bg-layout);
+}
+
+.toolbar {
+  width: 100%;
+}
+
+.main {
+  width: 100%;
+  max-width: 440px;
+  margin-block: auto;
+  padding-block: var(--ant-padding-xl);
+}
+
+.brand {
+  margin-bottom: var(--ant-margin-lg);
+  font-size: var(--ant-font-size-heading-4);
+}
+
+.brandFirst {
+  font-weight: 600;
+}
+
+.card {
+  width: 100%;
+}
+
+.title.title {
+  margin: 0 0 var(--ant-margin-xxs);
+  font-size: var(--ant-font-size-heading-3);
+  font-weight: 600;
+}

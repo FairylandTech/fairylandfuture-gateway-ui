@@ -1,0 +1,8 @@
+{
+  "health": {
+    "healthy": "Healthy",
+    "kongUnreachable": "Kong unreachable",
+    "outOfSync": "Config out of sync",
+    "label": "System status: {{status}}"
+  }
+}

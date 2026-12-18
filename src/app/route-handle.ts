@@ -1,0 +1,33 @@
+import { useMatches } from 'react-router';
+
+import type appLocale from './locales/en.json';
+
+export type PageTitleKey = keyof typeof appLocale.pages;
+
+export interface BreadcrumbItem {
+  titleKey: PageTitleKey;
+  /** 不带语言前缀的路径 */
+  path: string;
+}
+
+/** 路由的附加信息:页面标题,以及它上面几级的面包屑 */
+export interface RouteHandle {
+  titleKey: PageTitleKey;
+  parents?: BreadcrumbItem[];
+}
+
+function isRouteHandle(value: unknown): value is RouteHandle {
+  return typeof value === 'object' && value !== null && 'titleKey' in value;
+}
+
+/** 最深一级带标题的路由 */
+export function useCurrentRouteHandle(): RouteHandle | undefined {
+  const matches = useMatches();
+  for (let index = matches.length - 1; index >= 0; index -= 1) {
+    const handle = matches[index]?.handle;
+    if (isRouteHandle(handle)) {
+      return handle;
+    }
+  }
+  return undefined;
+}

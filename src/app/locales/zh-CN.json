@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "first": "Fairyland",
+    "second": "Gateway"
+  },
+  "pages": {
+    "login": "登录",
+    "overview": "总览",
+    "sites": "站点",
+    "newSite": "新建站点",
+    "siteOverview": "站点概览",
+    "siteDomains": "域名与证书",
+    "siteRules": "规则与访问控制",
+    "siteReleases": "发布版本",
+    "siteKeys": "访问密钥",
+    "siteSettings": "设置",
+    "upstreams": "后端",
+    "apiKeys": "API Key",
+    "users": "用户",
+    "userDetail": "用户",
+    "auditLogs": "操作日志",
+    "system": "系统状态",
+    "plugins": "插件",
+    "notFound": "页面不存在",
+    "forbidden": "没有权限"
+  },
+  "nav": {
+    "label": "主导航",
+    "administration": "系统管理",
+    "soon": "即将推出",
+    "collapse": "收起侧边栏",
+    "expand": "展开侧边栏",
+    "openMenu": "打开导航",
+    "closeMenu": "关闭导航"
+  },
+  "header": {
+    "breadcrumb": "面包屑",
+    "apiDocs": "API 文档",
+    "apiDocsLabel": "API 文档(在新标签页打开)"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "description": "这个地址没有内容。站点或页面可能已被删除,或者属于其他用户。",
+    "backToOverview": "回到总览",
+    "viewSites": "查看站点"
+  },
+  "forbidden": {
+    "title": "你没有权限访问这个页面",
+    "description": "用户、操作日志、插件和系统状态只对管理员开放。需要修改这里的内容时,请联系管理员。",
+    "backToOverview": "回到总览"
+  },
+  "pending": {
+    "title": "尚未实现",
+    "description": "这个页面在后续的步骤里实现。"
+  },
+  "crash": {
+    "title": "页面出错了",
+    "description": "管理页面遇到了问题。请重新加载页面再试。",
+    "reload": "重新加载"
+  }
+}

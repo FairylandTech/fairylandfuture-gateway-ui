@@ -1,0 +1,21 @@
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ant-margin);
+  border-bottom: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.start {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 575px) {
+  .appHeader {
+    padding-inline: var(--ant-padding);
+  }
+}

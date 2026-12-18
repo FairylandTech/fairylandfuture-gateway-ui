@@ -1,0 +1,4 @@
+/* 侧边栏自己有右边框,菜单不再画一条 */
+.menu.menu.menu {
+  border-inline-end: none;
+}

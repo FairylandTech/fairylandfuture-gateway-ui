@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "first": "Fairyland",
+    "second": "Gateway"
+  },
+  "pages": {
+    "login": "Sign in",
+    "overview": "Overview",
+    "sites": "Sites",
+    "newSite": "New site",
+    "siteOverview": "Site overview",
+    "siteDomains": "Domains & certificates",
+    "siteRules": "Rules & access control",
+    "siteReleases": "Releases",
+    "siteKeys": "Access keys",
+    "siteSettings": "Settings",
+    "upstreams": "Upstreams",
+    "apiKeys": "API Keys",
+    "users": "Users",
+    "userDetail": "User",
+    "auditLogs": "Audit Logs",
+    "system": "System Status",
+    "plugins": "Plugins",
+    "notFound": "Page not found",
+    "forbidden": "No access"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "administration": "Administration",
+    "soon": "Soon",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation"
+  },
+  "header": {
+    "breadcrumb": "Breadcrumb",
+    "apiDocs": "API docs",
+    "apiDocsLabel": "API docs (opens in a new tab)"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Nothing lives at this address. The site or page may have been deleted, or it may belong to someone else.",
+    "backToOverview": "Back to overview",
+    "viewSites": "View sites"
+  },
+  "forbidden": {
+    "title": "You don’t have access to this page",
+    "description": "Users, audit logs, plugins and system status are open to admins only. Ask an admin if you need something changed here.",
+    "backToOverview": "Back to overview"
+  },
+  "pending": {
+    "title": "Not built yet",
+    "description": "This page is part of a later step of the console."
+  },
+  "crash": {
+    "title": "This page stopped working",
+    "description": "Something in the console went wrong. Reload the page to try again.",
+    "reload": "Reload"
+  }
+}

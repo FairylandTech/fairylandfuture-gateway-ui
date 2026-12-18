@@ -1,0 +1,38 @@
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ant-margin-xs);
+  padding: var(--ant-padding-xxs) var(--ant-padding-xs);
+  border: var(--ant-line-width) solid transparent;
+  border-radius: var(--ant-border-radius);
+  color: var(--ant-color-text-secondary);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.indicator:hover {
+  background: var(--ant-color-fill-alter);
+  color: var(--ant-color-text);
+}
+
+.healthy .icon {
+  color: var(--ant-color-success);
+}
+
+.kongUnreachable,
+.kongUnreachable:hover {
+  background: var(--ant-color-error-bg);
+  border-color: var(--ant-color-error-border);
+  color: var(--ant-color-error-text);
+}
+
+.outOfSync,
+.outOfSync:hover {
+  background: var(--ant-color-warning-bg);
+  border-color: var(--ant-color-warning-border);
+  color: var(--ant-color-warning-text);
+}
+
+.icon {
+  display: inline-flex;
+}
