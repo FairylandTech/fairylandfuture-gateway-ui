@@ -47,7 +47,7 @@ export function RetryFailedCertificatesButton({
     });
   };
   return (
-    <Button icon={<ReloadOutlined />} loading={retry.isPending} onClick={handleClick}>
+    <Button icon={<ReloadOutlined aria-hidden />} loading={retry.isPending} onClick={handleClick}>
       {t('retry.all', { count })}
     </Button>
   );

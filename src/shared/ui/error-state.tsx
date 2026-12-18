@@ -32,7 +32,7 @@ export function ErrorState({
   return (
     <Result
       className={styles.errorState}
-      icon={<CloseCircleOutlined className={styles.icon} />}
+      icon={<CloseCircleOutlined aria-hidden className={styles.icon} />}
       title={title ?? t('error.loadTitle')}
       subTitle={
         <>
@@ -50,7 +50,7 @@ export function ErrorState({
       extra={
         <>
           {onRetry ? (
-            <Button icon={<ReloadOutlined />} loading={isRetrying} onClick={onRetry}>
+            <Button icon={<ReloadOutlined aria-hidden />} loading={isRetrying} onClick={onRetry}>
               {t('actions.retry')}
             </Button>
           ) : null}

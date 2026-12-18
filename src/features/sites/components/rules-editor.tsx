@@ -107,8 +107,16 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
             <Segmented<RuleType>
               aria-label={`${ruleLabel} · ${t('rules.type')}`}
               options={[
-                { value: 'PROXY', icon: <SwapOutlined />, label: t('status:ruleProxy') },
-                { value: 'STATIC', icon: <FileTextOutlined />, label: t('status:ruleStatic') },
+                {
+                  value: 'PROXY',
+                  icon: <SwapOutlined aria-hidden />,
+                  label: t('status:ruleProxy'),
+                },
+                {
+                  value: 'STATIC',
+                  icon: <FileTextOutlined aria-hidden />,
+                  label: t('status:ruleStatic'),
+                },
               ]}
             />
           </Form.Item>
@@ -118,7 +126,7 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
         <Tooltip title={t('rules.remove', { index: index + 1 })}>
           <Button
             type="text"
-            icon={<DeleteOutlined />}
+            icon={<DeleteOutlined aria-hidden />}
             aria-label={t('rules.remove', { index: index + 1 })}
             disabled={!canRemove}
             onClick={onRemove}
@@ -323,7 +331,7 @@ export function RulesEditor() {
             <Form.ErrorList errors={errors} />
             <div>
               <Button
-                icon={<PlusOutlined />}
+                icon={<PlusOutlined aria-hidden />}
                 disabled={fields.length >= MAX_RULES}
                 onClick={() => add(createEmptyRule(''))}
               >

@@ -90,7 +90,7 @@ function AdminDomainCard({ status }: { status: SystemStatus }) {
                     </Typography.Text>
                     <Button
                       size="small"
-                      icon={<ReloadOutlined />}
+                      icon={<ReloadOutlined aria-hidden />}
                       loading={retry.isPending}
                       onClick={handleRetry}
                     >
@@ -125,7 +125,7 @@ export function SystemStatusPanel() {
             </Typography.Text>
           ) : null}
           <Button
-            icon={<ReloadOutlined />}
+            icon={<ReloadOutlined aria-hidden />}
             loading={statusQuery.isFetching}
             onClick={() => void statusQuery.refetch()}
           >

@@ -51,7 +51,7 @@ export function LanguageSwitch({ variant = 'menu' }: LanguageSwitchProps) {
       }}
     >
       <Tooltip title={t('language.label')}>
-        <Button type="text" icon={<GlobalOutlined />} aria-label={t('language.label')}>
+        <Button type="text" icon={<GlobalOutlined aria-hidden />} aria-label={t('language.label')}>
           {t(`language.${language}`)}
         </Button>
       </Tooltip>

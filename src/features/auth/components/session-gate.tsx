@@ -49,7 +49,7 @@ export function SessionGate({ children }: SessionGateProps) {
         isRetrying={check.isFetching}
         onRetry={() => void check.refetch()}
         extraActions={
-          <Button icon={<LogoutOutlined />} onClick={() => endSession('signed-out')}>
+          <Button icon={<LogoutOutlined aria-hidden />} onClick={() => endSession('signed-out')}>
             {t('sessionCheck.signOut')}
           </Button>
         }

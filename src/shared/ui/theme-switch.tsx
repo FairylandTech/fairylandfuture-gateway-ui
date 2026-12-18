@@ -8,9 +8,9 @@ import { useThemeStore } from '@/shared/theme/theme-store';
 import { useThemeMode } from '@/shared/theme/use-theme-mode';
 
 const PREFERENCE_ICONS: Record<ThemePreference, ReactNode> = {
-  light: <SunOutlined />,
-  dark: <MoonOutlined />,
-  system: <DesktopOutlined />,
+  light: <SunOutlined aria-hidden />,
+  dark: <MoonOutlined aria-hidden />,
+  system: <DesktopOutlined aria-hidden />,
 };
 
 export interface ThemeSwitchProps {
@@ -57,7 +57,7 @@ export function ThemeSwitch({ variant = 'menu' }: ThemeSwitchProps) {
       <Tooltip title={t('theme.label')}>
         <Button
           type="text"
-          icon={mode === 'dark' ? <MoonOutlined /> : <SunOutlined />}
+          icon={mode === 'dark' ? <MoonOutlined aria-hidden /> : <SunOutlined aria-hidden />}
           aria-label={t('theme.label')}
         />
       </Tooltip>

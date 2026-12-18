@@ -12,9 +12,9 @@ import { getSystemHealth, type SystemHealth } from '../model/system-status';
 import styles from './system-health-indicator.module.css';
 
 const HEALTH_ICONS: Record<SystemHealth, ReactNode> = {
-  healthy: <CheckCircleFilled />,
-  kongUnreachable: <CloseCircleFilled />,
-  outOfSync: <ExclamationCircleFilled />,
+  healthy: <CheckCircleFilled aria-hidden />,
+  kongUnreachable: <CloseCircleFilled aria-hidden />,
+  outOfSync: <ExclamationCircleFilled aria-hidden />,
 };
 
 /** 宽度小于这个值时,正常的健康指示只显示图标,给面包屑留出空间 */

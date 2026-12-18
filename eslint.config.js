@@ -279,6 +279,13 @@ export default tseslint.config(
           selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
           message: '来自接口的内容一律按文本显示,不使用 dangerouslySetInnerHTML。',
         },
+        // 图标默认带 aria-label(图标名),会被读进按钮和标签的名称,例如“plus 新建站点”
+        {
+          selector:
+            "JSXOpeningElement[name.name=/(Outlined|Filled|TwoTone)$/]:not(:has(JSXAttribute[name.name='aria-hidden']))",
+          message:
+            '图标是装饰性的,加上 aria-hidden。名称由旁边的文字提供,只有图标的按钮用 aria-label。',
+        },
       ],
       'no-restricted-properties': [
         'error',

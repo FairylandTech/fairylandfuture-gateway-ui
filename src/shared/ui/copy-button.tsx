@@ -46,7 +46,7 @@ export function CopyButton({
     }
   };
 
-  const icon = isCopied ? <CheckOutlined /> : <CopyOutlined />;
+  const icon = isCopied ? <CheckOutlined aria-hidden /> : <CopyOutlined aria-hidden />;
   const text = isCopied ? t('actions.copied') : accessibleLabel;
   return (
     <Tooltip title={isTextVisible ? undefined : text}>

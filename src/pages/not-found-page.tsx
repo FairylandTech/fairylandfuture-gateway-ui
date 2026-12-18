@@ -11,7 +11,7 @@ export function NotFoundPage() {
   const { t } = useTranslation('app');
   return (
     <StatusResult
-      icon={<FileSearchOutlined />}
+      icon={<FileSearchOutlined aria-hidden />}
       title={t('notFound.title')}
       description={t('notFound.description')}
       actions={

@@ -87,7 +87,7 @@ export function UserDangerZone({ user, ownedSites }: UserDangerZoneProps) {
         </div>
         <Button
           danger
-          icon={<DeleteOutlined />}
+          icon={<DeleteOutlined aria-hidden />}
           disabled={isBuiltIn || hasOwnedSites || ownedSites === undefined}
           onClick={() => setIsDeleting(true)}
         >

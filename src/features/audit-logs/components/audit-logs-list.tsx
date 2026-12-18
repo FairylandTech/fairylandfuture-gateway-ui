@@ -82,7 +82,7 @@ export function AuditLogsList() {
         {header}
         <Card>
           <EmptyState
-            icon={<AuditOutlined />}
+            icon={<AuditOutlined aria-hidden />}
             title={t('page.emptyTitle')}
             description={t('page.emptyDescription')}
           />
@@ -142,7 +142,7 @@ export function AuditLogsList() {
         locale={{
           emptyText: (
             <EmptyState
-              icon={<SearchOutlined />}
+              icon={<SearchOutlined aria-hidden />}
               title={t('filters.noMatchTitle')}
               description={t('filters.noMatchDescription')}
               action={
@@ -162,7 +162,7 @@ export function AuditLogsList() {
             ) : null}
             {logsQuery.hasNextPage ? (
               <Button
-                icon={<DownOutlined />}
+                icon={<DownOutlined aria-hidden />}
                 loading={logsQuery.isFetchingNextPage}
                 onClick={() => void logsQuery.fetchNextPage()}
               >

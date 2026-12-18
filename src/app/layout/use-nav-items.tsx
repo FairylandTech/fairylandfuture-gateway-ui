@@ -63,25 +63,25 @@ export function useNavItems(): NavItems {
     toMenuItem({
       key: 'overview',
       path: ROUTE_PATHS.overview,
-      icon: <DashboardOutlined />,
+      icon: <DashboardOutlined aria-hidden />,
       label: t('pages.overview'),
     }),
     toMenuItem({
       key: 'sites',
       path: ROUTE_PATHS.sites,
-      icon: <GlobalOutlined />,
+      icon: <GlobalOutlined aria-hidden />,
       label: t('pages.sites'),
     }),
     toMenuItem({
       key: 'upstreams',
       path: ROUTE_PATHS.upstreams,
-      icon: <CloudServerOutlined />,
+      icon: <CloudServerOutlined aria-hidden />,
       label: t('pages.upstreams'),
     }),
     toMenuItem({
       key: 'apiKeys',
       path: ROUTE_PATHS.apiKeys,
-      icon: <KeyOutlined />,
+      icon: <KeyOutlined aria-hidden />,
       label: t('pages.apiKeys'),
     }),
   ];
@@ -91,13 +91,13 @@ export function useNavItems(): NavItems {
       toMenuItem({
         key: 'users',
         path: ROUTE_PATHS.users,
-        icon: <TeamOutlined />,
+        icon: <TeamOutlined aria-hidden />,
         label: t('pages.users'),
       }),
       toMenuItem({
         key: 'auditLogs',
         path: ROUTE_PATHS.auditLogs,
-        icon: <AuditOutlined />,
+        icon: <AuditOutlined aria-hidden />,
         label: t('pages.auditLogs'),
       }),
     ];
@@ -106,7 +106,7 @@ export function useNavItems(): NavItems {
         toMenuItem({
           key: 'plugins',
           path: ROUTE_PATHS.plugins,
-          icon: <BuildOutlined />,
+          icon: <BuildOutlined aria-hidden />,
           label: (
             <>
               {t('pages.plugins')} <Tag variant="outlined">{t('nav.soon')}</Tag>
@@ -119,7 +119,7 @@ export function useNavItems(): NavItems {
       toMenuItem({
         key: 'system',
         path: ROUTE_PATHS.system,
-        icon: <MonitorOutlined />,
+        icon: <MonitorOutlined aria-hidden />,
         label: t('pages.system'),
       }),
     );

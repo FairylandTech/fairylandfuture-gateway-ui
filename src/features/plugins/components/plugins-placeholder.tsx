@@ -12,9 +12,9 @@ type InheritanceMode = 'inherit' | 'override' | 'disable';
 const MODES: readonly InheritanceMode[] = ['inherit', 'override', 'disable'];
 
 const MODE_ICONS: Record<InheritanceMode, ReactNode> = {
-  inherit: <ArrowDownOutlined />,
-  override: <EditOutlined />,
-  disable: <StopOutlined />,
+  inherit: <ArrowDownOutlined aria-hidden />,
+  override: <EditOutlined aria-hidden />,
+  disable: <StopOutlined aria-hidden />,
 };
 
 /**

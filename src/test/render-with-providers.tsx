@@ -42,7 +42,7 @@ export function renderWithProviders(ui: ReactElement, { path = '/', user }: Rend
         <SessionProvider store={sessionStore}>
           {/* jsdom 里动画不会结束,关掉动画,对话框关闭后立即移除内容 */}
           <ConfigProvider
-            button={{ autoInsertSpace: false, loadingIcon: <LoadingOutlined /> }}
+            button={{ autoInsertSpace: false, loadingIcon: <LoadingOutlined aria-hidden /> }}
             theme={{ token: { motion: false } }}
           >
             <AntApp>

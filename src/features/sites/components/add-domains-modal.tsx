@@ -36,10 +36,10 @@ import {
 import styles from './site-domains.module.css';
 
 const RESULT_TAGS: Record<DomainBindStatus, { color: string; icon: ReactNode }> = {
-  added: { color: 'success', icon: <CheckCircleOutlined /> },
-  exists: { color: 'default', icon: <MinusCircleOutlined /> },
-  conflict: { color: 'warning', icon: <ExclamationCircleOutlined /> },
-  invalid: { color: 'error', icon: <CloseCircleOutlined /> },
+  added: { color: 'success', icon: <CheckCircleOutlined aria-hidden /> },
+  exists: { color: 'default', icon: <MinusCircleOutlined aria-hidden /> },
+  conflict: { color: 'warning', icon: <ExclamationCircleOutlined aria-hidden /> },
+  invalid: { color: 'error', icon: <CloseCircleOutlined aria-hidden /> },
 };
 
 /** 结果多时用虚拟滚动 */

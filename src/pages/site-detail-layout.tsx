@@ -23,7 +23,7 @@ export function SiteDetailLayout() {
   if (siteId === null || (isApiError(siteQuery.error) && siteQuery.error.status === 404)) {
     return (
       <StatusResult
-        icon={<GlobalOutlined />}
+        icon={<GlobalOutlined aria-hidden />}
         title={t('detail.notFoundTitle')}
         description={t('detail.notFoundDescription')}
         actions={

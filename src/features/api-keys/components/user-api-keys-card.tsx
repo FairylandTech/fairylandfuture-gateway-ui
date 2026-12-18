@@ -37,7 +37,7 @@ export function UserApiKeysCard({
   const [created, setCreated] = useState<CreatedApiKey | null>(null);
 
   const createButton = (
-    <Button icon={<PlusOutlined />} onClick={() => setIsCreating(true)}>
+    <Button icon={<PlusOutlined aria-hidden />} onClick={() => setIsCreating(true)}>
       {t('user.create', { name: userName })}
     </Button>
   );
@@ -59,7 +59,7 @@ export function UserApiKeysCard({
         />
       ) : keys.length === 0 ? (
         <EmptyState
-          icon={<KeyOutlined />}
+          icon={<KeyOutlined aria-hidden />}
           title={t('user.emptyTitle')}
           description={t('user.emptyDescription')}
         />

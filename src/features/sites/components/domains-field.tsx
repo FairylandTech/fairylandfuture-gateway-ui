@@ -26,13 +26,13 @@ export function DomainsField() {
           <span>{t('form.domainsHelp')}</span>
           {parsed.duplicateCount > 0 ? (
             <Typography.Text type="warning">
-              <ExclamationCircleOutlined />{' '}
+              <ExclamationCircleOutlined aria-hidden />{' '}
               {t('form.domainsDuplicates', { count: parsed.duplicateCount })}
             </Typography.Text>
           ) : null}
           {parsed.invalidLines.length > 0 ? (
             <Typography.Text type="danger">
-              <CloseCircleOutlined />{' '}
+              <CloseCircleOutlined aria-hidden />{' '}
               {t('form.domainsInvalid', {
                 count: parsed.invalidLines.length,
                 lines: parsed.invalidLines.slice(0, LISTED_INVALID_LINES).join(', '),

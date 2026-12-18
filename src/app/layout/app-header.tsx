@@ -28,7 +28,7 @@ export function AppHeader({ onOpenNavigation }: AppHeaderProps) {
         {onOpenNavigation ? (
           <Button
             type="text"
-            icon={<MenuOutlined />}
+            icon={<MenuOutlined aria-hidden />}
             aria-label={t('nav.openMenu')}
             onClick={onOpenNavigation}
           />
@@ -44,7 +44,7 @@ export function AppHeader({ onOpenNavigation }: AppHeaderProps) {
             href={API_DOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            icon={<ExportOutlined />}
+            icon={<ExportOutlined aria-hidden />}
             iconPlacement="end"
             aria-label={t('header.apiDocsLabel')}
           >

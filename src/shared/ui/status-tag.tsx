@@ -21,7 +21,7 @@ export function StatusTag({ status, count, title, label }: StatusTagProps) {
   const toneProps = useToneProps(preset.tone);
   const Icon = preset.icon;
   return (
-    <Tag {...toneProps} icon={<Icon spin={preset.isSpinning ?? false} />} title={title}>
+    <Tag {...toneProps} icon={<Icon aria-hidden spin={preset.isSpinning ?? false} />} title={title}>
       {label ?? (count === undefined ? t(status) : t(status, { count }))}
     </Tag>
   );

@@ -182,7 +182,7 @@ export function SitesList() {
     <Flex gap={12} wrap className={styles.toolbar}>
       <Input
         allowClear
-        prefix={<SearchOutlined />}
+        prefix={<SearchOutlined aria-hidden />}
         placeholder={t('list.searchPlaceholder')}
         aria-label={t('list.searchPlaceholder')}
         value={filters.query}
@@ -253,11 +253,11 @@ export function SitesList() {
     return (
       <Card>
         <EmptyState
-          icon={<GlobalOutlined />}
+          icon={<GlobalOutlined aria-hidden />}
           title={t('list.emptyTitle')}
           description={t('list.emptyDescription')}
           action={
-            <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined />}>
+            <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined aria-hidden />}>
               {t('list.newSite')}
             </ButtonLink>
           }
@@ -272,7 +272,7 @@ export function SitesList() {
     : t('list.count', { count: total });
   const noMatch = (
     <EmptyState
-      icon={<SearchOutlined />}
+      icon={<SearchOutlined aria-hidden />}
       title={t('list.noMatchTitle')}
       description={t('list.noMatchDescription')}
       action={

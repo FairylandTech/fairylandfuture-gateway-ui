@@ -49,7 +49,7 @@ export function GettingStarted({ hasUpstreams, isAdmin }: GettingStartedProps) {
                       to={ROUTE_PATHS.upstreams}
                       state={CREATE_INTENT_STATE}
                       type={current === 0 ? 'primary' : 'default'}
-                      icon={<PlusOutlined />}
+                      icon={<PlusOutlined aria-hidden />}
                     >
                       {t('actions.registerUpstream')}
                     </ButtonLink>
@@ -69,7 +69,7 @@ export function GettingStarted({ hasUpstreams, isAdmin }: GettingStartedProps) {
                   <ButtonLink
                     to={ROUTE_PATHS.newSite}
                     type={current === 1 ? 'primary' : 'default'}
-                    icon={<PlusOutlined />}
+                    icon={<PlusOutlined aria-hidden />}
                   >
                     {t('actions.newSite')}
                   </ButtonLink>

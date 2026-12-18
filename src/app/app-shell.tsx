@@ -21,7 +21,7 @@ const BUTTON_CONFIG = {
   autoInsertSpace: false,
   // 指定加载图标后按钮直接显示和移除它。默认的图标带离场动画,动画结束的事件丢失时
   // 隐藏的图标会一直留在按钮里,读屏软件读出“loading 登录”
-  loadingIcon: <LoadingOutlined />,
+  loadingIcon: <LoadingOutlined aria-hidden />,
 };
 
 const ANTD_LOCALES = {

@@ -30,7 +30,7 @@ export function RecentAuditLogs() {
       title={t('recent.title')}
       extra={
         <LocalizedLink to={ROUTE_PATHS.auditLogs}>
-          {t('recent.viewAll')} <RightOutlined />
+          {t('recent.viewAll')} <RightOutlined aria-hidden />
         </LocalizedLink>
       }
       className={styles.card}

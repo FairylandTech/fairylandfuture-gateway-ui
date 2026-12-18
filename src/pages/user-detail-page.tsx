@@ -43,7 +43,7 @@ export function UserDetailPage() {
   if (userId === null || (isApiError(userQuery.error) && userQuery.error.status === 404)) {
     return (
       <StatusResult
-        icon={<UserOutlined />}
+        icon={<UserOutlined aria-hidden />}
         title={t('detail.notFoundTitle')}
         description={t('detail.notFoundDescription')}
         actions={

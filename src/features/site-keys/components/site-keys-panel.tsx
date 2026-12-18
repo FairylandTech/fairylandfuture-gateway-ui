@@ -88,7 +88,7 @@ export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteK
   };
 
   const createButton = (
-    <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsCreating(true)}>
+    <Button type="primary" icon={<PlusOutlined aria-hidden />} onClick={() => setIsCreating(true)}>
       {t('create.button')}
     </Button>
   );
@@ -141,7 +141,7 @@ export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteK
           />
         ) : keys.length === 0 ? (
           <EmptyState
-            icon={<KeyOutlined />}
+            icon={<KeyOutlined aria-hidden />}
             title={t('list.emptyTitle')}
             description={t('list.emptyDescription')}
             action={createButton}
@@ -174,7 +174,7 @@ export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteK
                     type="link"
                     danger
                     size="small"
-                    icon={<DeleteOutlined />}
+                    icon={<DeleteOutlined aria-hidden />}
                     aria-label={t('delete.label', { name: key.name })}
                     onClick={() => confirmDelete(key)}
                   >

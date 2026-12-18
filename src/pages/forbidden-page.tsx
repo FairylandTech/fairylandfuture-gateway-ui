@@ -10,7 +10,7 @@ export function ForbiddenPage() {
   const { t } = useTranslation('app');
   return (
     <StatusResult
-      icon={<LockOutlined />}
+      icon={<LockOutlined aria-hidden />}
       title={t('forbidden.title')}
       description={t('forbidden.description')}
       actions={

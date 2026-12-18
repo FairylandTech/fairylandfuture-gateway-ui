@@ -27,28 +27,53 @@ export interface PalettePage {
 
 /** 可以搜索的页面,顺序与导航相同。插件页受功能开关控制 */
 export const PALETTE_PAGES: readonly PalettePage[] = [
-  { key: 'overview', path: ROUTE_PATHS.overview, icon: <DashboardOutlined />, isAdminOnly: false },
-  { key: 'sites', path: ROUTE_PATHS.sites, icon: <GlobalOutlined />, isAdminOnly: false },
+  {
+    key: 'overview',
+    path: ROUTE_PATHS.overview,
+    icon: <DashboardOutlined aria-hidden />,
+    isAdminOnly: false,
+  },
+  {
+    key: 'sites',
+    path: ROUTE_PATHS.sites,
+    icon: <GlobalOutlined aria-hidden />,
+    isAdminOnly: false,
+  },
   {
     key: 'upstreams',
     path: ROUTE_PATHS.upstreams,
-    icon: <CloudServerOutlined />,
+    icon: <CloudServerOutlined aria-hidden />,
     isAdminOnly: false,
   },
-  { key: 'apiKeys', path: ROUTE_PATHS.apiKeys, icon: <KeyOutlined />, isAdminOnly: false },
-  { key: 'users', path: ROUTE_PATHS.users, icon: <TeamOutlined />, isAdminOnly: true },
-  { key: 'auditLogs', path: ROUTE_PATHS.auditLogs, icon: <AuditOutlined />, isAdminOnly: true },
+  {
+    key: 'apiKeys',
+    path: ROUTE_PATHS.apiKeys,
+    icon: <KeyOutlined aria-hidden />,
+    isAdminOnly: false,
+  },
+  { key: 'users', path: ROUTE_PATHS.users, icon: <TeamOutlined aria-hidden />, isAdminOnly: true },
+  {
+    key: 'auditLogs',
+    path: ROUTE_PATHS.auditLogs,
+    icon: <AuditOutlined aria-hidden />,
+    isAdminOnly: true,
+  },
   ...(FEATURE_FLAGS.plugins
     ? [
         {
           key: 'plugins',
           path: ROUTE_PATHS.plugins,
-          icon: <BuildOutlined />,
+          icon: <BuildOutlined aria-hidden />,
           isAdminOnly: true,
         } satisfies PalettePage,
       ]
     : []),
-  { key: 'system', path: ROUTE_PATHS.system, icon: <MonitorOutlined />, isAdminOnly: true },
+  {
+    key: 'system',
+    path: ROUTE_PATHS.system,
+    icon: <MonitorOutlined aria-hidden />,
+    isAdminOnly: true,
+  },
 ];
 
 const SITE_PATH = /^\/sites\/(\d+)(?:\/|$)/;

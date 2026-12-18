@@ -45,7 +45,13 @@ export function AppLayout() {
             <div className={styles.siderFooter}>
               <Button
                 type="text"
-                icon={isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                icon={
+                  isCollapsed ? (
+                    <MenuUnfoldOutlined aria-hidden />
+                  ) : (
+                    <MenuFoldOutlined aria-hidden />
+                  )
+                }
                 aria-label={isCollapsed ? t('nav.expand') : t('nav.collapse')}
                 aria-expanded={!isCollapsed}
                 onClick={() => setIsCollapsed((value) => !value)}

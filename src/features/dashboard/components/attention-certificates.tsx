@@ -65,7 +65,7 @@ export function AttentionCertificates({ total, onRetried }: AttentionCertificate
   } else if (certificates.length === 0) {
     content = (
       <EmptyState
-        icon={<CheckCircleOutlined />}
+        icon={<CheckCircleOutlined aria-hidden />}
         title={t('attention.clearTitle')}
         description={t('attention.clearDescription')}
       />
@@ -168,7 +168,7 @@ export function AttentionCertificates({ total, onRetried }: AttentionCertificate
                   count: certificates.length,
                   site: onlySite.siteName,
                 })}{' '}
-                <RightOutlined />
+                <RightOutlined aria-hidden />
               </LocalizedLink>
             ) : null}
           </Flex>
@@ -182,7 +182,7 @@ export function AttentionCertificates({ total, onRetried }: AttentionCertificate
       title={t('attention.title')}
       extra={
         total > 0 ? (
-          <Tag variant="outlined" color="warning" icon={<ExclamationCircleOutlined />}>
+          <Tag variant="outlined" color="warning" icon={<ExclamationCircleOutlined aria-hidden />}>
             {t('attention.items', { count: total })}
           </Tag>
         ) : null

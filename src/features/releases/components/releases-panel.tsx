@@ -155,7 +155,7 @@ export function ReleasesPanel({ siteId, hasStaticRule, domainCount }: ReleasesPa
       ) : isUploading ? (
         <Flex vertical gap={12} className={styles.uploading}>
           <Flex align="center" gap={8}>
-            <FileZipOutlined />
+            <FileZipOutlined aria-hidden />
             <Typography.Text strong>{uploadState.fileName}</Typography.Text>
           </Flex>
           <Progress percent={uploadState.percent} status="active" />
@@ -198,7 +198,10 @@ export function ReleasesPanel({ siteId, hasStaticRule, domainCount }: ReleasesPa
               />
               {uploadState ? (
                 <div>
-                  <Button icon={<ReloadOutlined />} onClick={() => startUpload(uploadState.file)}>
+                  <Button
+                    icon={<ReloadOutlined aria-hidden />}
+                    onClick={() => startUpload(uploadState.file)}
+                  >
                     {t('upload.retry', { file: uploadState.fileName })}
                   </Button>
                 </div>
@@ -215,7 +218,7 @@ export function ReleasesPanel({ siteId, hasStaticRule, domainCount }: ReleasesPa
             }}
           >
             <p className={styles.dropIcon}>
-              <InboxOutlined />
+              <InboxOutlined aria-hidden />
             </p>
             <p className={styles.dropTitle}>
               {result || uploadError ? t('upload.another') : t('upload.drop')}
@@ -259,7 +262,7 @@ export function ReleasesPanel({ siteId, hasStaticRule, domainCount }: ReleasesPa
           />
         ) : releases.length === 0 ? (
           <EmptyState
-            icon={<CloudUploadOutlined />}
+            icon={<CloudUploadOutlined aria-hidden />}
             title={t('list.emptyTitle')}
             description={t('list.emptyDescription')}
           />

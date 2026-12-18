@@ -32,7 +32,7 @@ export type StatusTagTone =
 
 export interface StatusTagPreset {
   tone: StatusTagTone;
-  icon: ComponentType<{ spin?: boolean }>;
+  icon: ComponentType<{ spin?: boolean; 'aria-hidden'?: boolean }>;
   isSpinning?: boolean;
 }
 

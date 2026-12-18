@@ -14,7 +14,7 @@ export function SitesPage() {
         title={t('app:pages.sites')}
         description={t('sites:list.description')}
         extra={
-          <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined />}>
+          <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined aria-hidden />}>
             {t('sites:list.newSite')}
           </ButtonLink>
         }

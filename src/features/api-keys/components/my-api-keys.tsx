@@ -33,7 +33,7 @@ export function MyApiKeys({ shouldStartCreating = false }: MyApiKeysProps) {
   const [created, setCreated] = useState<CreatedApiKey | null>(null);
 
   const createButton = (
-    <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsCreating(true)}>
+    <Button type="primary" icon={<PlusOutlined aria-hidden />} onClick={() => setIsCreating(true)}>
       {t('create.button')}
     </Button>
   );
@@ -68,7 +68,7 @@ export function MyApiKeys({ shouldStartCreating = false }: MyApiKeysProps) {
           isBordered
           emptyState={
             <EmptyState
-              icon={<KeyOutlined />}
+              icon={<KeyOutlined aria-hidden />}
               title={t('page.emptyTitle')}
               description={
                 <Trans

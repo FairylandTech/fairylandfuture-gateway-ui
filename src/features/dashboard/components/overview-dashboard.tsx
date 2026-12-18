@@ -48,26 +48,33 @@ export function OverviewDashboard() {
     <PageHeader
       title={t('page.title')}
       tags={
-        <Tag variant="outlined" icon={isAdmin ? <GlobalOutlined /> : <UserOutlined />}>
+        <Tag
+          variant="outlined"
+          icon={isAdmin ? <GlobalOutlined aria-hidden /> : <UserOutlined aria-hidden />}
+        >
           {isAdmin ? t('page.scopeGateway') : t('page.scopeMine')}
         </Tag>
       }
       description={isAdmin ? t('page.gatewayDescription') : t('page.mineDescription')}
       extra={
         <>
-          <ButtonLink to={ROUTE_PATHS.apiKeys} state={CREATE_INTENT_STATE} icon={<KeyOutlined />}>
+          <ButtonLink
+            to={ROUTE_PATHS.apiKeys}
+            state={CREATE_INTENT_STATE}
+            icon={<KeyOutlined aria-hidden />}
+          >
             {t('actions.createApiKey')}
           </ButtonLink>
           {isAdmin ? (
             <ButtonLink
               to={ROUTE_PATHS.upstreams}
               state={CREATE_INTENT_STATE}
-              icon={<PlusOutlined />}
+              icon={<PlusOutlined aria-hidden />}
             >
               {t('actions.registerUpstream')}
             </ButtonLink>
           ) : null}
-          <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined />}>
+          <ButtonLink to={ROUTE_PATHS.newSite} type="primary" icon={<PlusOutlined aria-hidden />}>
             {t('actions.newSite')}
           </ButtonLink>
         </>

@@ -46,7 +46,7 @@ export function SecretOnceModal({
         <Alert
           type="warning"
           showIcon
-          icon={<WarningFilled />}
+          icon={<WarningFilled aria-hidden />}
           title={t('secret.onlyOnce')}
           description={t('secret.onlyOnceDescription')}
         />

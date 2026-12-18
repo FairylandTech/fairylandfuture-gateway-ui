@@ -18,7 +18,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
   return (
     <Empty
       className={styles.emptyState}
-      image={<span className={styles.icon}>{icon ?? <InboxOutlined />}</span>}
+      image={<span className={styles.icon}>{icon ?? <InboxOutlined aria-hidden />}</span>}
       description={
         <>
           <Typography.Text strong className={styles.title}>

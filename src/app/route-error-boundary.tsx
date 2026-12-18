@@ -16,11 +16,15 @@ export function RouteErrorBoundary() {
   return (
     <StatusResult
       tone="error"
-      icon={<CloseCircleOutlined />}
+      icon={<CloseCircleOutlined aria-hidden />}
       title={t('crash.title')}
       description={t('crash.description')}
       actions={
-        <Button type="primary" icon={<ReloadOutlined />} onClick={() => window.location.reload()}>
+        <Button
+          type="primary"
+          icon={<ReloadOutlined aria-hidden />}
+          onClick={() => window.location.reload()}
+        >
           {t('crash.reload')}
         </Button>
       }

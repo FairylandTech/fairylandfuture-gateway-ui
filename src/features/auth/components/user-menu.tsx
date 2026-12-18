@@ -34,7 +34,7 @@ export function UserMenu() {
             ),
           },
           { type: 'divider' },
-          { key: 'sign-out', icon: <LogoutOutlined />, label: t('userMenu.signOut') },
+          { key: 'sign-out', icon: <LogoutOutlined aria-hidden />, label: t('userMenu.signOut') },
         ],
         onClick: ({ key }) => {
           if (key === 'sign-out') {
@@ -48,7 +48,7 @@ export function UserMenu() {
         aria-label={t('userMenu.labelWithName', { name: user.name })}
         className={styles.trigger}
       >
-        <Avatar size="small" icon={<UserOutlined />} />
+        <Avatar size="small" icon={<UserOutlined aria-hidden />} />
         <span className={styles.name}>{user.name}</span>
       </Button>
     </Dropdown>

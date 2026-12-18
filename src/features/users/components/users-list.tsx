@@ -23,7 +23,11 @@ export function UsersList() {
   const [isCreating, setIsCreating] = useState(false);
 
   const createButton = (
-    <Button type="primary" icon={<UserAddOutlined />} onClick={() => setIsCreating(true)}>
+    <Button
+      type="primary"
+      icon={<UserAddOutlined aria-hidden />}
+      onClick={() => setIsCreating(true)}
+    >
       {t('create.button')}
     </Button>
   );
@@ -120,7 +124,7 @@ export function UsersList() {
           {users.length === 1 && users[0] && isBuiltInAdmin(users[0]) ? (
             <Card>
               <EmptyState
-                icon={<TeamOutlined />}
+                icon={<TeamOutlined aria-hidden />}
                 title={t('list.emptyTitle')}
                 description={t('list.emptyDescription')}
                 action={createButton}

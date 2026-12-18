@@ -67,7 +67,7 @@ function CertificatesCard({ overview }: { overview: Overview }) {
           <Statistic
             title={
               <Flex align="center" gap={6}>
-                <SafetyCertificateOutlined />
+                <SafetyCertificateOutlined aria-hidden />
                 {t('stats.certificates')}
               </Flex>
             }
@@ -79,7 +79,7 @@ function CertificatesCard({ overview }: { overview: Overview }) {
               const Icon = STATUS_TAG_PRESETS[SEGMENT_TAGS[segment]].icon;
               return (
                 <li key={segment} style={{ color: colors[segment] }}>
-                  <Icon />
+                  <Icon aria-hidden />
                   <span>{t(`status:${SEGMENT_TAGS[segment]}`)}</span>
                   <Typography.Text strong className={styles.count}>
                     {formatNumber(totals[segment], language)}
@@ -114,14 +114,22 @@ export function OverviewStats({ overview }: OverviewStatsProps) {
   return (
     <Row gutter={[16, 16]}>
       <Col xs={12} sm={8} xl={4}>
-        <StatCard icon={<GlobalOutlined />} title={t('stats.sites')} value={overview.sites} />
+        <StatCard
+          icon={<GlobalOutlined aria-hidden />}
+          title={t('stats.sites')}
+          value={overview.sites}
+        />
       </Col>
       <Col xs={12} sm={8} xl={4}>
-        <StatCard icon={<LinkOutlined />} title={t('stats.domains')} value={overview.domains} />
+        <StatCard
+          icon={<LinkOutlined aria-hidden />}
+          title={t('stats.domains')}
+          value={overview.domains}
+        />
       </Col>
       <Col xs={24} sm={8} xl={4}>
         <StatCard
-          icon={<CloudServerOutlined />}
+          icon={<CloudServerOutlined aria-hidden />}
           title={t('stats.upstreams')}
           value={overview.upstreams}
         />

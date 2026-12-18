@@ -109,7 +109,7 @@ export function SystemHealthCard() {
       title={t('health.cardTitle')}
       extra={
         <LocalizedLink to={ROUTE_PATHS.system}>
-          {t('page.title')} <RightOutlined />
+          {t('page.title')} <RightOutlined aria-hidden />
         </LocalizedLink>
       }
       className={styles.card}

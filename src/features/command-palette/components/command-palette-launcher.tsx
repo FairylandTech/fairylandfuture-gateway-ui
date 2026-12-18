@@ -44,7 +44,7 @@ export function CommandPaletteLauncher({ isCompact = false }: CommandPaletteLaun
         <Tooltip title={label}>
           <Button
             type="text"
-            icon={<SearchOutlined />}
+            icon={<SearchOutlined aria-hidden />}
             aria-label={label}
             aria-keyshortcuts="Meta+K Control+K"
             onClick={() => setIsOpen(true)}
@@ -53,7 +53,7 @@ export function CommandPaletteLauncher({ isCompact = false }: CommandPaletteLaun
       ) : (
         <Button
           className={styles.trigger}
-          icon={<SearchOutlined />}
+          icon={<SearchOutlined aria-hidden />}
           aria-label={label}
           aria-keyshortcuts="Meta+K Control+K"
           onClick={() => setIsOpen(true)}

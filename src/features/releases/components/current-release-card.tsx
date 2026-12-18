@@ -30,7 +30,7 @@ export function CurrentReleaseCard({ siteId }: CurrentReleaseCardProps) {
       title={t('current.title')}
       extra={
         <LocalizedLink to={buildSitePath(siteId, 'releases')}>
-          {t('current.link')} <RightOutlined />
+          {t('current.link')} <RightOutlined aria-hidden />
         </LocalizedLink>
       }
       className={styles.card}
@@ -79,7 +79,7 @@ export function CurrentReleaseCard({ siteId }: CurrentReleaseCardProps) {
         </Flex>
       ) : (
         <EmptyState
-          icon={<CloudUploadOutlined />}
+          icon={<CloudUploadOutlined aria-hidden />}
           title={t('current.emptyTitle')}
           description={t('current.emptyDescription')}
         />

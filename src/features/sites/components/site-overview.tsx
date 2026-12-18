@@ -42,7 +42,7 @@ import styles from './site-overview.module.css';
 function CardLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <LocalizedLink to={to}>
-      {children} <RightOutlined />
+      {children} <RightOutlined aria-hidden />
     </LocalizedLink>
   );
 }
@@ -61,11 +61,11 @@ function DomainsCard({ site }: { site: Site }) {
     return (
       <Card title={t('overview.domainsCard')} className={styles.card}>
         <EmptyState
-          icon={<LinkOutlined />}
+          icon={<LinkOutlined aria-hidden />}
           title={t('overview.emptyTitle')}
           description={t('overview.emptyDescription')}
           action={
-            <ButtonLink to={domainsPath} type="primary" icon={<PlusOutlined />}>
+            <ButtonLink to={domainsPath} type="primary" icon={<PlusOutlined aria-hidden />}>
               {t('overview.addDomains')}
             </ButtonLink>
           }
@@ -100,7 +100,7 @@ function DomainsCard({ site }: { site: Site }) {
             <Statistic
               title={
                 <>
-                  <LinkOutlined /> {t('overview.domains')}
+                  <LinkOutlined aria-hidden /> {t('overview.domains')}
                 </>
               }
               value={formatNumber(counts.total, language)}
@@ -137,7 +137,7 @@ function DomainsCard({ site }: { site: Site }) {
             <Alert
               type="warning"
               showIcon
-              icon={<ExclamationCircleFilled />}
+              icon={<ExclamationCircleFilled aria-hidden />}
               title={t('overview.attention', {
                 count: counts.attention,
                 parts: new Intl.ListFormat(language, { type: 'conjunction' }).format(

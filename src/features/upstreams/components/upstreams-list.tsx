@@ -57,7 +57,7 @@ export function UpstreamsList({ usage, shouldStartCreating = false }: UpstreamsL
   };
 
   const registerButton = isAdmin ? (
-    <Button type="primary" icon={<PlusOutlined />} onClick={() => setEditing('new')}>
+    <Button type="primary" icon={<PlusOutlined aria-hidden />} onClick={() => setEditing('new')}>
       {t('form.createTitle')}
     </Button>
   ) : null;
@@ -91,7 +91,7 @@ export function UpstreamsList({ usage, shouldStartCreating = false }: UpstreamsL
       ) : upstreams.length === 0 ? (
         <Card>
           <EmptyState
-            icon={<CloudServerOutlined />}
+            icon={<CloudServerOutlined aria-hidden />}
             title={t('list.emptyTitle')}
             description={
               isAdmin ? (
@@ -169,7 +169,7 @@ export function UpstreamsList({ usage, shouldStartCreating = false }: UpstreamsL
                           <Button
                             type="link"
                             size="small"
-                            icon={<EditOutlined />}
+                            icon={<EditOutlined aria-hidden />}
                             aria-label={t('list.edit', { name: upstream.name })}
                             onClick={() => setEditing(upstream)}
                           >
@@ -180,7 +180,7 @@ export function UpstreamsList({ usage, shouldStartCreating = false }: UpstreamsL
                               type="link"
                               size="small"
                               danger
-                              icon={<DeleteOutlined />}
+                              icon={<DeleteOutlined aria-hidden />}
                               disabled={isInUse}
                               aria-label={t('delete.label', { name: upstream.name })}
                               onClick={() => confirmDelete(upstream)}

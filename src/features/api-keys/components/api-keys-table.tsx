@@ -111,7 +111,7 @@ export function ApiKeysTable({
               type="link"
               danger
               size="small"
-              icon={<DeleteOutlined />}
+              icon={<DeleteOutlined aria-hidden />}
               aria-label={t('delete.label', { name: key.name })}
               onClick={() => onDelete(key)}
             >

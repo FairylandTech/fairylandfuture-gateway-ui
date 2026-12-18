@@ -67,7 +67,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         </Typography.Title>
         {certificatesQuery.data && counts.attention > 0 ? (
           <LocalizedLink to={`${buildSitePath(site.id, 'domains')}?status=attention`}>
-            <Tag variant="outlined" color="warning" icon={<ClockCircleOutlined />}>
+            <Tag variant="outlined" color="warning" icon={<ClockCircleOutlined aria-hidden />}>
               {t('detail.attention', { count: counts.attention })}
             </Tag>
           </LocalizedLink>
@@ -76,40 +76,44 @@ export function SiteHeader({ site }: SiteHeaderProps) {
       <Flex gap={20} wrap className={styles.meta}>
         {isAdmin ? (
           <span>
-            <UserOutlined /> {t('detail.owner')} <MonoText>{site.owner}</MonoText>
+            <UserOutlined aria-hidden /> {t('detail.owner')} <MonoText>{site.owner}</MonoText>
           </span>
         ) : null}
         <span>
-          <LinkOutlined /> {t('detail.domains', { count: site.domains.length })}
+          <LinkOutlined aria-hidden /> {t('detail.domains', { count: site.domains.length })}
         </span>
         {certificatesQuery.data ? (
           <Flex gap={12} wrap>
             <span>
-              <SafetyCertificateOutlined /> {t('detail.certificates')}
+              <SafetyCertificateOutlined aria-hidden /> {t('detail.certificates')}
             </span>
             <Typography.Text type="success">
-              <CheckCircleOutlined /> {t('detail.activeCount', { count: counts.active })}
+              <CheckCircleOutlined aria-hidden />{' '}
+              {t('detail.activeCount', { count: counts.active })}
             </Typography.Text>
             {counts.pending > 0 ? (
               <span className={styles.pending}>
-                <SyncOutlined /> {t('detail.pendingCount', { count: counts.pending })}
+                <SyncOutlined aria-hidden /> {t('detail.pendingCount', { count: counts.pending })}
               </span>
             ) : null}
             {counts.failed > 0 ? (
               <Typography.Text type="danger">
-                <CloseCircleOutlined /> {t('detail.failedCount', { count: counts.failed })}
+                <CloseCircleOutlined aria-hidden />{' '}
+                {t('detail.failedCount', { count: counts.failed })}
               </Typography.Text>
             ) : null}
             {counts.expired > 0 ? (
               <Typography.Text type="danger">
-                <ExclamationCircleFilled /> {t('detail.expiredCount', { count: counts.expired })}
+                <ExclamationCircleFilled aria-hidden />{' '}
+                {t('detail.expiredCount', { count: counts.expired })}
               </Typography.Text>
             ) : null}
           </Flex>
         ) : null}
         {site.currentRelease !== null ? (
           <span>
-            <CloudUploadOutlined /> {t('detail.releaseInUse', { number: site.currentRelease })}
+            <CloudUploadOutlined aria-hidden />{' '}
+            {t('detail.releaseInUse', { number: site.currentRelease })}
           </span>
         ) : null}
       </Flex>

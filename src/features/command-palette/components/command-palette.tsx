@@ -132,7 +132,7 @@ function PalettePanel({
         ref={inputRef}
         size="large"
         variant="borderless"
-        prefix={<SearchOutlined className={styles.searchIcon} />}
+        prefix={<SearchOutlined aria-hidden className={styles.searchIcon} />}
         suffix={<kbd className={styles.kbd}>{t('keys.esc')}</kbd>}
         placeholder={t('placeholder')}
         value={query}

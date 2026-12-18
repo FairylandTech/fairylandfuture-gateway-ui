@@ -206,11 +206,15 @@ export function SiteDomains({ site }: SiteDomainsProps) {
     return (
       <Card>
         <EmptyState
-          icon={<LinkOutlined />}
+          icon={<LinkOutlined aria-hidden />}
           title={t('domains.emptyTitle')}
           description={t('domains.emptyDescription')}
           action={
-            <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsAdding(true)}>
+            <Button
+              type="primary"
+              icon={<PlusOutlined aria-hidden />}
+              onClick={() => setIsAdding(true)}
+            >
               {t('domains.add')}
             </Button>
           }
@@ -278,7 +282,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
             <Button
               size="small"
               type="text"
-              icon={<SwapOutlined />}
+              icon={<SwapOutlined aria-hidden />}
               aria-label={t('domains.moveDomain', { domain: row.domain })}
               onClick={() => setMovingDomains([row.domain])}
             />
@@ -288,7 +292,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
               size="small"
               type="text"
               danger
-              icon={<DeleteOutlined />}
+              icon={<DeleteOutlined aria-hidden />}
               aria-label={t('domains.removeDomain', { domain: row.domain })}
               onClick={() => confirmRemove([row.domain])}
             />
@@ -313,7 +317,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
         <Flex gap={12} wrap>
           <Input
             allowClear
-            prefix={<SearchOutlined />}
+            prefix={<SearchOutlined aria-hidden />}
             placeholder={t('domains.searchPlaceholder')}
             aria-label={t('domains.searchPlaceholder')}
             value={query}
@@ -334,7 +338,11 @@ export function SiteDomains({ site }: SiteDomainsProps) {
             count={counts.retryable}
             domains={retryableDomains}
           />
-          <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsAdding(true)}>
+          <Button
+            type="primary"
+            icon={<PlusOutlined aria-hidden />}
+            onClick={() => setIsAdding(true)}
+          >
             {t('domains.add')}
           </Button>
         </Flex>
@@ -347,7 +355,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
           </Typography.Text>
           <Button
             size="small"
-            icon={<SwapOutlined />}
+            icon={<SwapOutlined aria-hidden />}
             onClick={() => setMovingDomains(selectedDomains)}
           >
             {t('domains.moveSelected')}
@@ -355,7 +363,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
           <Button
             size="small"
             danger
-            icon={<DeleteOutlined />}
+            icon={<DeleteOutlined aria-hidden />}
             onClick={() => confirmRemove(selectedDomains)}
           >
             {t('domains.removeSelected')}
@@ -399,7 +407,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
           locale={{
             emptyText: (
               <EmptyState
-                icon={<SearchOutlined />}
+                icon={<SearchOutlined aria-hidden />}
                 title={t('domains.noMatchTitle')}
                 description={t('domains.noMatchDescription')}
                 action={
@@ -416,7 +424,7 @@ export function SiteDomains({ site }: SiteDomainsProps) {
                 {t('domains.footer', { shown: rows.length, total: site.domains.length })}
               </Typography.Text>
               <Typography.Text type="secondary">
-                <InfoCircleOutlined /> {t('domains.cooldownNote')}
+                <InfoCircleOutlined aria-hidden /> {t('domains.cooldownNote')}
               </Typography.Text>
             </Flex>
           )}

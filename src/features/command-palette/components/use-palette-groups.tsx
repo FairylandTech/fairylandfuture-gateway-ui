@@ -120,7 +120,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
     const domainCount = t('detail.domains', { count: site.domains.length });
     return {
       key: `site:${String(site.id)}`,
-      icon: <GlobalOutlined />,
+      icon: <GlobalOutlined aria-hidden />,
       label: site.name,
       detail:
         matchedDomain !== undefined
@@ -142,7 +142,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
 
   const upstreamEntry = (upstream: Upstream): PaletteEntry => ({
     key: `upstream:${String(upstream.id)}`,
-    icon: <CloudServerOutlined />,
+    icon: <CloudServerOutlined aria-hidden />,
     label: upstream.name,
     detail: upstream.targets.join(' · '),
     onSelect: () => {
@@ -154,7 +154,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
 
   const userEntry = (user: User): PaletteEntry => ({
     key: `user:${String(user.id)}`,
-    icon: <UserOutlined />,
+    icon: <UserOutlined aria-hidden />,
     label: user.name,
     detail: user.isEnabled
       ? t(`detail.roles.${user.role}`)
@@ -166,7 +166,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
   const actions: PaletteEntry[] = [
     {
       key: 'action:newSite',
-      icon: <PlusOutlined />,
+      icon: <PlusOutlined aria-hidden />,
       label: t('actions.newSite'),
       onSelect: () => navigateLocalized(ROUTE_PATHS.newSite),
     },
@@ -174,7 +174,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
       ? [
           {
             key: 'action:registerUpstream',
-            icon: <PlusOutlined />,
+            icon: <PlusOutlined aria-hidden />,
             label: t('actions.registerUpstream'),
             onSelect: () =>
               navigateLocalized(ROUTE_PATHS.upstreams, { state: CREATE_INTENT_STATE }),
@@ -183,20 +183,20 @@ export function usePaletteGroups(query: string): PaletteGroups {
       : []),
     {
       key: 'action:createApiKey',
-      icon: <KeyOutlined />,
+      icon: <KeyOutlined aria-hidden />,
       label: t('actions.createApiKey'),
       onSelect: () => navigateLocalized(ROUTE_PATHS.apiKeys, { state: CREATE_INTENT_STATE }),
     },
     {
       key: 'action:theme',
-      icon: <BulbOutlined />,
+      icon: <BulbOutlined aria-hidden />,
       label:
         themeMode === 'dark' ? t('common:theme.switchToLight') : t('common:theme.switchToDark'),
       onSelect: () => setThemePreference(themeMode === 'dark' ? 'light' : 'dark'),
     },
     {
       key: 'action:language',
-      icon: <TranslationOutlined />,
+      icon: <TranslationOutlined aria-hidden />,
       label: t('common:language.switchTo', { language: t(`common:language.${otherLanguage}`) }),
       // 切换语言就是替换地址的语言前缀,页面不变
       onSelect: () =>
@@ -209,7 +209,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
     },
     {
       key: 'action:signOut',
-      icon: <LogoutOutlined />,
+      icon: <LogoutOutlined aria-hidden />,
       label: t('actions.signOut'),
       onSelect: signOut,
     },
@@ -250,7 +250,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
     if (siteTotal > MAX_SITES) {
       siteEntries.push({
         key: 'site:all',
-        icon: <SearchOutlined />,
+        icon: <SearchOutlined aria-hidden />,
         label: t('more.allSites', { count: siteTotal }),
         onSelect: () =>
           navigateLocalized(
@@ -298,7 +298,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
       ? [
           {
             key: `${kind}:more`,
-            icon: <SearchOutlined />,
+            icon: <SearchOutlined aria-hidden />,
             label: t('more.keepTyping', { count }),
             isHint: true,
           },

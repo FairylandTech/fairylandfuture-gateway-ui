@@ -204,7 +204,7 @@ export function SiteSettings({ site, accessKeyCount, releaseCount }: SiteSetting
         <Card
           title={t('settings.owner')}
           extra={
-            <Tag variant="outlined" icon={<LockOutlined />}>
+            <Tag variant="outlined" icon={<LockOutlined aria-hidden />}>
               {t('settings.adminOnly')}
             </Tag>
           }
@@ -250,7 +250,7 @@ export function SiteSettings({ site, accessKeyCount, releaseCount }: SiteSetting
               {t('settings.deleteSummary', { count: site.domains.length })}
             </Typography.Paragraph>
           </div>
-          <Button danger icon={<DeleteOutlined />} onClick={() => setIsDeleting(true)}>
+          <Button danger icon={<DeleteOutlined aria-hidden />} onClick={() => setIsDeleting(true)}>
             {t('settings.delete')}
           </Button>
         </Flex>
