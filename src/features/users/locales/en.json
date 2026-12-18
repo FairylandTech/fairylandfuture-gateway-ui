@@ -1,0 +1,87 @@
+{
+  "list": {
+    "title": "Users",
+    "description": "Admins see everything on the gateway. Users see only their own sites, certificates and keys.",
+    "builtIn": "Built-in",
+    "columns": {
+      "name": "Username",
+      "role": "Role",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "viewUser": "View user {{name}}",
+    "count_one": "{{count, number}} user",
+    "count_other": "{{count, number}} users",
+    "errorTitle": "Couldn’t load users",
+    "emptyTitle": "Only the built-in admin exists",
+    "emptyDescription": "Create a user for each person or system, so that everyone has their own keys and sees only their own sites."
+  },
+  "roles": {
+    "USER": "User",
+    "ADMIN": "Admin"
+  },
+  "create": {
+    "button": "New user",
+    "title": "New user",
+    "name": "Username",
+    "nameHelp": "Lowercase letters, digits and . _ -. Up to 63 characters.",
+    "nameRequired": "Enter a username.",
+    "nameInvalid": "Use lowercase letters, digits and . _ -, starting with a letter or digit.",
+    "nameTaken": "This username is already taken.",
+    "role": "Role",
+    "userDescription": "Own sites, certificates, releases and keys. Can view and pick upstreams.",
+    "adminDescription": "Everything, including upstreams, users, audit logs and system status.",
+    "keyNote": "The user signs in with an API key. Create one for them on the next screen.",
+    "cancel": "Cancel",
+    "submit": "Create user",
+    "failed": "Couldn’t create the user"
+  },
+  "detail": {
+    "created": "Created {{date}}",
+    "ownsSites_one": "owns {{count, number}} site",
+    "ownsSites_other": "owns {{count, number}} sites",
+    "builtInNote": "The built-in admin can’t be disabled, demoted or deleted. Its key lives in the server’s <code>.env</code> as <code>GATEWAY_ADMIN_KEY</code>.",
+    "notFoundTitle": "User not found",
+    "notFoundDescription": "This user doesn’t exist. It may have been deleted.",
+    "backToUsers": "Back to users",
+    "errorTitle": "Couldn’t load this user"
+  },
+  "role": {
+    "title": "Role and status",
+    "label": "Role",
+    "promoteTitle": "Make {{name}} an admin?",
+    "demoteTitle": "Make {{name}} a regular user?",
+    "promoteDescription": "Admins can see and change everything on the gateway, including other people’s sites, users, audit logs and system status.",
+    "demoteDescription": "They keep their own sites and keys, but can no longer see or change anyone else’s.",
+    "confirm": "Change role",
+    "changed": "{{name}} is now {{role}}"
+  },
+  "status": {
+    "label": "Sign-in",
+    "on": "Enabled",
+    "off": "Disabled",
+    "note": "Disabling a user revokes all of their keys at once. Their sites keep running.",
+    "disableTitle": "Disable {{name}}?",
+    "disableDescription": "All of this user’s keys stop working immediately. Their sites keep running. You can enable the user again later.",
+    "disableConfirm": "Disable user",
+    "disabled": "{{name}} is disabled",
+    "enabled": "{{name}} is enabled"
+  },
+  "delete": {
+    "zone": "Danger zone",
+    "title": "Delete this user",
+    "builtIn": "The built-in admin can’t be deleted.",
+    "ownsSites_one": "{{name}} still owns {{count, number}} site. Transfer it to another user before deleting:",
+    "ownsSites_other": "{{name}} still owns {{count, number}} sites. Transfer them to other users before deleting:",
+    "description": "The user and all of their API keys are deleted. This can’t be undone.",
+    "button": "Delete user",
+    "confirmTitle": "Delete {{name}}?",
+    "consequences": "The user and all of their API keys are deleted, and anything that uses those keys stops working immediately. This can’t be undone.",
+    "confirmLabel": "Type <strong>{{name}}</strong> to confirm",
+    "confirm": "Delete user",
+    "done": "User {{name}} deleted",
+    "failed": "Couldn’t delete the user"
+  }
+}

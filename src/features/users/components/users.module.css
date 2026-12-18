@@ -1,0 +1,79 @@
+.alert {
+  margin-bottom: var(--ant-margin);
+}
+
+.mono,
+.mono input {
+  font-family: var(--ant-font-family-code);
+}
+
+.table {
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}
+
+.avatar.avatar {
+  background: var(--ant-color-primary-bg);
+  color: var(--ant-color-primary);
+}
+
+.roleGroup {
+  width: 100%;
+}
+
+.roleOption.roleOption {
+  width: 100%;
+  margin: 0;
+  padding: var(--ant-padding-sm);
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+}
+
+.roleDescription.roleDescription {
+  margin: 0;
+}
+
+.header {
+  margin-bottom: var(--ant-margin-lg);
+}
+
+.title.title {
+  margin: 0;
+  font-family: var(--ant-font-family-code);
+  font-size: var(--ant-font-size-heading-3);
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: var(--ant-margin-xxs);
+  color: var(--ant-color-text-secondary);
+}
+
+.dangerCard {
+  border-color: var(--ant-color-error-border);
+}
+
+.dangerTitle {
+  color: var(--ant-color-error);
+}
+
+.dangerText {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dangerParagraph.dangerParagraph {
+  margin: var(--ant-margin-xxs) 0 0;
+}
+
+.confirmLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ant-margin-xs);
+  margin-top: var(--ant-margin);
+}
+
+.roleSelect {
+  min-width: 200px;
+}

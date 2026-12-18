@@ -1,0 +1,84 @@
+{
+  "list": {
+    "title": "用户",
+    "description": "管理员可以看到网关上的全部内容,普通用户只能看到自己的站点、证书和密钥。",
+    "builtIn": "内置",
+    "columns": {
+      "name": "用户名",
+      "role": "角色",
+      "status": "状态",
+      "created": "创建时间",
+      "actions": "操作"
+    },
+    "view": "查看",
+    "viewUser": "查看用户 {{name}}",
+    "count_other": "{{count, number}} 个用户",
+    "errorTitle": "用户加载失败",
+    "emptyTitle": "只有内置管理员",
+    "emptyDescription": "为每个人或系统创建一个用户,各自使用自己的密钥,只看到自己的站点。"
+  },
+  "roles": {
+    "USER": "普通用户",
+    "ADMIN": "管理员"
+  },
+  "create": {
+    "button": "新建用户",
+    "title": "新建用户",
+    "name": "用户名",
+    "nameHelp": "小写字母、数字和 . _ -,最长 63 个字符。",
+    "nameRequired": "请填写用户名。",
+    "nameInvalid": "只能包含小写字母、数字和 . _ -,以字母或数字开头。",
+    "nameTaken": "这个用户名已被使用。",
+    "role": "角色",
+    "userDescription": "管理自己的站点、证书、发布版本和密钥,可以查看和选择后端。",
+    "adminDescription": "全部权限,包括后端、用户、操作日志和系统状态。",
+    "keyNote": "用户用 API Key 登录。下一步为他创建一个。",
+    "cancel": "取消",
+    "submit": "创建用户",
+    "failed": "无法创建用户"
+  },
+  "detail": {
+    "created": "创建于 {{date}}",
+    "ownsSites_other": "名下有 {{count, number}} 个站点",
+    "builtInNote": "内置管理员不能停用、降级或删除。它的密钥在服务器的 <code>.env</code> 里,名称是 <code>GATEWAY_ADMIN_KEY</code>。",
+    "notFoundTitle": "用户不存在",
+    "notFoundDescription": "这个用户不存在,可能已被删除。",
+    "backToUsers": "回到用户列表",
+    "errorTitle": "用户加载失败"
+  },
+  "role": {
+    "title": "角色和状态",
+    "label": "角色",
+    "promoteTitle": "把 {{name}} 设为管理员?",
+    "demoteTitle": "把 {{name}} 改为普通用户?",
+    "promoteDescription": "管理员可以查看和修改网关上的全部内容,包括其他人的站点、用户、操作日志和系统状态。",
+    "demoteDescription": "他保留自己的站点和密钥,但不能再查看和修改其他人的。",
+    "confirm": "修改角色",
+    "changed": "{{name}} 现在是{{role}}"
+  },
+  "status": {
+    "label": "登录",
+    "on": "启用",
+    "off": "停用",
+    "note": "停用用户会让他的全部密钥同时失效,他的站点继续运行。",
+    "disableTitle": "停用 {{name}}?",
+    "disableDescription": "这个用户的全部密钥立即失效,他的站点继续运行。之后可以重新启用。",
+    "disableConfirm": "停用用户",
+    "disabled": "已停用 {{name}}",
+    "enabled": "已启用 {{name}}"
+  },
+  "delete": {
+    "zone": "危险操作",
+    "title": "删除这个用户",
+    "builtIn": "内置管理员不能删除。",
+    "ownsSites_other": "{{name}} 名下还有 {{count, number}} 个站点,请先转交给其他用户再删除:",
+    "description": "用户和他的全部 API Key 一起删除,不能恢复。",
+    "button": "删除用户",
+    "confirmTitle": "删除 {{name}}?",
+    "consequences": "用户和他的全部 API Key 一起删除,使用这些密钥的程序立即无法访问,不能恢复。",
+    "confirmLabel": "输入 <strong>{{name}}</strong> 确认删除",
+    "confirm": "删除用户",
+    "done": "已删除用户 {{name}}",
+    "failed": "无法删除用户"
+  }
+}
