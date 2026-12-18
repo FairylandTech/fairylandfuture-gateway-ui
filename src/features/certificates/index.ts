@@ -3,6 +3,7 @@ import zhCN from './locales/zh-CN.json';
 
 export {
   CERTIFICATE_QUERY_KEYS,
+  useAttentionCertificatesInfiniteQuery,
   useRetryCertificateMutation,
   useRetryFailedCertificatesMutation,
   useSiteCertificatesQuery,
@@ -19,10 +20,12 @@ export {
   getStatusSeverity,
   indexCertificates,
   isAttentionStatus,
+  sortBySeverity,
   type Certificate,
   type CertificateCounts,
   type CertificateState,
   type CertificateStatus,
+  type SiteCertificate,
 } from './model/certificate';
 
 export const CERTIFICATES_LOCALES = { en, 'zh-CN': zhCN };

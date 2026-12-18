@@ -18,10 +18,16 @@ import { cooldownKey, useRetryCooldowns } from './retry-cooldowns';
 export interface RetryCertificateButtonProps {
   siteId: number;
   certificate: Certificate | undefined;
+  /** 重试已经提交以后 */
+  onRetried?: () => void;
 }
 
 /** 立即重试一个域名的证书。冷却期间不可用,并显示可以重试的时间 */
-export function RetryCertificateButton({ siteId, certificate }: RetryCertificateButtonProps) {
+export function RetryCertificateButton({
+  siteId,
+  certificate,
+  onRetried,
+}: RetryCertificateButtonProps) {
   const { t } = useTranslation('certificates');
   const { message } = App.useApp();
   const describeError = useApiErrorText();
@@ -40,6 +46,7 @@ export function RetryCertificateButton({ siteId, certificate }: RetryCertificate
     retry.mutate(domain, {
       onSuccess: () => {
         void message.success(t('retry.queued', { domain }));
+        onRetried?.();
         // 等待域名解析的不受冷却限制
         if (getCertificateStatus(certificate) !== 'dnsNotReady') {
           setRetryAt(siteId, [domain], Date.now() + RETRY_COOLDOWN_MS);

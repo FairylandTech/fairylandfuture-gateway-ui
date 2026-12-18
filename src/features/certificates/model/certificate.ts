@@ -140,3 +140,36 @@ export function countCertificates(
 export function indexCertificates(certificates: readonly Certificate[]): Map<string, Certificate> {
   return new Map(certificates.map((certificate) => [certificate.domain, certificate]));
 }
+
+/** 跨站点的证书列表里的一条:多了编号和所属站点 */
+export interface SiteCertificate extends Certificate {
+  /** 翻页时传给 before */
+  id: number;
+  siteId: number;
+  siteName: string;
+  /** 站点所有者的用户名 */
+  owner: string;
+}
+
+/** 总览里“需要处理”的证书每次加载的条数 */
+export const ATTENTION_PAGE_SIZE = 20;
+
+/** 按严重程度排序。同样严重的保持原来的顺序(接口按域名绑定的先后倒序返回) */
+export function sortBySeverity<T extends Certificate>(certificates: readonly T[]): T[] {
+  return certificates
+    .map((certificate, index) => ({
+      certificate,
+      index,
+      severity: getStatusSeverity(getCertificateStatus(certificate)),
+    }))
+    .sort((left, right) => left.severity - right.severity || left.index - right.index)
+    .map(({ certificate }) => certificate);
+}
+
+/** 下一页的 before。返回的条数少于 limit 时就是最后一页 */
+export function getNextCertificateBefore(
+  page: readonly SiteCertificate[],
+  limit: number,
+): number | undefined {
+  return page.length < limit ? undefined : page.at(-1)?.id;
+}
