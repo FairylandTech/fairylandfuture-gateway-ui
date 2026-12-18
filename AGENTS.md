@@ -5,7 +5,7 @@ Fairyland Gateway 的管理前端:一个 React 单页应用,打包成 Docker 镜
 ## 现在的状态
 
 - **设计已经完成**,在 [`design/`](design/README.md)。
-- **代码还没有开始。** 工程搭好之后,把常用命令补在本文最后一节。
+- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。业务模块目前只有 `auth` 和 `system`(顶栏的健康指示),其他路由先用 `src/pages/pending-page.tsx` 占位,实现后删掉占位页。
 - 完整的实现需求在 gateway 仓库:`../gateway/docs/prompts/03-admin-ui-frontend.md`。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
 
 ## 先读什么
@@ -147,8 +147,21 @@ features/sites/
 
 ## 常用命令
 
-工程还没有搭建,开发、检查、测试、构建的命令等搭好之后补在这里。目前只有一条:
+需要 Node 26(`.nvmrc`)。Node 25 起不再自带 corepack,先运行 `npm install --global corepack@latest && corepack enable pnpm`。
 
 ```bash
+pnpm install                 # 安装依赖
+pnpm dev                     # 开发服务器,/api/ 转发到 VITE_DEV_API_TARGET(默认 http://127.0.0.1:8088)
+pnpm lint                    # ESLint,含分层边界和写死文案的检查
+pnpm format:check            # Prettier。pnpm format 直接改写
+pnpm typecheck               # TypeScript
+pnpm i18n:check              # 两种语言的 key 一致
+pnpm test                    # 单元和组件测试
+pnpm build                   # 构建到 dist/
+pnpm test:e2e                # 端到端测试,先 pnpm build;第一次先 pnpm exec playwright install chromium
+pnpm check                   # 以上除端到端测试以外的全部检查和构建
+pnpm smoke:image             # 构建镜像并做冒烟检查,需要 Docker
+pnpm api:fetch               # 从本机运行的 manager 取得 OpenAPI 文档,保存到 openapi/
+pnpm api:generate            # 由 openapi/gateway-api.json 生成 src/shared/api/generated/
 node design/tools/render-screens.mjs    # 由 design/canvas/ 重新生成 design/screens/
 ```
