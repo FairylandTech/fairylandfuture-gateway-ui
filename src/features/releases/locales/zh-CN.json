@@ -1,0 +1,56 @@
+{
+  "upload": {
+    "title": "发布新版本",
+    "limit": "zip · 默认最大 200 MB",
+    "drop": "点击或拖入 zip 文件上传",
+    "another": "点击或拖入另一个 zip 文件",
+    "hint": "压缩打包目录<strong>里面的内容</strong>,让 <code>index.html</code> 位于 zip 的根目录。",
+    "notZip": "请选择 .zip 文件。",
+    "uploading": "正在上传和解压。完成后新版本立即生效。",
+    "cancel": "取消上传",
+    "canceled": "已取消上传,继续使用当前版本。",
+    "liveTitle": "版本 #{{number}} 已生效",
+    "liveDescription_other": "{{file}} 已发布,全部 {{count, number}} 个域名都在使用它。要退回时,在下面切换到之前的版本。",
+    "sameTitle": "没有新内容",
+    "sameDescription": "这个 zip 的内容与正在使用的版本 #{{number}} 相同,没有新建版本。",
+    "failed": "没有发布成功",
+    "retry": "重新上传 {{file}}",
+    "noRuleTitle": "这个站点没有静态文件规则",
+    "noRuleDescription": "发布的文件由静态文件规则提供。请先添加一条,再上传 zip。",
+    "addRule": "添加静态文件规则"
+  },
+  "list": {
+    "title": "发布版本",
+    "kept": "默认保留最近 {{count, number}} 个版本",
+    "columns": {
+      "release": "版本",
+      "size": "大小",
+      "files": "文件数",
+      "sha256": "SHA-256",
+      "published": "发布时间",
+      "actions": "操作"
+    },
+    "copySha": "复制 SHA-256",
+    "switch": "切换到这个版本",
+    "switchTo": "切换到版本 #{{number}}",
+    "emptyTitle": "还没有发布",
+    "emptyDescription": "上传的第一个 zip 会成为版本 #1,并立即生效。",
+    "errorTitle": "发布版本加载失败"
+  },
+  "switch": {
+    "title": "切换到版本 #{{number}}?",
+    "description": "这个站点的全部域名立即改用版本 #{{number}}。版本 #{{current}} 仍然保留在列表里,可以切换回来。",
+    "descriptionNoCurrent": "这个站点的全部域名立即改用版本 #{{number}}。",
+    "confirm": "切换版本",
+    "cancel": "取消",
+    "done": "已切换到版本 #{{number}}"
+  },
+  "current": {
+    "title": "当前版本",
+    "link": "发布版本",
+    "size": "大小",
+    "sizeValue": "{{size}} · {{files}} 个文件",
+    "emptyTitle": "没有正在使用的版本",
+    "emptyDescription": "在“发布版本”里上传 zip 发布静态文件。"
+  }
+}

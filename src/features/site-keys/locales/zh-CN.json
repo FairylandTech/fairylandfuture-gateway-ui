@@ -1,0 +1,43 @@
+{
+  "usage": {
+    "howTo": "只有开启了<strong>需要访问密钥</strong>的规则才检查访问密钥。调用方在请求头 <code>X-API-Key</code> 里带上它。",
+    "rules_other": "本站点有 {{count, number}} 条规则需要密钥(<code>{{paths}}</code>)。",
+    "noRules": "本站点还没有规则需要密钥,可以在“规则与访问控制”里开启。",
+    "plaintext": "域名的证书签发之前也接受 HTTP,这时密钥会以明文传输。"
+  },
+  "list": {
+    "title": "访问密钥",
+    "columns": {
+      "name": "名称",
+      "key": "密钥",
+      "created": "创建时间",
+      "actions": "操作"
+    },
+    "emptyTitle": "还没有访问密钥",
+    "emptyDescription": "为每个调用方创建一个密钥,需要时可以单独撤销。需要密钥的规则在有密钥之前拒绝所有请求。",
+    "errorTitle": "访问密钥加载失败"
+  },
+  "create": {
+    "button": "创建访问密钥",
+    "title": "创建访问密钥",
+    "name": "名称",
+    "nameHelp": "用调用方的名字命名,便于区分。",
+    "nameRequired": "请填写名称。",
+    "nameTooLong": "最多 100 个字符。",
+    "submit": "创建",
+    "cancel": "取消",
+    "failed": "无法创建访问密钥"
+  },
+  "once": {
+    "title": "已创建访问密钥“{{name}}”",
+    "label": "访问密钥"
+  },
+  "delete": {
+    "button": "删除",
+    "label": "删除访问密钥 {{name}}",
+    "title": "删除访问密钥“{{name}}”?",
+    "description": "使用它的调用方立即无法访问站点。",
+    "confirm": "删除",
+    "done": "已删除访问密钥 {{name}}"
+  }
+}

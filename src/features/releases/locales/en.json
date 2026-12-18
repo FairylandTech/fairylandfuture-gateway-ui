@@ -1,0 +1,57 @@
+{
+  "upload": {
+    "title": "Publish a new release",
+    "limit": "zip · up to 200 MB by default",
+    "drop": "Click or drag a zip file here to upload",
+    "another": "Click or drag another zip file here",
+    "hint": "Zip the <strong>contents</strong> of your build folder, so that <code>index.html</code> sits at the root of the zip.",
+    "notZip": "Choose a .zip file.",
+    "uploading": "Uploading and unpacking. The new release goes live as soon as this finishes.",
+    "cancel": "Cancel upload",
+    "canceled": "Upload canceled. The current release stays in use.",
+    "liveTitle": "Release #{{number}} is live",
+    "liveDescription_one": "{{file}} was published and is now served on its {{count, number}} domain. To go back, switch to an earlier release below.",
+    "liveDescription_other": "{{file}} was published and is now served on all {{count, number}} domains. To go back, switch to an earlier release below.",
+    "sameTitle": "Nothing new to publish",
+    "sameDescription": "This zip has the same content as release #{{number}}, which is already in use. No new release was created.",
+    "failed": "The release wasn’t published",
+    "retry": "Upload {{file}} again",
+    "noRuleTitle": "This site has no static-files rule",
+    "noRuleDescription": "Releases are served by a static-files rule. Add one first, then upload a zip here.",
+    "addRule": "Add a static-files rule"
+  },
+  "list": {
+    "title": "Releases",
+    "kept": "The {{count, number}} most recent releases are kept by default",
+    "columns": {
+      "release": "Release",
+      "size": "Size",
+      "files": "Files",
+      "sha256": "SHA-256",
+      "published": "Published",
+      "actions": "Actions"
+    },
+    "copySha": "Copy SHA-256",
+    "switch": "Switch to this release",
+    "switchTo": "Switch to release #{{number}}",
+    "emptyTitle": "No releases yet",
+    "emptyDescription": "The first zip you upload becomes release #1 and goes live right away.",
+    "errorTitle": "Couldn’t load releases"
+  },
+  "switch": {
+    "title": "Switch to release #{{number}}?",
+    "description": "All domains of this site start serving release #{{number}} right away. Release #{{current}} stays in the list, so you can switch back.",
+    "descriptionNoCurrent": "All domains of this site start serving release #{{number}} right away.",
+    "confirm": "Switch release",
+    "cancel": "Cancel",
+    "done": "Release #{{number}} is now in use"
+  },
+  "current": {
+    "title": "Current release",
+    "link": "Releases",
+    "size": "Size",
+    "sizeValue": "{{size}} · {{files}} files",
+    "emptyTitle": "No release in use",
+    "emptyDescription": "Upload a zip under Releases to publish static files."
+  }
+}

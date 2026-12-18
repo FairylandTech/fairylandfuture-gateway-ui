@@ -1,0 +1,30 @@
+.uploading {
+  padding: var(--ant-padding);
+  border: var(--ant-line-width) dashed var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg);
+}
+
+.dropIcon {
+  margin-bottom: var(--ant-margin-xs);
+  font-size: var(--ant-font-size-heading-1);
+  color: var(--ant-color-primary);
+}
+
+.dropTitle {
+  margin: 0;
+  font-size: var(--ant-font-size-lg);
+  color: var(--ant-color-text);
+}
+
+.dropHint {
+  margin: var(--ant-margin-xxs) 0 0;
+  color: var(--ant-color-text-secondary);
+}
+
+.mono {
+  font-family: var(--ant-font-family-code);
+}
+
+.card {
+  height: 100%;
+}
