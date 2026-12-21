@@ -9,5 +9,6 @@ test-results/
 # 已有的文档沿用原来的写法
 AGENTS.md
 CLAUDE.md
+docs/prompts/
 # 工作流的写法与 gateway 仓库的 manager-image.yml 保持一致
 .github/workflows/

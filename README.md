@@ -90,6 +90,7 @@ pnpm api:generate
 ├── .github/workflows/        发布镜像的工作流
 ├── deploy/nginx/             镜像里的 nginx 配置模板
 ├── design/                   设计稿,只是参考,不参与构建
+├── docs/prompts/             设计和实现的需求文档
 ├── e2e/                      端到端测试
 ├── openapi/                  manager 的 OpenAPI 文档快照
 ├── scripts/                  语言文件检查、镜像冒烟检查等脚本
