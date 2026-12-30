@@ -17,7 +17,7 @@
     "targetsRequired": "Enter at least one target.",
     "targetsFix": "Fix the invalid lines. A target looks like backend:8080.",
     "targetsTooMany": "An upstream can have at most {{max}} targets.",
-    "networkHint": "A container on the <code>fairyland-gateway-net</code> network can be registered by its container name.",
+    "networkHint": "A container on the <code>fairylandfuture-gateway-net</code> network can be registered by its container name.",
     "internalHint": "Loopback and other internal addresses of the gateway host can’t be registered.",
     "created": "Upstream {{name}} registered",
     "updated": "Upstream {{name}} saved",
@@ -41,7 +41,7 @@
     "editShort": "Edit",
     "edit": "Edit upstream {{name}}",
     "emptyTitle": "No upstreams yet",
-    "emptyDescription": "Register the backend your sites will proxy to. A container that has joined the <code>fairyland-gateway-net</code> network can be registered by its container name.",
+    "emptyDescription": "Register the backend your sites will proxy to. A container that has joined the <code>fairylandfuture-gateway-net</code> network can be registered by its container name.",
     "emptyDescriptionUser": "Ask an admin to register one.",
     "errorTitle": "Couldn’t load upstreams"
   },

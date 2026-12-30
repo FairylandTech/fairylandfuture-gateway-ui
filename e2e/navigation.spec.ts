@@ -42,7 +42,7 @@ test('切换语言后停留在同一个页面,地址的前缀改变', async ({ p
 
   await expect(page).toHaveURL('/zh-CN/upstreams?q=order');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await expect(page).toHaveTitle('后端 · Fairyland Gateway');
+  await expect(page).toHaveTitle('后端 · FairylandFuture Gateway');
   await expectSignedIn(page, '主导航');
 });
 

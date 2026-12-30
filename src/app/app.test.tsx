@@ -47,7 +47,7 @@ describe('登录', () => {
 
     await waitFor(() => expect(window.location.pathname).toBe('/upstreams'));
     expect(window.location.search).toBe('?tab=all');
-    await waitFor(() => expect(document.title).toBe('Upstreams · Fairyland Gateway'));
+    await waitFor(() => expect(document.title).toBe('Upstreams · FairylandFuture Gateway'));
   });
 
   it('错误的密钥:说明原因,停留在登录页', async () => {
@@ -171,7 +171,7 @@ describe('语言', () => {
 
     expect(await screen.findByRole('navigation', { name: '主导航' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('zh-CN');
-    await waitFor(() => expect(document.title).toBe('后端 · Fairyland Gateway'));
+    await waitFor(() => expect(document.title).toBe('后端 · FairylandFuture Gateway'));
 
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: '语言:简体中文' }));

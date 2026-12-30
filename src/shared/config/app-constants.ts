@@ -1,4 +1,4 @@
-export const APP_NAME = 'Fairyland Gateway';
+export const APP_NAME = 'FairylandFuture Gateway';
 
 /** 管理 API 的地址前缀,与页面同源 */
 export const API_BASE_PATH = '/api/v1';

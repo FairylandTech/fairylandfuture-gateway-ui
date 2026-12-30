@@ -1,6 +1,6 @@
-# Fairyland Gateway 管理前端
+# FairylandFuture Gateway 管理前端
 
-[Fairyland Gateway](https://github.com/FairylandTech/fairylandfuture-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
+[FairylandFuture Gateway](https://github.com/FairylandTech/fairylandfuture-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 > [!WARNING]
 > 功能已经全部完成,还没有发布过版本,也还没有与真实的网关联调。
@@ -13,7 +13,7 @@
 
 ## 与 gateway 一起部署
 
-镜像是 `ghcr.io/fairylandtech/fairylandfuture/fairylandfuture-gateway-ui`。gateway 的 `docker-compose.yml` 已经定义了 `admin-web` 服务,默认不启动。在 gateway 的 `.env` 中设置后运行 `./deploy/install.sh`:
+镜像是 `ghcr.io/fairylandtech/fairylandfuture/fairylandfuture-gateway-ui`。gateway 的 `deploy/dev/docker-compose.yml` 和 `deploy/prod/docker-compose.yml` 已经定义了 `admin-web` 服务,默认不启动。在 gateway 的 `.env` 中设置后,再运行一次安装或启动脚本(`./deploy/dev/install.sh` 或 `start.sh`):
 
 ```text
 COMPOSE_PROFILES=web

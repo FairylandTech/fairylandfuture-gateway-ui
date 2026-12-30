@@ -16,7 +16,7 @@
     "targetsRequired": "至少填写一个地址。",
     "targetsFix": "请修正格式不正确的行,地址的格式是 backend:8080。",
     "targetsTooMany": "一个后端最多 {{max}} 个地址。",
-    "networkHint": "加入 <code>fairyland-gateway-net</code> 网络的容器可以用容器名登记。",
+    "networkHint": "加入 <code>fairylandfuture-gateway-net</code> 网络的容器可以用容器名登记。",
     "internalHint": "不能登记网关所在服务器的回环地址和其他内部地址。",
     "created": "已登记后端 {{name}}",
     "updated": "已保存后端 {{name}}",
@@ -39,7 +39,7 @@
     "editShort": "修改",
     "edit": "修改后端 {{name}}",
     "emptyTitle": "还没有后端",
-    "emptyDescription": "登记站点要转发到的后端。加入 <code>fairyland-gateway-net</code> 网络的容器可以用容器名登记。",
+    "emptyDescription": "登记站点要转发到的后端。加入 <code>fairylandfuture-gateway-net</code> 网络的容器可以用容器名登记。",
     "emptyDescriptionUser": "请联系管理员登记。",
     "errorTitle": "后端加载失败"
   },

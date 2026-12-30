@@ -1,6 +1,6 @@
 {
-  "appName": "Fairyland Gateway",
-  "documentTitle": "{{page}} · Fairyland Gateway",
+  "appName": "FairylandFuture Gateway",
+  "documentTitle": "{{page}} · FairylandFuture Gateway",
   "actions": {
     "retry": "重试",
     "reload": "重新加载",
