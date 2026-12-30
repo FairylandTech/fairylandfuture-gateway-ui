@@ -15,7 +15,11 @@
     "count_other": "{{count, number}} 个用户",
     "errorTitle": "用户加载失败",
     "emptyTitle": "只有内置管理员",
-    "emptyDescription": "为每个人或系统创建一个用户,各自使用自己的密钥,只看到自己的站点。"
+    "emptyDescription": "为每个人或系统创建一个用户,各自使用自己的密钥,只看到自己的站点。",
+    "searchPlaceholder": "按用户名搜索",
+    "filteredCount": "{{count, number}} / {{total, number}} 个用户",
+    "noMatchTitle": "没有符合条件的用户",
+    "noMatchDescription": "换一个关键词,或者清除搜索。"
   },
   "roles": {
     "USER": "普通用户",

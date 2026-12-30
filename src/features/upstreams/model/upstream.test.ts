@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isValidTarget, isValidUpstreamName, parseTargetLines } from './upstream';
+import { filterUpstreams, isValidTarget, isValidUpstreamName, parseTargetLines } from './upstream';
 
 describe('后端的校验与 manager 一致', () => {
   it.each([
@@ -37,5 +37,15 @@ describe('后端的校验与 manager 一致', () => {
       invalidLines: ['bad'],
       duplicateCount: 1,
     });
+  });
+
+  it('列表的搜索:名称或任意一个地址包含关键字,不区分大小写', () => {
+    const upstreams = [
+      { id: 1, name: 'order-api', targets: ['backend:8080'] },
+      { id: 2, name: 'billing', targets: ['10.0.3.12:9000', '10.0.3.13:9001'] },
+    ];
+    expect(filterUpstreams(upstreams, ' ORDER ').map((item) => item.id)).toEqual([1]);
+    expect(filterUpstreams(upstreams, '9001').map((item) => item.id)).toEqual([2]);
+    expect(filterUpstreams(upstreams, '')).toHaveLength(2);
   });
 });

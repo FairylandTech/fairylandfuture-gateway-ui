@@ -16,7 +16,11 @@
     "count_other": "{{count, number}} users",
     "errorTitle": "Couldn’t load users",
     "emptyTitle": "Only the built-in admin exists",
-    "emptyDescription": "Create a user for each person or system, so that everyone has their own keys and sees only their own sites."
+    "emptyDescription": "Create a user for each person or system, so that everyone has their own keys and sees only their own sites.",
+    "searchPlaceholder": "Search by username",
+    "filteredCount": "{{count, number}} of {{total, number}} users",
+    "noMatchTitle": "No users match",
+    "noMatchDescription": "Try a different search, or clear it."
   },
   "roles": {
     "USER": "User",

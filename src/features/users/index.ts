@@ -1,7 +1,12 @@
 import en from './locales/en.json';
 import zhCN from './locales/zh-CN.json';
 
-export { USER_QUERY_KEYS, useUserQuery, useUsersQuery } from './api/user-queries';
+export {
+  getUserQueryOptions,
+  USER_QUERY_KEYS,
+  useUserQuery,
+  useUsersQuery,
+} from './api/user-queries';
 export { UserDangerZone, type OwnedSite } from './components/user-danger-zone';
 export { UserHeader } from './components/user-header';
 export { UserRoleCard } from './components/user-role-card';

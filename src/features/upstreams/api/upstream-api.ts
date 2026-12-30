@@ -21,6 +21,12 @@ export async function listUpstreams(signal?: AbortSignal): Promise<Upstream[]> {
   return response.map(toUpstream);
 }
 
+export async function getUpstream(id: number, signal?: AbortSignal): Promise<Upstream> {
+  return toUpstream(
+    await apiRequest<ApiSchemas['UpstreamResponse']>(`/upstreams/${String(id)}`, { signal }),
+  );
+}
+
 export async function createUpstream(input: UpstreamInput): Promise<Upstream> {
   return toUpstream(
     await apiRequest<ApiSchemas['UpstreamResponse']>('/upstreams', {

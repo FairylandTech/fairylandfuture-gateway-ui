@@ -43,7 +43,11 @@
     "emptyTitle": "No upstreams yet",
     "emptyDescription": "Register the backend your sites will proxy to. A container that has joined the <code>fairylandfuture-gateway-net</code> network can be registered by its container name.",
     "emptyDescriptionUser": "Ask an admin to register one.",
-    "errorTitle": "Couldn’t load upstreams"
+    "errorTitle": "Couldn’t load upstreams",
+    "searchPlaceholder": "Search by name or target",
+    "filteredCount": "{{count, number}} of {{total, number}} upstreams",
+    "noMatchTitle": "No upstreams match",
+    "noMatchDescription": "Try a different search, or clear it."
   },
   "delete": {
     "button": "Delete",
