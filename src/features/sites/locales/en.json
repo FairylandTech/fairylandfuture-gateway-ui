@@ -322,7 +322,8 @@
     "transferFailed": "Couldn’t transfer the site",
     "dangerZone": "Danger zone",
     "deleteTitle": "Delete this site",
-    "deleteSummary": "All {{count, number}} domains stop serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
+    "deleteSummary_one": "Its {{count, number}} domain stops serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
+    "deleteSummary_other": "All {{count, number}} domains stop serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
     "delete": "Delete site"
   },
   "delete": {

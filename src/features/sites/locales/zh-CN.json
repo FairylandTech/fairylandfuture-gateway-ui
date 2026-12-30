@@ -305,7 +305,7 @@
     "transferFailed": "无法转交站点",
     "dangerZone": "危险操作",
     "deleteTitle": "删除这个站点",
-    "deleteSummary": "全部 {{count, number}} 个域名立即停止访问。访问密钥和已发布的文件一起删除,不能恢复。有效的证书保留 7 天。",
+    "deleteSummary_other": "全部 {{count, number}} 个域名立即停止访问。访问密钥和已发布的文件一起删除,不能恢复。有效的证书保留 7 天。",
     "delete": "删除站点"
   },
   "delete": {
