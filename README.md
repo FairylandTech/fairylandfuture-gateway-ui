@@ -3,7 +3,7 @@
 [FairylandFuture Gateway](https://github.com/FairylandTech/fairylandfuture-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 > [!WARNING]
-> 功能已经全部完成,还没有发布过版本,也还没有与真实的网关联调。
+> 功能已经全部完成,也与真实的网关联调过接口和页面,还没有发布过版本。
 
 页面:总览、站点(列表、新建,以及详情里的域名与证书、规则、插件、版本、访问密钥、设置)、后端、我的 API Key,以及管理员才有的用户、操作日志、全局插件和系统状态。`⌘K` / `Ctrl K` 打开全局搜索。
 
