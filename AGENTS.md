@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Fairyland Gateway 的管理前端:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
+FairylandFuture Gateway 的管理前端:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 ## 现在的状态
 
@@ -15,6 +15,7 @@ gateway 仓库在同级目录 `../fairylandfuture-gateway`。**它是只读的**
 | 文件 | 看什么 |
 |---|---|
 | `docs/prompts/03-admin-ui-frontend.md` | 实现需求的全文 |
+| `docs/prompts/04-gateway-0.3-alignment.md` | 对齐 gateway 0.3.0 的差距、做法和实施阶段 |
 | `../fairylandfuture-gateway/docs/api.md` | 全部接口、返回格式、错误码、权限、各种上限。**接口以它为准** |
 | `../fairylandfuture-gateway/docs/operations.md` | 前端怎么被接入和访问 |
 | `../fairylandfuture-gateway/README.md` | 产品功能、架构、安全约定 |
