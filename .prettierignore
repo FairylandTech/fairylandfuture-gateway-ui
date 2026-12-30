@@ -4,8 +4,6 @@ src/shared/api/generated/
 pnpm-lock.yaml
 dist/
 coverage/
-playwright-report/
-test-results/
 # 已有的文档沿用原来的写法
 AGENTS.md
 CLAUDE.md

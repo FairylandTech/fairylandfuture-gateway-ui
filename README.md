@@ -51,7 +51,7 @@ ssh -L 8089:127.0.0.1:8089 用户@服务器
 
 页面带有严格的内容安全策略:脚本、请求、图片只允许同源,不允许被其他网站嵌入,`base-uri` 和 `form-action` 为 `'none'`。`index.html` 里没有内联脚本,主题在第一次绘制前由 `public/boot.js` 设置。
 
-`style-src` 放开了 `'unsafe-inline'`:Ant Design 在运行时生成样式并插入 `<style>`,做不到只允许同源的样式文件。脚本仍然只允许同源,不受影响。策略写在 `deploy/nginx/security-headers.conf`,`vite preview` 使用同一份(`scripts/security-headers.ts`),端到端测试会发现违反策略的写法。
+`style-src` 放开了 `'unsafe-inline'`:Ant Design 在运行时生成样式并插入 `<style>`,做不到只允许同源的样式文件。脚本仍然只允许同源,不受影响。策略写在 `deploy/nginx/security-headers.conf`,`vite preview` 使用同一份(`scripts/security-headers.ts`),用它打开页面时,浏览器控制台会报出违反策略的写法。
 
 ## 本机开发
 
@@ -92,7 +92,6 @@ pnpm api:generate
 ├── deploy/nginx/             镜像里的 nginx 配置模板
 ├── design/                   设计稿,只是参考,不参与构建
 ├── docs/prompts/             设计和实现的需求文档
-├── e2e/                      端到端测试
 ├── openapi/                  manager 的 OpenAPI 文档快照
 ├── scripts/                  语言文件检查、镜像冒烟检查等脚本
 ├── public/
@@ -111,20 +110,17 @@ pnpm api:generate
 
 ## 检查和测试
 
-| 命令                | 内容                                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm lint`         | ESLint:TypeScript、React Hooks、无障碍、分层边界、写死的文案                                       |
-| `pnpm format:check` | Prettier                                                                                           |
-| `pnpm typecheck`    | TypeScript                                                                                         |
-| `pnpm i18n:check`   | 两种语言的 key 完全一致                                                                            |
-| `pnpm test`         | 单元和组件测试(Vitest、Testing Library,接口用 MSW 模拟)                                            |
-| `pnpm test:e2e`     | 端到端测试(Playwright),先运行 `pnpm build`。接口用模拟数据,不需要网关。包括用 axe 检查 WCAG 2.1 AA |
-| `pnpm smoke:image`  | 构建镜像,在没有 manager 的情况下启动容器并检查。需要 Docker                                        |
-| `pnpm check`        | 依次运行以上除端到端测试和镜像以外的检查,以及构建                                                  |
+| 命令                | 内容                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| `pnpm lint`         | ESLint:TypeScript、React Hooks、无障碍、分层边界、写死的文案 |
+| `pnpm format:check` | Prettier                                                     |
+| `pnpm typecheck`    | TypeScript                                                   |
+| `pnpm i18n:check`   | 两种语言的 key 完全一致                                      |
+| `pnpm test`         | 单元和组件测试(Vitest、Testing Library,接口用 MSW 模拟)      |
+| `pnpm smoke:image`  | 构建镜像,在没有 manager 的情况下启动容器并检查。需要 Docker  |
+| `pnpm check`        | 依次运行以上除镜像以外的检查,以及构建                        |
 
-第一次运行端到端测试前安装浏览器:`pnpm exec playwright install chromium`。
-
-端到端测试覆盖登录和“记住我”、权限、新建站点、增加域名、上传和切换版本、创建 API Key、切换语言和主题、401 后重新登录、全局搜索,以及插件的继承、禁用、强制和预览,登录和新建站点各有一遍中文。无障碍测试用 axe 检查全部页面和主要的对话框,包括亮色、暗色、中文和 390 宽的窄屏,并检查键盘操作。
+没有端到端测试。向 `main` 提交 PR 或推送到 `main` 都会更新 `latest` 镜像,在这之前先在浏览器里手动检查主要流程,清单见[需求文档第 14 节](docs/prompts/03-admin-ui-frontend.md#14-测试)。
 
 ## 构建和发布镜像
 
@@ -139,7 +135,7 @@ GitHub Actions 的工作流 `.github/workflows/web-image.yml` 与 gateway 的 ma
 | 推送到 `main`,或向 `main` 提交 PR      | `latest`                   |
 | 推送版本标签,如 `v0.1.0`、`v1.0.0-rc1` | 同名标签,同时更新 `latest` |
 
-- 先检查,再发布:代码检查、类型检查、语言文件检查、单元和组件测试、构建、端到端测试、镜像冒烟检查都通过后,才构建 `linux/amd64` 和 `linux/arm64` 的镜像并推送。
+- 先检查,再发布:代码检查、类型检查、语言文件检查、单元和组件测试、构建、镜像冒烟检查都通过后,才构建 `linux/amd64` 和 `linux/arm64` 的镜像并推送。
 - 来自 fork 的 PR 只构建,不推送。
 - ghcr 的新镜像默认不公开。第一次推送后,在 GitHub 的包设置里把它设为公开,否则服务器上要先 `docker login ghcr.io`。
 

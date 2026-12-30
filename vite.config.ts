@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       port: 4173,
       strictPort: true,
-      // 与镜像里 nginx 的安全响应头相同,端到端测试能发现违反内容安全策略的写法
+      // 与镜像里 nginx 的安全响应头相同,用 pnpm preview 打开页面时,控制台会报出违反内容安全策略的写法
       headers: {
         'Content-Security-Policy': CONTENT_SECURITY_POLICY,
         'X-Content-Type-Options': 'nosniff',

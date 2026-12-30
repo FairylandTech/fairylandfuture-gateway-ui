@@ -7,11 +7,6 @@ coverage/
 .env.*
 !.env.example
 
-# Playwright
-test-results/
-playwright-report/
-blob-report/
-
 .idea/
 .vscode/*
 !.vscode/extensions.json

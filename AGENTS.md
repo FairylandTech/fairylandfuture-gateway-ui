@@ -5,7 +5,7 @@ FairylandFuture Gateway 的管理前端:一个 React 单页应用,打包成 Dock
 ## 现在的状态
 
 - **设计已经完成**,在 [`design/`](design/README.md)。
-- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。全部页面已经完成:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索,以及全局、站点和规则三层的插件。接口与 gateway 0.3.0 对齐,过程见 [`docs/prompts/04-gateway-0.3-alignment.md`](docs/prompts/04-gateway-0.3-alignment.md)。端到端测试覆盖需求文档第 14 节的全部场景和插件的主要流程,并用 axe 检查 WCAG 2.1 AA。已经与真实的网关联调过接口、页面和 Kong 的实际拦截,结果见提示词四第 7 节;普通用户的视角和有证书的域名还没有验证。还没有发布过版本。
+- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。全部页面已经完成:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索,以及全局、站点和规则三层的插件。接口与 gateway 0.3.0 对齐,过程见 [`docs/prompts/04-gateway-0.3-alignment.md`](docs/prompts/04-gateway-0.3-alignment.md)。不做端到端测试,主要流程由用户在浏览器里手动检查,在向 `main` 提交 PR 之前完成,清单见需求文档第 14 节。已经与真实的网关联调过接口、页面和 Kong 的实际拦截,结果见提示词四第 7 节;普通用户的视角和有证书的域名还没有验证。还没有发布过版本。
 - 完整的实现需求在 [`docs/prompts/03-admin-ui-frontend.md`](docs/prompts/03-admin-ui-frontend.md)。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
 
 ## 先读什么
@@ -46,7 +46,7 @@ gateway 仓库在同级目录 `../fairylandfuture-gateway`。**它是只读的**
 | 表单 | Ant Design 的 Form |
 | 请求 | 基于 `fetch` 的薄封装。上传用 `XMLHttpRequest` |
 | 接口类型 | 由 OpenAPI 文档生成,不手改生成的文件 |
-| 测试 | Vitest、Testing Library、MSW;端到端用 Playwright |
+| 测试 | Vitest、Testing Library、MSW。不做端到端测试 |
 | 代码检查 | ESLint、Prettier |
 | 包管理 | pnpm,通过 corepack 固定版本 |
 
@@ -61,7 +61,6 @@ gateway 仓库在同级目录 `../fairylandfuture-gateway`。**它是只读的**
 ├── deploy/nginx/             镜像里的 nginx 配置模板
 ├── design/                   设计稿(只是参考,不参与构建)
 ├── docs/prompts/             设计和实现的需求文档
-├── e2e/                      端到端测试
 ├── scripts/                  镜像冒烟检查等脚本
 ├── public/
 ├── src/
@@ -99,7 +98,7 @@ features/sites/
 |---|---|---|
 | 目录 | kebab-case。业务模块用复数名词 | `features/audit-logs/` |
 | 文件 | kebab-case,用后缀表明内容 | `site-form.tsx`、`site-api.ts`、`site-queries.ts`、`site-form.module.css` |
-| 测试文件 | 与被测文件同目录,加 `.test`。端到端测试在 `e2e/` 下,加 `.spec` | `site-rules.test.ts`、`e2e/login.spec.ts` |
+| 测试文件 | 与被测文件同目录,加 `.test` | `site-rules.test.ts` |
 | 组件 | PascalCase 的名词。一个文件一个对外组件 | `SiteForm` 在 `site-form.tsx` |
 | 组件的 props 类型 | 组件名加 `Props` | `SiteFormProps` |
 | Hook | `use` 开头。查询用 `useXxxQuery`,修改用 `useXxxMutation` | `useSitesQuery`、`useCreateSiteMutation` |
@@ -163,8 +162,7 @@ pnpm typecheck               # TypeScript
 pnpm i18n:check              # 两种语言的 key 一致
 pnpm test                    # 单元和组件测试
 pnpm build                   # 构建到 dist/
-pnpm test:e2e                # 端到端测试,先 pnpm build;第一次先 pnpm exec playwright install chromium
-pnpm check                   # 以上除端到端测试以外的全部检查和构建
+pnpm check                   # 以上全部检查和构建
 pnpm smoke:image             # 构建镜像并做冒烟检查,需要 Docker
 pnpm api:fetch               # 从本机运行的 manager 取得 OpenAPI 文档,保存到 openapi/
 pnpm api:generate            # 由 openapi/gateway-api.json 生成 src/shared/api/generated/
