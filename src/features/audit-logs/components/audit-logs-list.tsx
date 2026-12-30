@@ -23,8 +23,9 @@ import {
   STATUS_CLASSES,
   type AuditLog,
   type AuditLogFilters,
+  isPluginPreview,
 } from '../model/audit-log';
-import { MethodTag, StatusCodeTag } from './audit-log-tags';
+import { MethodTag, PreviewTag, StatusCodeTag } from './audit-log-tags';
 import styles from './audit-logs-list.module.css';
 
 /** 操作日志(管理员):时间倒序,向下加载更多,筛选已经加载的内容 */
@@ -140,7 +141,9 @@ export function AuditLogsList() {
           rowKey="id"
           pagination={false}
           dataSource={visible}
-          scroll={{ x: 1100 }}
+          // 按设定的列宽排列:插件的路径很长,否则会把时间和用户挤得断行
+          tableLayout="fixed"
+          scroll={{ x: 1240 }}
           className={styles.table}
           locale={{
             emptyText: (
@@ -215,9 +218,13 @@ export function AuditLogsList() {
             {
               key: 'detail',
               title: t('columns.detail'),
-              // 后端生成的说明,原样显示
+              // 后端生成的说明,原样显示。预览没有说明,标明它没有修改内容
               render: (_, log) =>
-                log.detail ?? <Typography.Text type="secondary">—</Typography.Text>,
+                isPluginPreview(log) ? (
+                  <PreviewTag log={log} />
+                ) : (
+                  (log.detail ?? <Typography.Text type="secondary">—</Typography.Text>)
+                ),
             },
             {
               key: 'ip',

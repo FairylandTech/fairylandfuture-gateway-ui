@@ -3,10 +3,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCurrentUser, useIsAdmin } from '@/features/auth';
+import { InitialPluginsField, useInitialPluginsBuilder } from '@/features/plugins';
 import { useUsersQuery } from '@/features/users';
 import { hasErrorCode, readDetailText } from '@/shared/api/api-error';
 import { buildSitePath, ROUTE_PATHS } from '@/shared/config/route-paths';
 import { useApiErrorText } from '@/shared/hooks/use-api-error-text';
+import { useScrollToError } from '@/shared/hooks/use-scroll-to-error';
 import { useUnsavedChangesPrompt } from '@/shared/hooks/use-unsaved-changes-prompt';
 import { LocalizedLink } from '@/shared/i18n/localized-link';
 import { useLocalizedNavigate } from '@/shared/i18n/use-localized-navigate';
@@ -18,16 +20,16 @@ import { MAX_EXTERNAL_REF_LENGTH, MAX_SITE_NAME_LENGTH, type Site } from '../mod
 import {
   buildNewSiteInput,
   createNewSiteFormValues,
+  type BuildInitialPlugins,
   type NewSiteFormValues,
 } from '../model/site-form';
-import { AccessControlFields } from './access-control-fields';
 import { DomainsCount, DomainsField } from './domains-field';
 import { RulesCount, RulesEditor } from './rules-editor';
 import { applySiteErrorToFields } from './site-form-errors';
 import styles from './site-form.module.css';
 import { SwitchField } from './switch-field';
 
-/** 新建站点:基本信息、域名、规则、访问控制 */
+/** 新建站点:基本信息、域名、规则,以及站点和每条规则的插件。一次提交 */
 export function NewSiteForm() {
   const { t } = useTranslation(['sites', 'common']);
   const { message } = App.useApp();
@@ -38,10 +40,12 @@ export function NewSiteForm() {
   const usersQuery = useUsersQuery({ isEnabled: isAdmin });
   const [form] = Form.useForm<NewSiteFormValues>();
   const createSite = useCreateSiteMutation();
+  const convertPlugins = useInitialPluginsBuilder();
   const [isDirty, setIsDirty] = useState(false);
   const [hasValidationErrors, setHasValidationErrors] = useState(false);
   const [createdSite, setCreatedSite] = useState<Site | null>(null);
   const [initialValues] = useState(() => createNewSiteFormValues(currentUser?.name));
+  const alertsRef = useScrollToError(createSite.error);
   useUnsavedChangesPrompt(isDirty);
 
   // 创建成功后先放开离开页面的确认,再进入站点
@@ -53,7 +57,9 @@ export function NewSiteForm() {
 
   const handleFinish = (values: NewSiteFormValues) => {
     setHasValidationErrors(false);
-    createSite.mutate(buildNewSiteInput(values, { canChooseOwner: isAdmin }), {
+    const buildInitialPlugins: BuildInitialPlugins = (value, ruleType) =>
+      convertPlugins(value, ruleType ? { level: 'RULE', ruleType } : { level: 'SITE' });
+    createSite.mutate(buildNewSiteInput(values, { canChooseOwner: isAdmin, buildInitialPlugins }), {
       onSuccess: (site) => {
         void message.success(t('form.created', { name: site.name }));
         setIsDirty(false);
@@ -97,7 +103,7 @@ export function NewSiteForm() {
       scrollToFirstError={{ block: 'center' }}
       disabled={createSite.isPending}
     >
-      <div className={styles.alerts}>
+      <div ref={alertsRef} className={styles.alerts}>
         {hasValidationErrors && !error ? (
           <Alert
             type="error"
@@ -175,11 +181,17 @@ export function NewSiteForm() {
         </Card>
 
         <Card title={t('rules.title')} extra={<RulesCount />}>
-          <RulesEditor />
+          <RulesEditor accessKeyCount={0} />
         </Card>
 
-        <Card title={t('access.title')}>
-          <AccessControlFields />
+        <Card title={t('form.sitePlugins')}>
+          <InitialPluginsField
+            target={{ level: 'SITE' }}
+            name={['initialPlugins']}
+            path={['initialPlugins']}
+            targetLabel={t('form.wholeSite')}
+            accessKeyCount={0}
+          />
         </Card>
       </div>
 

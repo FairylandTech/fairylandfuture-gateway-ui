@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { User, UserInput, UserRole } from '../model/user';
 import { createUser, deleteUser, getUser, listUsers, updateUser } from './user-api';
@@ -18,11 +18,17 @@ export function useUsersQuery({ isEnabled = true }: { isEnabled?: boolean } = {}
   });
 }
 
-export function useUserQuery(userId: number) {
-  const queryClient = useQueryClient();
-  return useQuery<User>({
+export function getUserQueryOptions(userId: number) {
+  return queryOptions({
     queryKey: USER_QUERY_KEYS.detail(userId),
     queryFn: ({ signal }) => getUser(userId, signal),
+  });
+}
+
+export function useUserQuery(userId: number) {
+  const queryClient = useQueryClient();
+  return useQuery({
+    ...getUserQueryOptions(userId),
     enabled: Number.isInteger(userId) && userId > 0,
     placeholderData: () =>
       queryClient.getQueryData<User[]>(USER_QUERY_KEYS.list)?.find((user) => user.id === userId),

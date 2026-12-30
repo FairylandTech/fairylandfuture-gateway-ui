@@ -4,6 +4,7 @@ import {
   filterAuditLogs,
   getNextBefore,
   getStatusClass,
+  isPluginPreview,
   parseAuditLogFilters,
   serializeAuditLogFilters,
   type AuditLog,
@@ -50,6 +51,16 @@ describe('audit logs', () => {
     expect(getStatusClass(409)).toBe('4xx');
     expect(getStatusClass(503)).toBe('5xx');
     expect(getStatusClass(302)).toBeNull();
+  });
+
+  it('认出插件的预览:它有记录,但没有修改内容', () => {
+    const path = '/api/v1/sites/1/rules/2/plugins/cors';
+    expect(isPluginPreview({ method: 'POST', path: `${path}/preview` })).toBe(true);
+    expect(isPluginPreview({ method: 'POST', path: '/api/v1/global/plugins/cors/preview' })).toBe(
+      true,
+    );
+    expect(isPluginPreview({ method: 'PUT', path })).toBe(false);
+    expect(isPluginPreview({ method: 'POST', path: '/api/v1/sites' })).toBe(false);
   });
 
   it('这一页不满时没有下一页,否则用最后一条的编号', () => {

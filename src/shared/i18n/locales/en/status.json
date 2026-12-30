@@ -29,5 +29,15 @@
   "accessIpAllowlist": "IP allowlist",
   "accessIpBlocklist": "IP blocklist",
   "accessKey": "Access key",
-  "accessRateLimit": "Rate limit"
+  "accessRateLimit": "Rate limit",
+  "pluginInherit": "Inherit",
+  "pluginOverride": "Override",
+  "pluginDisabled": "Disabled",
+  "pluginEnforced": "Enforced",
+  "pluginOn": "On",
+  "pluginOff": "Off",
+  "impactRelaxed": "Relaxed",
+  "impactReview": "Needs review",
+  "impactTightened": "Tightened",
+  "impactChanged": "Changed"
 }

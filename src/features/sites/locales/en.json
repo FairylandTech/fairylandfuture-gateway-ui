@@ -5,17 +5,17 @@
     "searchPlaceholder": "Search by name, domain or external ref",
     "ruleTypeLabel": "Filter by rule type",
     "ruleTypeAll": "All rule types",
-    "accessLabel": "Filter by access control",
+    "accessLabel": "Filter by access control set on the site",
     "accessAll": "Any access control",
-    "accessWith": "With access control",
-    "accessWithout": "Without access control",
+    "accessWith": "Has its own access control",
+    "accessWithout": "Nothing set on the site",
     "ownerLabel": "Filter by owner",
     "ownerAll": "All owners",
     "columns": {
       "name": "Name",
       "domains": "Domains",
       "rules": "Rules",
-      "access": "Access control",
+      "access": "Set on this site",
       "owner": "Owner",
       "modified": "Modified"
     },
@@ -34,7 +34,8 @@
     "emptyDescription": "A site binds one or more domains to rules. Each rule sends a path to an upstream, or serves static files you upload as a zip.",
     "noMatchTitle": "No sites match",
     "noMatchDescription": "Try a different search, or clear the filters.",
-    "errorTitle": "Couldn’t load sites"
+    "errorTitle": "Couldn’t load sites",
+    "accessNote": "“Set on this site” covers the site’s IP lists, and access keys and rate limits set on single rules. Open a site to see other plugins and inherited settings."
   },
   "form": {
     "newDescription": "A site is a set of domains plus a set of rules. Everything here can be changed after the site is created.",
@@ -68,7 +69,9 @@
     "fixTitle": "A few things need fixing",
     "fixDescription": "Correct the highlighted fields, then create the site.",
     "rejectedTitle": "The gateway rejected this site",
-    "created": "Site {{name}} created"
+    "created": "Site {{name}} created",
+    "sitePlugins": "Plugins for the whole site",
+    "wholeSite": "Whole site"
   },
   "rules": {
     "title": "Rules",
@@ -90,17 +93,6 @@
     "readTimeoutWarning": "With a read timeout set, failed requests are not retried automatically.",
     "readTimeoutInvalid": "Enter a whole number from 1 to 3600.",
     "websocket": "WebSocket support",
-    "requireKey": "Require access key",
-    "requireKeyHelp": "Callers send it in the X-API-Key header.",
-    "rateLimit": "Rate limit",
-    "perSecond": "per second",
-    "perMinute": "per minute",
-    "perHour": "per hour",
-    "rateLimitEmpty": "Enter at least one limit.",
-    "rateLimitNotPositive": "Limits are whole numbers of 1 or more.",
-    "rateLimitOrder": "A longer window can’t allow fewer requests than a shorter one.",
-    "rateLimitByKey": "Counted per access key.",
-    "rateLimitByIp": "Counted per visitor IP. Don’t rely on it when a CDN sits in front of the gateway.",
     "spaFallback": "Single-page app",
     "spaFallbackHelp": "Return index.html when a file isn’t found.",
     "stripPrefix": "Strip path prefix",
@@ -120,32 +112,32 @@
     "matchingLongest": "When several rules match, the longest path wins.",
     "matchingNoMatch": "Requests that match no rule get 404.",
     "matchingProxy": "Proxy rules send the full path to the upstream, without removing the prefix.",
-    "matchingStatic": "A static-files rule at /docs redirects /docs to /docs/ and keeps the query string."
-  },
-  "access": {
-    "title": "Access control",
-    "allowlist": "IP allowlist",
-    "blocklist": "IP blocklist",
-    "count": "{{count, number}} / {{max}} · IPs or CIDR ranges, one per line",
-    "invalid_one": "{{count, number}} invalid line: {{lines}}",
-    "invalid_other": "{{count, number}} invalid lines: {{lines}}",
-    "tooMany": "A list can have at most {{max}} entries.",
-    "fix": "Fix or remove the invalid lines.",
-    "noteAllowlist": "When the allowlist isn’t empty, only listed IPs can reach the site.",
-    "noteBoth": "An IP on both lists is blocked.",
-    "noteCdn": "Don’t use IP lists when a CDN sits in front of the gateway: it sees the CDN’s IP, not the visitor’s."
+    "matchingStatic": "A static-files rule at /docs redirects /docs to /docs/ and keeps the query string.",
+    "pluginsLink": "Access keys, rate limits and the like are set on the <a>Plugins tab</a>.",
+    "pluginsLinkLabel": "Plugins tab: rule {{index}}"
   },
   "rulesPage": {
-    "replaceNote": "Saving replaces all rules and access-control settings of this site at once.",
+    "replaceNote": "Saving replaces all rules of this site at once. Plugin settings of existing rules stay as they are.",
     "unsaved": "Unsaved changes",
     "save": "Save changes",
-    "saved": "Rules and access control saved",
+    "saved": "Rules saved",
     "saveFailed": "Couldn’t save the rules",
+    "changedTitle": "This site’s rules have changed",
+    "changedDescription": "Rules were added or removed after you opened this page. Nothing was saved, so those changes aren’t overwritten. Reload the rules and make your edits again; what you entered here will be lost.",
+    "reload": "Reload rules",
     "noDomainsTitle": "Add a domain before changing settings",
     "noDomainsDescription": "This site has no domains, and the gateway only accepts changes to sites that have at least one. Add a domain under Domains & certificates first.",
     "addDomains": "Add domains",
     "emptyTitle": "No rules to show",
-    "emptyDescription": "A site always has at least one rule. If you see this, reload the page."
+    "emptyDescription": "A site always has at least one rule. If you see this, reload the page.",
+    "removeTitle_one": "Remove {{count, number}} rule that has plugin settings?",
+    "removeTitle_other": "Remove {{count, number}} rules that have plugin settings?",
+    "removeDescription": "The plugin settings of these rules are deleted with them and can’t be restored.",
+    "removeConfirm": "Remove and save",
+    "typeConflictTitle": "This rule’s type can’t be changed",
+    "typeConflictDescription": "Rule {{path}} has {{plugin}} set, which only applies to proxy rules. Make it inherit again on the Plugins tab, then change the type. The change was rolled back.",
+    "openPlugins": "Open plugins",
+    "pathReused": "This path belongs to the rule you just removed, so the gateway would treat it as that rule. Save the removal first, then add the new rule."
   },
   "detail": {
     "notFoundTitle": "Site not found",
@@ -167,7 +159,8 @@
     "tabs": {
       "overview": "Overview",
       "domains": "Domains & certificates",
-      "rules": "Rules & access control",
+      "rules": "Rules",
+      "plugins": "Plugins",
       "releases": "Releases",
       "keys": "Access keys",
       "settings": "Settings"
@@ -195,13 +188,6 @@
     "staticNoRelease": "No release yet",
     "accessCard": "Access control",
     "edit": "Edit",
-    "ipAllowEmpty": "Empty — any IP can connect",
-    "ipDenyEmpty": "Empty",
-    "accessKeys": "Access keys",
-    "rateLimit": "Rate limit",
-    "rateLimitSummary_one": "On {{count, number}} rule",
-    "rateLimitSummary_other": "On {{count, number}} rules",
-    "rateLimitNone": "Off",
     "https": "HTTP → HTTPS",
     "httpsOn": "Redirect on",
     "httpsOff": "Redirect off",
@@ -217,26 +203,20 @@
     "addDomains": "Add domains",
     "accessKeyCount_one": "{{count, number}} key",
     "accessKeyCount_other": "{{count, number}} keys",
-    "keyRequiredOn_one": "required on {{count, number}} rule",
-    "keyRequiredOn_other": "required on {{count, number}} rules",
-    "keyNotRequired": "not required by any rule",
     "attentionParts": {
       "failed": "{{count, number}} failed",
       "expired": "{{count, number}} expired",
       "waitingDns": "{{count, number}} waiting for DNS",
       "renewalFailing_one": "{{count, number}} that could not renew",
       "renewalFailing_other": "{{count, number}} that could not renew"
-    }
+    },
+    "createdKeys": "Access keys created"
   },
   "ruleOptions": {
     "spaFallback": "Single-page app",
     "stripPrefix": "Strips prefix",
     "websocket": "WebSocket",
-    "requireKey": "Access key required",
-    "readTimeout": "Read timeout {{seconds}} s",
-    "rateSecond": "{{count, number}} / s",
-    "rateMinute": "{{count, number}} / min",
-    "rateHour": "{{count, number}} / h"
+    "readTimeout": "Read timeout {{seconds}} s"
   },
   "domains": {
     "searchPlaceholder": "Search domains",
@@ -342,7 +322,8 @@
     "transferFailed": "Couldn’t transfer the site",
     "dangerZone": "Danger zone",
     "deleteTitle": "Delete this site",
-    "deleteSummary": "All {{count, number}} domains stop serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
+    "deleteSummary_one": "Its {{count, number}} domain stops serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
+    "deleteSummary_other": "All {{count, number}} domains stop serving immediately. Access keys and published files are deleted and can’t be recovered. Active certificates are kept for 7 days.",
     "delete": "Delete site"
   },
   "delete": {

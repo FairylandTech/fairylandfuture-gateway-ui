@@ -28,7 +28,13 @@ const PAGE_GROUPS: { name: string; paths: string[]; hasSearch?: boolean }[] = [
   { name: '总览和站点列表', paths: ['/', '/sites', '/sites/new', '/sites/1'], hasSearch: true },
   {
     name: '站点详情',
-    paths: ['/sites/1/domains', '/sites/1/rules', '/sites/1/releases', '/sites/1/keys'],
+    paths: [
+      '/sites/1/domains',
+      '/sites/1/rules',
+      '/sites/1/plugins?rule=2',
+      '/sites/1/releases',
+      '/sites/1/keys',
+    ],
   },
   {
     name: '后端、API Key、用户',
@@ -101,6 +107,67 @@ test('对话框、中文和窄屏符合 WCAG 2.1 AA', async ({ page }) => {
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   await expectAccessible(page, '390 宽的导航抽屉');
+});
+
+test('新建站点时添加的插件符合 WCAG 2.1 AA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/login?redirect=%2Fsites%2Fnew');
+  await signIn(page, 'gwk_admin_e2e_key');
+  for (const [target, plugin] of [
+    ['Whole site', 'IP lists'],
+    ['Whole site', 'Request size'],
+    ['Rule 1', 'Access key'],
+    ['Rule 1', 'Cross-origin access (CORS)'],
+  ] as const) {
+    await page.getByRole('button', { name: `Add plugin: ${target}` }).click();
+    await page.getByRole('menuitem', { name: plugin }).click();
+    await expect(page.getByRole('group', { name: `${target} · ${plugin}` })).toBeVisible();
+  }
+  await expectAccessible(page, '亮色');
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  await expectAccessible(page, '暗色');
+});
+
+test('全局插件的抽屉和预览符合 WCAG 2.1 AA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/login?redirect=%2Fplugins');
+  await signIn(page, 'gwk_admin_e2e_key');
+  await page.getByRole('button', { name: 'Set: Rate limit' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Rate limit · global' });
+  await drawer.getByLabel('Per second').fill('100');
+  await expectAccessible(page, '抽屉');
+  await drawer.getByRole('button', { name: 'Preview impact' }).click();
+  await expect(page.getByText(/They belong to/)).toBeVisible();
+  await expectAccessible(page, '预览');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(drawer).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectAccessible(page, '窄屏');
+});
+
+test('插件的抽屉和预览、中文和窄屏符合 WCAG 2.1 AA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/zh-CN/login?redirect=%2Fsites%2F1%2Fplugins%3Frule%3D2');
+  await signIn(page, 'gwk_admin_e2e_key', { text: CHINESE });
+  await page.getByRole('button', { name: '设置:IP 黑白名单' }).click();
+  const drawer = page.getByRole('dialog');
+  await drawer.getByText('指定名单').click();
+  await drawer.getByRole('button', { name: '保存' }).click();
+  await expect(drawer.getByText('请至少填写一个 IP。', { exact: false })).toBeVisible();
+  await expectAccessible(page, 'IP 名单的抽屉');
+  await drawer.getByRole('button', { name: '取消' }).click();
+  await expect(drawer).toBeHidden();
+
+  await page.getByRole('button', { name: '禁用:访问密钥' }).last().click();
+  await expect(page.getByText('1 条规则的限制会放宽')).toBeVisible();
+  await expectAccessible(page, '预览');
+  await page.getByRole('dialog').getByRole('button', { name: '取消' }).click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectAccessible(page, '窄屏的插件标签页');
 });
 
 test('键盘:可以跳过导航;对话框关闭后焦点回到打开它的按钮', async ({ page }) => {

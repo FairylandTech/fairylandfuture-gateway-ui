@@ -37,28 +37,3 @@ export function isValidIpOrCidr(value: string): boolean {
   }
   return Number(prefixText) <= (isIpv6 ? MAX_IPV6_PREFIX : MAX_IPV4_PREFIX);
 }
-
-export interface ParsedIpLines {
-  /** 去掉空行和重复后的 IP 和网段 */
-  entries: string[];
-  invalidLines: string[];
-}
-
-export function parseIpLines(text: string): ParsedIpLines {
-  const entries: string[] = [];
-  const invalidLines: string[] = [];
-  const seen = new Set<string>();
-  for (const line of text.split('\n')) {
-    const value = line.trim();
-    if (value === '') {
-      continue;
-    }
-    if (!isValidIpOrCidr(value)) {
-      invalidLines.push(value);
-    } else if (!seen.has(value)) {
-      seen.add(value);
-      entries.push(value);
-    }
-  }
-  return { entries, invalidLines };
-}

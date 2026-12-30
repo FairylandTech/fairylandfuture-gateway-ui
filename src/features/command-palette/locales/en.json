@@ -40,14 +40,13 @@
     "disabled": "Disabled"
   },
   "more": {
-    "allSites_one": "Show the matching site in Sites",
-    "allSites_other": "Show all {{count, number}} matching sites in Sites",
-    "keepTyping_one": "{{count, number}} more — keep typing to narrow down",
-    "keepTyping_other": "{{count, number}} more — keep typing to narrow down"
+    "sites": "Show all matches in Sites",
+    "upstreams": "Show all matches in Upstreams",
+    "users": "Show all matches in Users"
   },
   "noResults": "No results for “{{query}}”",
-  "loading": "Loading sites, upstreams and users…",
-  "loadFailed": "Some results couldn’t be loaded. Close and open the search to try again.",
+  "loading": "Searching sites, upstreams and users…",
+  "loadFailed": "Couldn’t search sites, upstreams and users. Pages and commands still work.",
   "keys": {
     "esc": "esc",
     "navigate": "to navigate",

@@ -2,6 +2,7 @@ import en from './locales/en.json';
 import zhCN from './locales/zh-CN.json';
 
 export {
+  getUpstreamQueryOptions,
   UPSTREAM_QUERY_KEYS,
   useCreateUpstreamMutation,
   useDeleteUpstreamMutation,

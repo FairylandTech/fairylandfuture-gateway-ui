@@ -18,7 +18,16 @@ function site(id: number, name: string, overrides: Partial<Site> = {}): Site {
     forceHttps: true,
     ipAllow: [],
     ipDeny: [],
-    rules: [{ type: 'STATIC', path: '/', spaFallback: false, stripPrefix: true, rateLimit: null }],
+    rules: [
+      {
+        ruleId: 1,
+        type: 'STATIC',
+        path: '/',
+        spaFallback: false,
+        stripPrefix: true,
+        rateLimit: null,
+      },
+    ],
     currentRelease: null,
     externalRef: null,
     createdAt: '2026-01-01T00:00:00Z',
@@ -42,6 +51,7 @@ const SITES = [
     domains: ['api.example.com'],
     rules: [
       {
+        ruleId: 2,
         type: 'PROXY',
         path: '/',
         upstream: 'order-api',

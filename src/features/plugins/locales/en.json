@@ -1,25 +1,311 @@
 {
-  "page": {
+  "catalog": {
+    "ipRestriction": {
+      "title": "IP lists",
+      "description": "Only listed IPs, or everyone except listed IPs, can reach the site.",
+      "note": "The gateway sees the IP that connects to it. Don’t use IP lists when a CDN or another proxy sits in front: it sees the proxy’s IP, not the visitor’s. An IP on both lists is blocked."
+    },
+    "keyAuth": {
+      "title": "Access key",
+      "description": "Callers must send one of this site’s access keys in the X-API-Key header.",
+      "note": "Until a domain has a certificate it also answers over HTTP, and keys are sent in plain text. Wait until the certificate is active."
+    },
+    "rateLimiting": {
+      "title": "Rate limit",
+      "description": "Limits how many requests a visitor or an access key can make.",
+      "note": "Each rule counts on its own. Rules that need an access key count per key, other rules per visitor IP, so don’t rely on it behind a CDN."
+    },
+    "cors": {
+      "title": "Cross-origin access (CORS)",
+      "description": "Lets web pages from other origins call this site.",
+      "note": "The gateway answers preflight requests itself. They skip the access key and the IP lists; the actual request is still checked."
+    },
+    "requestSize": {
+      "title": "Request size",
+      "description": "Rejects requests whose body is too large.",
+      "note": "Larger requests get 413. Uploading a release to the management API isn’t affected."
+    }
+  },
+  "fields": {
+    "ipRestriction": {
+      "allow": {
+        "label": "Allowlist",
+        "help": "IPs or CIDR ranges, one per line."
+      },
+      "deny": {
+        "label": "Blocklist",
+        "help": "IPs or CIDR ranges, one per line. They are added to the blocklists set above this level, not used instead of them."
+      }
+    },
+    "rateLimiting": {
+      "second": {
+        "label": "Per second",
+        "help": "Most requests in one second."
+      },
+      "minute": {
+        "label": "Per minute",
+        "help": "Can’t be lower than a shorter window."
+      },
+      "hour": {
+        "label": "Per hour",
+        "help": "Can’t be lower than a shorter window."
+      }
+    },
+    "cors": {
+      "origins": {
+        "label": "Allowed origins",
+        "help": "Full origins such as https://app.example.com, one per line. Wildcards aren’t supported. Use a single * to allow every origin."
+      },
+      "methods": {
+        "label": "Allowed methods",
+        "help": "Empty allows every method."
+      },
+      "headers": {
+        "label": "Allowed request headers",
+        "help": "One per line. Empty allows whatever the preflight asks for."
+      },
+      "exposedHeaders": {
+        "label": "Response headers pages can read",
+        "help": "One per line."
+      },
+      "credentials": {
+        "label": "Allow credentials",
+        "help": "Cookies and other credentials. Can’t be used with *."
+      },
+      "maxAge": {
+        "label": "Preflight cache",
+        "help": "How many seconds browsers may cache the preflight answer, 0 to 86400."
+      }
+    },
+    "requestSize": {
+      "allowedPayloadSize": {
+        "label": "Largest body",
+        "help": "At most 1024 MB. Turn this off if you need more."
+      },
+      "sizeUnit": {
+        "label": "Unit",
+        "help": "1 MB is 1024 KB."
+      }
+    }
+  },
+  "options": {
+    "megabytes": "MB",
+    "kilobytes": "KB",
+    "bytes": "bytes"
+  },
+  "allowMode": {
+    "label": "Allowlist",
+    "inherit": "Inherit",
+    "inheritHelp": "Keep using the allowlist set above this level.",
+    "clear": "Clear",
+    "clearHelp": "Ignore the allowlist set above this level. Every IP can reach it unless it is blocked.",
+    "list": "Use this list",
+    "listHelp": "Only the IPs below can reach it."
+  },
+  "problems": {
+    "required": "This is required.",
+    "integer": "Enter a whole number.",
+    "range": "Enter a whole number from {{min, number}} to {{max, number}}.",
+    "tooMany": "At most {{max, number}} lines.",
+    "invalidLines": "Fix or remove the invalid lines.",
+    "limitRequired": "Enter at least one limit.",
+    "limitOrder": "A longer window can’t allow fewer requests than a shorter one.",
+    "ipRequired": "Enter at least one IP to block, or choose something other than Inherit for the allowlist.",
+    "allowRequired": "Enter at least one IP. To let everyone in, choose Clear.",
+    "denyRequired": "Enter at least one IP to block.",
+    "anyOriginAlone": "* already allows every origin. Remove the other lines.",
+    "anyOriginWithCredentials": "Browsers reject credentials when every origin is allowed. List the origins instead of *.",
+    "tooLarge": "At most {{max, number}}, which is 1 GB."
+  },
+  "lines": {
+    "count": "{{count, number}} / {{max, number}}",
+    "countOnly_one": "{{count, number}} line",
+    "countOnly_other": "{{count, number}} lines",
+    "invalid_one": "{{count, number}} invalid line: {{lines}}",
+    "invalid_other": "{{count, number}} invalid lines: {{lines}}"
+  },
+  "summary": {
+    "second": "{{count, number}} per second",
+    "minute": "{{count, number}} per minute",
+    "hour": "{{count, number}} per hour",
+    "keyRequired": "Access key required",
+    "allowCleared": "Allowlist cleared",
+    "allow": "Allowed",
+    "deny": "Blocked",
+    "origins": "Origins",
+    "methods": "Methods",
+    "headers": "Request headers",
+    "exposedHeaders": "Readable response headers",
+    "credentials": "Credentials allowed",
+    "maxAge": "Preflight cached for {{count, number}} s",
+    "megabytes": "At most {{count, number}} MB",
+    "kilobytes": "At most {{count, number}} KB",
+    "bytes": "At most {{count, number}} bytes",
+    "more_one": "and {{count, number}} more",
+    "more_other": "and {{count, number}} more",
+    "copyAll": "Copy all"
+  },
+  "source": {
+    "NONE": "Not set anywhere",
+    "GLOBAL": "Global",
+    "SITE": "Site",
+    "RULE": "This rule",
+    "allow": "Allowlist: {{source}}",
+    "deny": "Blocklist: {{sources}}",
+    "globalDeny_one": "Includes {{count, number}} global blocklist entry",
+    "globalDeny_other": "Includes {{count, number}} global blocklist entries",
+    "globalDenyHidden_one": "{{count, number}} global blocklist entry also applies. Only admins can see it.",
+    "globalDenyHidden_other": "{{count, number}} global blocklist entries also apply. Only admins can see them."
+  },
+  "rateLimitBy": {
+    "KEY": "Counted per access key",
+    "IP": "Counted per visitor IP"
+  },
+  "columns": {
+    "plugin": "Plugin",
+    "siteSetting": "Set on this site",
+    "ruleSetting": "Set on this rule",
+    "effective": "Result",
+    "source": "Comes from",
+    "actions": "Actions",
+    "globalSetting": "Global setting",
+    "updated": "Modified"
+  },
+  "site": {
+    "cardTitle": "Whole site",
+    "cardDescription": "Applies to every rule of this site, unless a rule has its own setting.",
+    "inheritsGlobal": "Uses the global setting:",
+    "inheritsNothing": "Not set globally either, so it is off.",
+    "inheritsUnknown": "Uses the global setting. Open a rule below to see the result.",
+    "rulesTitle": "Rules",
+    "rulesDescription": "Open a rule to see what applies to it in the end, and where each setting comes from.",
+    "notApplicable": "Access keys only apply to proxy rules, so static-files rules don’t list them.",
+    "errorTitle": "Couldn’t load the plugins",
+    "notSet": "Not set, so it is off."
+  },
+  "state": {
+    "overriddenByEnforced": "Has no effect now: an admin enforces the global setting. It applies again when that ends.",
+    "globalDenyEnforced": "The global blocklist still applies: an admin enforces it."
+  },
+  "actions": {
+    "set": "Set",
+    "edit": "Edit",
+    "disable": "Disable",
+    "inherit": "Inherit again",
+    "label": "{{action}}: {{plugin}}"
+  },
+  "editor": {
+    "title": "{{plugin}} · {{target}}",
+    "wholeSite": "whole site",
+    "current": "Result now",
+    "ownHelp": "What you enter here replaces the setting from above. It isn’t merged with it.",
+    "ipOwnHelp": "The two lists are worked out separately: the allowlist replaces the one from above, the blocklist is added to it.",
+    "noFields": "There is nothing to fill in. Save to require an access key.",
+    "noKeysTitle": "This site has no access keys yet",
+    "noKeysDescription": "Once you save, every request to these rules gets 401 until you create a key.",
+    "openKeys": "Access keys",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "{{plugin}} saved",
+    "saveFailed": "Couldn’t save {{plugin}}",
+    "optional": "(optional)",
+    "preview": "Preview impact"
+  },
+  "preview": {
+    "disableTitle": "Disable {{plugin}} on {{target}}?",
+    "inheritTitle": "Inherit {{plugin}} again on {{target}}?",
+    "disableSite": "This site stops using the global setting. Rules with their own setting aren’t affected.",
+    "disableRule": "This rule stops using the settings of the site and the gateway.",
+    "inheritSite": "The setting of this site is deleted and the global one is used. If there is none, the plugin is off.",
+    "inheritRule": "The setting of this rule is deleted. The site’s setting is used, or the global one if the site has none.",
+    "loading": "Working out what will change…",
+    "failed": "Couldn’t work out what will change",
+    "retry": "Try again",
+    "none": "Nothing changes for visitors.",
+    "affected_one": "{{count, number}} rule changes.",
+    "affected_other": "{{count, number}} rules change.",
+    "relaxed_one": "Limits are relaxed on {{count, number}} rule",
+    "relaxed_other": "Limits are relaxed on {{count, number}} rules",
+    "review_one": "Check {{count, number}} rule yourself",
+    "review_other": "Check {{count, number}} rules yourself",
+    "reviewDescription": "Addresses were both added and removed, so the gateway can’t tell whether this lets more visitors in.",
+    "relaxedDescription": "Visitors who are stopped today may get through.",
+    "truncated_one": "Only the first {{count, number}} is listed.",
+    "truncated_other": "Only the first {{count, number}} are listed. The totals above cover all of them.",
+    "columns": {
+      "rule": "Rule",
+      "before": "Now",
+      "after": "After"
+    },
+    "countedBy": "Rate limit: {{value}}",
+    "notCounted": "no longer counted",
+    "httpRejected": "Plain HTTP will get 426 instead of a redirect to HTTPS.",
+    "httpRedirected": "Plain HTTP will be redirected to HTTPS.",
+    "confirmDisable": "Disable",
+    "confirmInherit": "Inherit again",
+    "cancel": "Cancel",
+    "disabled": "{{plugin}} disabled",
+    "inherited": "{{plugin}} is inherited again",
+    "applyFailed": "Couldn’t apply the change",
+    "note": "This is worked out from the saved settings. The gateway checks again when you confirm.",
+    "configLost": "What is entered here now isn’t kept.",
+    "affectedSites_one": "They belong to {{count, number}} site.",
+    "affectedSites_other": "They belong to {{count, number}} sites."
+  },
+  "initial": {
+    "add": "Add plugin",
+    "addTo": "Add plugin: {{target}}",
+    "siteHelp": "Plugins you don’t add use the global setting.",
+    "ruleHelp": "Plugins you don’t add inherit from the site.",
+    "override": "Override",
+    "disable": "Disable",
+    "remove": "Remove {{plugin}} and inherit it",
+    "groupLabel": "{{target}} · {{plugin}}",
+    "notApplicable": "Only for proxy rules, so it won’t be submitted.",
+    "disabledSite": "This site doesn’t use the global setting.",
+    "disabledRule": "This rule doesn’t use the settings of the site or the gateway.",
+    "noKeysDescription": "Once you save, every request gets 401 until you create a key under Access keys."
+  },
+  "global": {
     "title": "Plugins",
-    "soon": "Soon",
-    "description": "Reserved for a later release. Nothing can be configured here yet."
+    "description": "Defaults for the whole gateway. Sites and rules use them when they have no setting of their own.",
+    "target": "global",
+    "scopeNote": "Applies to your sites only. The management API, API docs and certificate validation aren’t affected.",
+    "notAllowed": "Can only be set on sites and rules.",
+    "notSet": "Not set. It is off unless a site or rule sets it.",
+    "enforce": "Enforce",
+    "release": "Stop enforcing",
+    "remove": "Remove",
+    "enforceLabel": "Enforce on every site and rule",
+    "enforceHelp": "Settings of sites and rules have no effect, even when they are stricter. They are kept and apply again once you stop enforcing.",
+    "enforceIpHelp": "Only the global blocklist is enforced: sites and rules can’t drop these addresses. Their own allowlists and blocklists still apply.",
+    "denyHelp": "IPs or CIDR ranges, one per line. Blocklists of sites and rules are added to them.",
+    "rateLimitingNote": "Also applies to static-files rules. A single-page app loads many files at once when it opens, so a low limit makes it fail with 429.",
+    "corsNote": "Pages from these origins will be able to call every site on this gateway.",
+    "saveTitle": "Save the global {{plugin}}?",
+    "saveDescription": "Sites and rules without a setting of their own will use this.",
+    "backToEdit": "Back to editing",
+    "enforceTitle": "Enforce the global {{plugin}}?",
+    "releaseTitle": "Stop enforcing {{plugin}}?",
+    "releaseDescription": "Settings of sites and rules apply again.",
+    "removeTitle": "Remove the global {{plugin}}?",
+    "removeDescription": "It turns off for sites and rules without a setting of their own.",
+    "enforced": "Global {{plugin}} is now enforced",
+    "released": "{{plugin}} is no longer enforced",
+    "removed": "Global {{plugin}} removed"
   },
-  "plan": {
-    "title": "What this page will do",
-    "description": "Admins will set the plugins that apply to the whole gateway by default. Every site, and every single rule, can then decide what to do with each default."
-  },
-  "modes": {
-    "inherit": {
-      "title": "Inherit",
-      "description": "Use the gateway default as it is. This is what happens when nothing is set."
-    },
-    "override": {
-      "title": "Override",
-      "description": "Keep the plugin, but with different settings for this site or rule."
-    },
-    "disable": {
-      "title": "Disable",
-      "description": "Turn the plugin off for this site or rule only."
+  "coverage": {
+    "none": "Off",
+    "all_one": "On its {{count, number}} rule",
+    "all_other": "On all {{count, number}} rules",
+    "some": "On {{count, number}} of {{total, number}} rules",
+    "from": "from {{sources}}",
+    "differs": "Rules have different settings",
+    "noKeys": "There are no access keys yet, so requests to these rules get 401.",
+    "sources": {
+      "GLOBAL": "the gateway",
+      "SITE": "the site",
+      "RULE": "the rule itself"
     }
   }
 }

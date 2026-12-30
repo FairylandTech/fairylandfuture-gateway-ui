@@ -5,7 +5,7 @@ import { usePageDetailStore } from '@/shared/hooks/page-detail-store';
 
 import { useCurrentRouteHandle } from './route-handle';
 
-/** 页面标题的格式:页面名 · Fairyland Gateway。随语言一起切换 */
+/** 页面标题的格式:页面名 · FairylandFuture Gateway。随语言一起切换 */
 export function DocumentTitle() {
   const { t } = useTranslation();
   const handle = useCurrentRouteHandle();

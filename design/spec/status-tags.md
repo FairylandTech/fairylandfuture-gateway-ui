@@ -34,6 +34,16 @@
 | 访问控制 | IP 黑名单 | IP blocklist | IP 黑名单 | `default` | `StopOutlined` |
 | 访问控制 | 访问密钥 | Access key | 访问密钥 | `default` | `KeyOutlined` |
 | 访问控制 | 限流 | Rate limit | 限流 | `default` | `ThunderboltOutlined` |
+| 插件的选择 | 继承 | Inherit | 继承 | `default` | `ArrowDownOutlined` |
+| 插件的选择 | 覆盖 | Override | 覆盖 | 主色浅底 | `EditOutlined` |
+| 插件的选择 | 禁用 | Disabled | 禁用 | `default` | `StopOutlined` |
+| 插件 | 全局强制 | Enforced | 强制 | 主色浅底 | `LockOutlined` |
+| 插件的最终结果 | 启用 | On | 启用 | `success` | `CheckCircleOutlined` |
+| 插件的最终结果 | 不启用 | Off | 不启用 | `default` | `MinusCircleOutlined` |
+| 插件的变更预览 | `RELAXED` | Relaxed | 放宽 | `warning` | `UnlockOutlined` |
+| 插件的变更预览 | `REVIEW` | Needs review | 需要核对 | `warning` | `QuestionCircleOutlined` |
+| 插件的变更预览 | `TIGHTENED` | Tightened | 收紧 | `default` | `SafetyOutlined` |
+| 插件的变更预览 | `CHANGED` | Changed | 有变化 | `default` | `SwapOutlined` |
 | 操作日志 | 方法 `POST`、`PUT` | 原样显示 | 原样显示 | 主色浅底 | 无,等宽字体 |
 | 操作日志 | 方法 `DELETE` | 原样显示 | 原样显示 | `error` | 无,等宽字体 |
 | 操作日志 | 状态码 2xx | 原样显示 | 原样显示 | `success` | 无,等宽字体 |
@@ -41,6 +51,7 @@
 | 操作日志 | 状态码 5xx | 原样显示 | 原样显示 | `error` | 无,等宽字体 |
 
 - 带失败原因的 `ACTIVE` 证书不算故障,旧证书还在用。`EXPIRED` 最严重,在列表里排在最前。
+- 插件的标签是实现时补充的,画面里没有。选择和是否强制是类别,不是健康状态。
 - 规则类型、访问控制、请求方法是类别,不是健康状态,用中性色或主色浅底,不借用成功、警告、错误的颜色。`DELETE` 和 4xx、5xx 除外。
 - 顶栏的系统健康指示用同样的三种颜色,图标用实心的:正常是 `CheckCircleFilled` 和 “Healthy / 运行正常”;Kong 无法连接时整块变为错误色浅底,`CloseCircleFilled`,“Kong unreachable / Kong 无法连接”;配置不一致时整块变为警告色浅底,`ExclamationCircleFilled`,“Config out of sync / 配置不一致”。
 - API Key 剩余多少天算“即将过期”,设计稿没有规定。实现前问我。

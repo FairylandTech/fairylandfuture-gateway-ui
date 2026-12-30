@@ -1,19 +1,20 @@
-# Fairyland Gateway 管理前端
+# FairylandFuture Gateway 管理前端
 
-[Fairyland Gateway](https://github.com/FairylandTech/fairyland-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
+[FairylandFuture Gateway](https://github.com/FairylandTech/fairylandfuture-gateway) 的管理页面:一个 React 单页应用,打包成 Docker 镜像,作为 gateway 的 `admin-web` 容器与网关一起部署。它只是管理 API 的界面,没有自己的后端。
 
 > [!WARNING]
-> 功能已经全部完成,还没有发布过版本,也还没有与真实的网关联调。
+> 功能已经全部完成,也与真实的网关联调过接口和页面,还没有发布过版本。
 
-页面:总览、站点(列表、新建,以及详情里的域名与证书、规则与访问控制、版本、访问密钥、设置)、后端、我的 API Key,以及管理员才有的用户、操作日志、系统状态和插件的预留页面。`⌘K` / `Ctrl K` 打开全局搜索。
+页面:总览、站点(列表、新建,以及详情里的域名与证书、规则、插件、版本、访问密钥、设置)、后端、我的 API Key,以及管理员才有的用户、操作日志、全局插件和系统状态。`⌘K` / `Ctrl K` 打开全局搜索。
 
 - 英文在根路径,中文加 `/zh-CN` 前缀,例如 `/sites` 和 `/zh-CN/sites`。
+- 访问密钥、限流、IP 黑白名单、跨域和请求大小限制都是插件,可以设置在全局、站点和规则上,下级继承上级。会放宽限制的修改先预览影响,再确认。需要 gateway 0.3.0 或更新的版本。
 - 亮色、暗色、跟随系统,选择保存在浏览器里。
 - 只用 API Key 登录。默认只在当前标签页有效,勾选“记住我”后保存在这台设备上,直到退出登录。
 
 ## 与 gateway 一起部署
 
-镜像是 `ghcr.io/fairylandtech/fairylandfuture/fairylandfuture-gateway-ui`。gateway 的 `docker-compose.yml` 已经定义了 `admin-web` 服务,默认不启动。在 gateway 的 `.env` 中设置后运行 `./deploy/install.sh`:
+镜像是 `ghcr.io/fairylandtech/fairylandfuture/fairylandfuture-gateway-ui`。gateway 的 `deploy/dev/docker-compose.yml` 和 `deploy/prod/docker-compose.yml` 已经定义了 `admin-web` 服务,默认不启动。在 gateway 的 `.env` 中设置后,再运行一次安装或启动脚本(`./deploy/dev/install.sh` 或 `start.sh`):
 
 ```text
 COMPOSE_PROFILES=web
@@ -22,7 +23,7 @@ GATEWAY_WEB_URL=http://admin-web:8080
 WEB_VERSION=
 ```
 
-设置了[管理域名](https://github.com/FairylandTech/fairyland-gateway/blob/main/docs/operations.md#管理域名)后,打开 `https://管理域名/` 使用管理页面。详细步骤、更新和回退见 gateway 的[单独部署的管理前端](https://github.com/FairylandTech/fairyland-gateway/blob/main/docs/operations.md#单独部署的管理前端)。
+设置了[管理域名](https://github.com/FairylandTech/fairylandfuture-gateway/blob/main/docs/operations.md#管理域名)后,打开 `https://管理域名/` 使用管理页面。详细步骤、更新和回退见 gateway 的[单独部署的管理前端](https://github.com/FairylandTech/fairylandfuture-gateway/blob/main/docs/operations.md#单独部署的管理前端)。
 
 ### 通过 SSH 隧道打开
 
@@ -90,6 +91,7 @@ pnpm api:generate
 ├── .github/workflows/        发布镜像的工作流
 ├── deploy/nginx/             镜像里的 nginx 配置模板
 ├── design/                   设计稿,只是参考,不参与构建
+├── docs/prompts/             设计和实现的需求文档
 ├── e2e/                      端到端测试
 ├── openapi/                  manager 的 OpenAPI 文档快照
 ├── scripts/                  语言文件检查、镜像冒烟检查等脚本
@@ -122,7 +124,7 @@ pnpm api:generate
 
 第一次运行端到端测试前安装浏览器:`pnpm exec playwright install chromium`。
 
-端到端测试覆盖登录和“记住我”、权限、新建站点、增加域名、上传和切换版本、创建 API Key、切换语言和主题、401 后重新登录、全局搜索,登录和新建站点各有一遍中文。无障碍测试用 axe 检查全部页面和主要的对话框,包括亮色、暗色、中文和 390 宽的窄屏,并检查键盘操作。
+端到端测试覆盖登录和“记住我”、权限、新建站点、增加域名、上传和切换版本、创建 API Key、切换语言和主题、401 后重新登录、全局搜索,以及插件的继承、禁用、强制和预览,登录和新建站点各有一遍中文。无障碍测试用 axe 检查全部页面和主要的对话框,包括亮色、暗色、中文和 390 宽的窄屏,并检查键盘操作。
 
 ## 构建和发布镜像
 

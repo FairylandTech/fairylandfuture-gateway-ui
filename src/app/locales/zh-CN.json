@@ -1,6 +1,6 @@
 {
   "brand": {
-    "first": "Fairyland",
+    "first": "FairylandFuture",
     "second": "Gateway"
   },
   "pages": {
@@ -10,7 +10,8 @@
     "newSite": "新建站点",
     "siteOverview": "站点概览",
     "siteDomains": "域名与证书",
-    "siteRules": "规则与访问控制",
+    "siteRules": "规则",
+    "sitePlugins": "插件",
     "siteReleases": "发布版本",
     "siteKeys": "访问密钥",
     "siteSettings": "设置",
@@ -28,7 +29,6 @@
   "nav": {
     "label": "主导航",
     "administration": "系统管理",
-    "soon": "即将推出",
     "collapse": "收起侧边栏",
     "expand": "展开侧边栏",
     "openMenu": "打开导航",

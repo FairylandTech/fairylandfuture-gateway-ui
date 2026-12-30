@@ -9,12 +9,12 @@ test.describe('登录', () => {
     await page.goto('/');
 
     await expect(page).toHaveURL('/login');
-    await expect(page).toHaveTitle('Sign in · Fairyland Gateway');
+    await expect(page).toHaveTitle('Sign in · FairylandFuture Gateway');
     await signIn(page, 'gwk_admin_e2e_key');
 
     await expect(page).toHaveURL('/');
     await expectSignedIn(page);
-    await expect(page).toHaveTitle('Overview · Fairyland Gateway');
+    await expect(page).toHaveTitle('Overview · FairylandFuture Gateway');
     for (const request of gateway.requests) {
       expect(request.url).not.toContain('gwk_admin_e2e_key');
     }
@@ -37,7 +37,7 @@ test.describe('登录', () => {
 
     await expect(page).toHaveURL('/zh-CN/login?redirect=%2Fsites');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-    await expect(page).toHaveTitle('登录 · Fairyland Gateway');
+    await expect(page).toHaveTitle('登录 · FairylandFuture Gateway');
     await signIn(page, 'gwk_wrong_key', { text: CHINESE });
     await expect(page.getByRole('alert')).toContainText('这个密钥无法登录');
 

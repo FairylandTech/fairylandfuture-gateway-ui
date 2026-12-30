@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isBuiltInAdmin, isValidUserName, sortUsers, type User } from './user';
+import { filterUsers, isBuiltInAdmin, isValidUserName, sortUsers, type User } from './user';
 
 function user(id: number, name: string): User {
   return { id, name, role: 'USER', isEnabled: true, createdAt: '2026-01-01T00:00:00Z' };
@@ -26,5 +26,11 @@ describe('user', () => {
     expect(
       sortUsers([user(3, 'bob'), user(2, 'alice'), user(1, 'zed')]).map((item) => item.name),
     ).toEqual(['zed', 'alice', 'bob']);
+  });
+
+  it('列表的搜索:用户名包含关键字,不区分大小写', () => {
+    const users = [user(1, 'admin'), user(2, 'alice')];
+    expect(filterUsers(users, ' ALI ').map((item) => item.name)).toEqual(['alice']);
+    expect(filterUsers(users, '')).toHaveLength(2);
   });
 });

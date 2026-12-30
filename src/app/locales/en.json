@@ -1,6 +1,6 @@
 {
   "brand": {
-    "first": "Fairyland",
+    "first": "FairylandFuture",
     "second": "Gateway"
   },
   "pages": {
@@ -10,7 +10,8 @@
     "newSite": "New site",
     "siteOverview": "Site overview",
     "siteDomains": "Domains & certificates",
-    "siteRules": "Rules & access control",
+    "siteRules": "Rules",
+    "sitePlugins": "Plugins",
     "siteReleases": "Releases",
     "siteKeys": "Access keys",
     "siteSettings": "Settings",
@@ -28,7 +29,6 @@
   "nav": {
     "label": "Main navigation",
     "administration": "Administration",
-    "soon": "Soon",
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
     "openMenu": "Open navigation",

@@ -34,7 +34,8 @@
     "PACKAGE_TOO_LARGE": "文件包过大。",
     "PACKAGE_INVALID": "zip 已损坏、根目录没有 index.html,或者包含不允许的路径。",
     "KONG_REJECTED": "Kong 没有接受新的配置,修改已经回滚。请调整内容后重试。",
-    "KONG_UNAVAILABLE": "Kong 没有响应,修改已经回滚,没有任何改动。请重试。"
+    "KONG_UNAVAILABLE": "Kong 没有响应,修改已经回滚,没有任何改动。请重试。",
+    "CHANGE_QUEUE_TIMEOUT": "前面排队的修改太多,等待超过了 {{maxWaitSeconds}} 秒。这次修改没有执行,请稍后重试。"
   },
   "packageLimits": {
     "maxUploadBytes": "zip 超过了 {{limit}} 的上限。",

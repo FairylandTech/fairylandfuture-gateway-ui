@@ -107,8 +107,8 @@ Fairyland Gateway 管理前端的设计:主题变量、设计规范,以及全部
 | 颜色 | `tokens/` 里的 JSON |
 | 状态的文案、颜色、图标 | `spec/status-tags.md` |
 | 布局、层级、英文文案 | `screens/` 里的画面 |
-| 行为、路由、校验、权限 | 需求文档 `../gateway/docs/prompts/03-admin-ui-frontend.md` |
-| 接口和字段 | `../gateway/docs/api.md` |
+| 行为、路由、校验、权限 | 需求文档 `docs/prompts/03-admin-ui-frontend.md` |
+| 接口和字段 | `../fairylandfuture-gateway/docs/api.md` |
 
 设计稿与需求或接口文档不一致时,以需求和接口为准,并把不一致的地方提出来。设计稿里的站点、域名、用户、日志都是示例数据。
 

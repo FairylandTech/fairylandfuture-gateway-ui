@@ -39,12 +39,13 @@
     "disabled": "已停用"
   },
   "more": {
-    "allSites_other": "在站点列表中查看全部 {{count, number}} 个匹配的站点",
-    "keepTyping_other": "还有 {{count, number}} 个,继续输入以缩小范围"
+    "sites": "在站点列表中查看全部",
+    "upstreams": "在后端列表中查看全部",
+    "users": "在用户列表中查看全部"
   },
   "noResults": "没有找到“{{query}}”",
-  "loading": "正在加载站点、后端和用户…",
-  "loadFailed": "部分结果加载失败。关闭后重新打开搜索可以重试。",
+  "loading": "正在搜索站点、后端和用户…",
+  "loadFailed": "站点、后端和用户搜索失败。页面和操作仍然可以使用。",
   "keys": {
     "esc": "esc",
     "navigate": "选择",

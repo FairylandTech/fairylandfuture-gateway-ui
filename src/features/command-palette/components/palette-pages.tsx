@@ -10,7 +10,6 @@ import {
 } from '@ant-design/icons';
 import type { ReactNode } from 'react';
 
-import { FEATURE_FLAGS } from '@/shared/config/feature-flags';
 import { ROUTE_PATHS } from '@/shared/config/route-paths';
 
 import type { RecentVisit } from '../model/recent-visits';
@@ -25,7 +24,7 @@ export interface PalettePage {
   isAdminOnly: boolean;
 }
 
-/** 可以搜索的页面,顺序与导航相同。插件页受功能开关控制 */
+/** 可以搜索的页面,顺序与导航相同 */
 export const PALETTE_PAGES: readonly PalettePage[] = [
   {
     key: 'overview',
@@ -58,16 +57,12 @@ export const PALETTE_PAGES: readonly PalettePage[] = [
     icon: <AuditOutlined aria-hidden />,
     isAdminOnly: true,
   },
-  ...(FEATURE_FLAGS.plugins
-    ? [
-        {
-          key: 'plugins',
-          path: ROUTE_PATHS.plugins,
-          icon: <BuildOutlined aria-hidden />,
-          isAdminOnly: true,
-        } satisfies PalettePage,
-      ]
-    : []),
+  {
+    key: 'plugins',
+    path: ROUTE_PATHS.plugins,
+    icon: <BuildOutlined aria-hidden />,
+    isAdminOnly: true,
+  },
   {
     key: 'system',
     path: ROUTE_PATHS.system,

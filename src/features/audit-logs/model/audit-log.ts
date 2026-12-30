@@ -38,6 +38,13 @@ export function getStatusClass(status: number): StatusClass | null {
   return null;
 }
 
+const PLUGIN_PREVIEW_PATH = /\/plugins\/[^/]+\/preview$/;
+
+/** 插件的变更预览。它是 POST,所以也有记录,但是没有修改任何内容 */
+export function isPluginPreview(log: Pick<AuditLog, 'method' | 'path'>): boolean {
+  return log.method === 'POST' && PLUGIN_PREVIEW_PATH.test(log.path);
+}
+
 /** 只筛选已经加载的内容。后端没有筛选参数 */
 export function filterAuditLogs(logs: readonly AuditLog[], filters: AuditLogFilters): AuditLog[] {
   return logs.filter(

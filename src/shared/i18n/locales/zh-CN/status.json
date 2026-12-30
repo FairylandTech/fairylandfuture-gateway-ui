@@ -28,5 +28,15 @@
   "accessIpAllowlist": "IP 白名单",
   "accessIpBlocklist": "IP 黑名单",
   "accessKey": "访问密钥",
-  "accessRateLimit": "限流"
+  "accessRateLimit": "限流",
+  "pluginInherit": "继承",
+  "pluginOverride": "覆盖",
+  "pluginDisabled": "禁用",
+  "pluginEnforced": "强制",
+  "pluginOn": "启用",
+  "pluginOff": "不启用",
+  "impactRelaxed": "放宽",
+  "impactReview": "需要核对",
+  "impactTightened": "收紧",
+  "impactChanged": "有变化"
 }

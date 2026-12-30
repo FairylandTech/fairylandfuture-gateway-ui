@@ -5,17 +5,17 @@
     "searchPlaceholder": "按名称、域名或外部标识搜索",
     "ruleTypeLabel": "按规则类型筛选",
     "ruleTypeAll": "全部规则类型",
-    "accessLabel": "按访问控制筛选",
+    "accessLabel": "按本站点的访问控制筛选",
     "accessAll": "不限访问控制",
-    "accessWith": "有访问控制",
-    "accessWithout": "没有访问控制",
+    "accessWith": "自己设置了访问控制",
+    "accessWithout": "没有自己设置",
     "ownerLabel": "按所有者筛选",
     "ownerAll": "全部所有者",
     "columns": {
       "name": "名称",
       "domains": "域名",
       "rules": "规则",
-      "access": "访问控制",
+      "access": "本站点的访问控制",
       "owner": "所有者",
       "modified": "修改时间"
     },
@@ -32,7 +32,8 @@
     "emptyDescription": "站点把一个或多个域名绑定到规则上。每条规则把一个路径转发给后端,或者提供你上传的 zip 里的静态文件。",
     "noMatchTitle": "没有符合条件的站点",
     "noMatchDescription": "换一个关键词,或者清除筛选。",
-    "errorTitle": "站点加载失败"
+    "errorTitle": "站点加载失败",
+    "accessNote": "“本站点的访问控制”只包括站点的 IP 名单,以及规则各自的访问密钥和限流。其他插件和继承来的设置,请打开站点查看。"
   },
   "form": {
     "newDescription": "一个站点是一组域名加一组规则。创建后仍然可以修改全部内容。",
@@ -63,7 +64,9 @@
     "fixTitle": "还有内容需要修正",
     "fixDescription": "请修正标出的字段后再提交。",
     "rejectedTitle": "网关拒绝了这次创建",
-    "created": "已创建站点 {{name}}"
+    "created": "已创建站点 {{name}}",
+    "sitePlugins": "整个站点的插件",
+    "wholeSite": "整个站点"
   },
   "rules": {
     "title": "规则",
@@ -85,17 +88,6 @@
     "readTimeoutWarning": "设置读超时后,请求失败不会自动重试。",
     "readTimeoutInvalid": "请填写 1 到 3600 之间的整数。",
     "websocket": "支持 WebSocket",
-    "requireKey": "需要访问密钥",
-    "requireKeyHelp": "调用方用请求头 X-API-Key 带上。",
-    "rateLimit": "限流",
-    "perSecond": "次 / 秒",
-    "perMinute": "次 / 分钟",
-    "perHour": "次 / 小时",
-    "rateLimitEmpty": "至少填写一个限流值。",
-    "rateLimitNotPositive": "限流值是大于等于 1 的整数。",
-    "rateLimitOrder": "较长时间的次数不能小于较短时间的次数。",
-    "rateLimitByKey": "按访问密钥计数。",
-    "rateLimitByIp": "按访客 IP 计数。网关前面有 CDN 时不要依赖它。",
     "spaFallback": "单页应用",
     "spaFallbackHelp": "找不到文件时返回 index.html。",
     "stripPrefix": "去掉路径前缀",
@@ -115,31 +107,31 @@
     "matchingLongest": "多条规则都匹配时,较长的路径优先。",
     "matchingNoMatch": "没有匹配的规则时返回 404。",
     "matchingProxy": "转发规则把完整的路径原样交给后端,不去掉前缀。",
-    "matchingStatic": "静态文件规则 /docs 会把 /docs 跳转到 /docs/,保留查询参数。"
-  },
-  "access": {
-    "title": "访问控制",
-    "allowlist": "IP 白名单",
-    "blocklist": "IP 黑名单",
-    "count": "{{count, number}} / {{max}} · 填写 IP 或网段,一行一个",
-    "invalid_other": "{{count, number}} 行格式不正确:{{lines}}",
-    "tooMany": "一个名单最多 {{max}} 项。",
-    "fix": "请修正或删除格式不正确的行。",
-    "noteAllowlist": "白名单不为空时,只有名单里的 IP 可以访问。",
-    "noteBoth": "同时在两个名单里的 IP 不能访问。",
-    "noteCdn": "网关前面有 CDN 时不要使用 IP 名单:网关看到的是 CDN 的 IP,不是访客的。"
+    "matchingStatic": "静态文件规则 /docs 会把 /docs 跳转到 /docs/,保留查询参数。",
+    "pluginsLink": "访问密钥、限流等在<a>“插件”标签页</a>里设置。",
+    "pluginsLinkLabel": "“插件”标签页:规则 {{index}}"
   },
   "rulesPage": {
-    "replaceNote": "保存时会一次替换这个站点的全部规则和访问控制设置。",
+    "replaceNote": "保存时会一次替换这个站点的全部规则。原有规则的插件设置保持不变。",
     "unsaved": "有未保存的修改",
     "save": "保存修改",
-    "saved": "规则和访问控制已保存",
+    "saved": "规则已保存",
     "saveFailed": "无法保存规则",
+    "changedTitle": "这个站点的规则已被修改",
+    "changedDescription": "打开这个页面之后,有规则被增加或删除。为了不覆盖这些修改,没有保存。重新加载后再改一次,你在这里的修改会丢失。",
+    "reload": "重新加载规则",
     "noDomainsTitle": "请先增加域名再修改设置",
     "noDomainsDescription": "这个站点没有域名,而网关只接受至少有一个域名的站点的修改。请先在“域名与证书”里增加域名。",
     "addDomains": "增加域名",
     "emptyTitle": "没有可以显示的规则",
-    "emptyDescription": "站点总有至少一条规则。如果看到这个提示,请重新加载页面。"
+    "emptyDescription": "站点总有至少一条规则。如果看到这个提示,请重新加载页面。",
+    "removeTitle_other": "删除 {{count, number}} 条有插件设置的规则?",
+    "removeDescription": "这些规则自己的插件设置会一起删除,不能恢复。",
+    "removeConfirm": "删除并保存",
+    "typeConflictTitle": "规则的类型不能修改",
+    "typeConflictDescription": "规则 {{path}} 设置了“{{plugin}}”,它只用于转发规则。请先在“插件”标签页里让它恢复继承,再修改类型。修改已经回滚。",
+    "openPlugins": "打开插件",
+    "pathReused": "这个路径属于刚删除的规则,网关会把它当作原来的那一条。请先保存删除,再添加新的规则。"
   },
   "detail": {
     "notFoundTitle": "站点不存在",
@@ -159,7 +151,8 @@
     "tabs": {
       "overview": "概览",
       "domains": "域名与证书",
-      "rules": "规则与访问控制",
+      "rules": "规则",
+      "plugins": "插件",
       "releases": "发布版本",
       "keys": "访问密钥",
       "settings": "设置"
@@ -187,12 +180,6 @@
     "staticNoRelease": "还没有发布",
     "accessCard": "访问控制",
     "edit": "修改",
-    "ipAllowEmpty": "空,任何 IP 都可以访问",
-    "ipDenyEmpty": "空",
-    "accessKeys": "访问密钥",
-    "rateLimit": "限流",
-    "rateLimitSummary_other": "{{count, number}} 条规则",
-    "rateLimitNone": "未设置",
     "https": "HTTP → HTTPS",
     "httpsOn": "跳转",
     "httpsOff": "不跳转",
@@ -207,24 +194,19 @@
     "emptyDescription": "绑定域名后站点才能对外访问。每个域名会单独签发一张证书。",
     "addDomains": "增加域名",
     "accessKeyCount_other": "{{count, number}} 个密钥",
-    "keyRequiredOn_other": "{{count, number}} 条规则需要",
-    "keyNotRequired": "没有规则需要",
     "attentionParts": {
       "failed": "{{count, number}} 张签发失败",
       "expired": "{{count, number}} 张已过期",
       "waitingDns": "{{count, number}} 个域名没有解析好",
       "renewalFailing_other": "{{count, number}} 张续期失败"
-    }
+    },
+    "createdKeys": "已创建的访问密钥"
   },
   "ruleOptions": {
     "spaFallback": "单页应用",
     "stripPrefix": "去掉前缀",
     "websocket": "WebSocket",
-    "requireKey": "需要访问密钥",
-    "readTimeout": "读超时 {{seconds}} 秒",
-    "rateSecond": "{{count, number}} 次 / 秒",
-    "rateMinute": "{{count, number}} 次 / 分钟",
-    "rateHour": "{{count, number}} 次 / 小时"
+    "readTimeout": "读超时 {{seconds}} 秒"
   },
   "domains": {
     "searchPlaceholder": "搜索域名",
@@ -323,7 +305,7 @@
     "transferFailed": "无法转交站点",
     "dangerZone": "危险操作",
     "deleteTitle": "删除这个站点",
-    "deleteSummary": "全部 {{count, number}} 个域名立即停止访问。访问密钥和已发布的文件一起删除,不能恢复。有效的证书保留 7 天。",
+    "deleteSummary_other": "全部 {{count, number}} 个域名立即停止访问。访问密钥和已发布的文件一起删除,不能恢复。有效的证书保留 7 天。",
     "delete": "删除站点"
   },
   "delete": {

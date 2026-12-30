@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Audit logs",
-    "description": "Every change made through the API or this console, newest first. Rejected attempts are recorded too. Keys are never logged.",
+    "description": "Every change made through the API or this console, newest first. Rejected attempts and plugin previews are recorded too. Keys are never logged.",
     "errorTitle": "Couldn’t load audit logs",
     "emptyTitle": "Nothing has been changed yet",
     "emptyDescription": "Entries appear here as soon as someone creates, changes or deletes something. Reads are not logged.",
@@ -42,5 +42,6 @@
     "viewAll": "View audit log",
     "empty": "Nothing has been changed yet",
     "errorTitle": "Couldn’t load recent activity"
-  }
+  },
+  "previewTag": "Preview, nothing changed"
 }

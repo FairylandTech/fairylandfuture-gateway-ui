@@ -11,7 +11,7 @@ export interface AppBrandProps {
   isCompact?: boolean;
 }
 
-/** 文字标志:“Fairyland”字重 600,“Gateway”字重 400 */
+/** 文字标志:“FairylandFuture”字重 600,“Gateway”字重 400 */
 export function AppBrand({ isCompact = false }: AppBrandProps) {
   const { t } = useTranslation('app');
   return (

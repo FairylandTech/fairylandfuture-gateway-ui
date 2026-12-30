@@ -270,6 +270,12 @@ export function SitesList() {
   const countText = isFiltered(filters)
     ? t('list.filteredCount', { count: matches.length, total })
     : t('list.count', { count: total });
+  const footer = (
+    <Flex justify="space-between" gap={16} wrap>
+      <Typography.Text type="secondary">{countText}</Typography.Text>
+      <Typography.Text type="secondary">{t('list.accessNote')}</Typography.Text>
+    </Flex>
+  );
   const noMatch = (
     <EmptyState
       icon={<SearchOutlined aria-hidden />}
@@ -295,7 +301,7 @@ export function SitesList() {
           dataSource={matches}
           rowKey={(match) => match.site.id}
           locale={{ emptyText: noMatch }}
-          footer={<Typography.Text type="secondary">{countText}</Typography.Text>}
+          footer={footer}
           renderItem={(match) => (
             <List.Item className={styles.cardItem}>
               <Card size="small" className={styles.card}>
@@ -328,7 +334,7 @@ export function SitesList() {
           virtual={matches.length > VIRTUAL_THRESHOLD}
           scroll={matches.length > VIRTUAL_THRESHOLD ? { x: 1100, y: VIRTUAL_HEIGHT } : { x: 1100 }}
           locale={{ emptyText: noMatch }}
-          footer={() => <Typography.Text type="secondary">{countText}</Typography.Text>}
+          footer={() => footer}
           className={styles.table}
         />
       )}

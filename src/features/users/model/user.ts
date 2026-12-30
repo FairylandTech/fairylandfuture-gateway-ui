@@ -33,3 +33,9 @@ export function sortUsers(users: readonly User[]): User[] {
     isBuiltInAdmin(left) ? -1 : isBuiltInAdmin(right) ? 1 : left.name.localeCompare(right.name),
   );
 }
+
+/** 用户名包含关键字。不区分大小写,与全局搜索相同 */
+export function filterUsers(users: readonly User[], query: string): User[] {
+  const text = query.trim().toLowerCase();
+  return users.filter((user) => user.name.toLowerCase().includes(text));
+}

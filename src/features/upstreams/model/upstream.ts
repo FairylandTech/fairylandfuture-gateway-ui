@@ -61,3 +61,11 @@ export function parseTargetLines(text: string): ParsedTargets {
   }
   return { targets, invalidLines, duplicateCount };
 }
+
+/** 名称或任意一个地址包含关键字。不区分大小写,与全局搜索相同 */
+export function filterUpstreams(upstreams: readonly Upstream[], query: string): Upstream[] {
+  const text = query.trim().toLowerCase();
+  return upstreams.filter((upstream) =>
+    [upstream.name, ...upstream.targets].some((item) => item.toLowerCase().includes(text)),
+  );
+}

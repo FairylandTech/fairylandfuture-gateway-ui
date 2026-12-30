@@ -24,6 +24,12 @@ import {
   indexCertificates,
   useSiteCertificatesQuery,
 } from '@/features/certificates';
+import {
+  PluginCoverageText,
+  summarizeCoverage,
+  usePluginTitle,
+  useSiteEffectivePlugins,
+} from '@/features/plugins';
 import { buildSitePath } from '@/shared/config/route-paths';
 import { LocalizedLink } from '@/shared/i18n/localized-link';
 import { useLanguage } from '@/shared/i18n/use-language';
@@ -35,7 +41,7 @@ import { ErrorState } from '@/shared/ui/error-state';
 import { MonoText } from '@/shared/ui/mono-text';
 import { StatusTag } from '@/shared/ui/status-tag';
 
-import { summarizeRules, type Site, type SiteRule } from '../model/site';
+import type { Site, SiteRule } from '../model/site';
 import { RuleOptionTags } from './rule-tags';
 import styles from './site-overview.module.css';
 
@@ -171,7 +177,7 @@ function RulesCard({ site }: { site: Site }) {
       <Table<SiteRule>
         size="middle"
         pagination={false}
-        rowKey="path"
+        rowKey="ruleId"
         dataSource={site.rules}
         scroll={{ x: 720 }}
         columns={[
@@ -210,73 +216,55 @@ function RulesCard({ site }: { site: Site }) {
   );
 }
 
+/** 访问控制按最终结果显示,包括从站点和全局继承的 */
 function AccessCard({ site, accessKeyCount }: { site: Site; accessKeyCount: number | undefined }) {
   const { t } = useTranslation('sites');
-  const summary = summarizeRules(site.rules);
+  const getPluginTitle = usePluginTitle();
+  const { rules, error, isFetching, retry } = useSiteEffectivePlugins(
+    site.id,
+    site.rules.map((rule) => rule.ruleId),
+  );
   return (
     <Card
       title={t('overview.accessCard')}
-      extra={<CardLink to={buildSitePath(site.id, 'rules')}>{t('overview.edit')}</CardLink>}
+      extra={<CardLink to={buildSitePath(site.id, 'plugins')}>{t('overview.edit')}</CardLink>}
       className={styles.card}
     >
-      <Descriptions
-        column={1}
-        size="small"
-        colon={false}
-        items={[
-          {
-            key: 'allow',
-            label: t('access.allowlist'),
-            children:
-              site.ipAllow.length > 0 ? (
-                <MonoText>{site.ipAllow.join(', ')}</MonoText>
-              ) : (
-                <Typography.Text type="secondary">{t('overview.ipAllowEmpty')}</Typography.Text>
-              ),
-          },
-          {
-            key: 'deny',
-            label: t('access.blocklist'),
-            children:
-              site.ipDeny.length > 0 ? (
-                <MonoText>{site.ipDeny.join(', ')}</MonoText>
-              ) : (
-                <Typography.Text type="secondary">{t('overview.ipDenyEmpty')}</Typography.Text>
-              ),
-          },
-          {
-            key: 'keys',
-            label: t('overview.accessKeys'),
-            children: (
-              <>
-                {accessKeyCount === undefined
+      {rules ? (
+        <Descriptions
+          column={1}
+          size="small"
+          colon={false}
+          items={[
+            ...summarizeCoverage(rules).map((coverage) => ({
+              key: coverage.name,
+              label: getPluginTitle(coverage.name),
+              children: <PluginCoverageText coverage={coverage} accessKeyCount={accessKeyCount} />,
+            })),
+            {
+              key: 'keys',
+              label: t('overview.createdKeys'),
+              children:
+                accessKeyCount === undefined
                   ? ''
-                  : `${t('overview.accessKeyCount', { count: accessKeyCount })} · `}
-                {summary.keyRequiredCount > 0
-                  ? t('overview.keyRequiredOn', { count: summary.keyRequiredCount })
-                  : t('overview.keyNotRequired')}
-              </>
-            ),
-          },
-          {
-            key: 'rate',
-            label: t('overview.rateLimit'),
-            children:
-              summary.rateLimitedCount > 0
-                ? t('overview.rateLimitSummary', { count: summary.rateLimitedCount })
-                : t('overview.rateLimitNone'),
-          },
-          {
-            key: 'https',
-            label: t('overview.https'),
-            children: site.forceHttps ? (
-              <StatusTag status="acmeEnabled" label={t('overview.httpsOn')} />
-            ) : (
-              <StatusTag status="acmeDisabled" label={t('overview.httpsOff')} />
-            ),
-          },
-        ]}
-      />
+                  : t('overview.accessKeyCount', { count: accessKeyCount }),
+            },
+            {
+              key: 'https',
+              label: t('overview.https'),
+              children: site.forceHttps ? (
+                <StatusTag status="acmeEnabled" label={t('overview.httpsOn')} />
+              ) : (
+                <StatusTag status="acmeDisabled" label={t('overview.httpsOff')} />
+              ),
+            },
+          ]}
+        />
+      ) : error === null ? (
+        <Skeleton active title={false} paragraph={{ rows: 6 }} />
+      ) : (
+        <ErrorState error={error} onRetry={retry} isRetrying={isFetching} />
+      )}
     </Card>
   );
 }
