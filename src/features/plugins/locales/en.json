@@ -269,5 +269,19 @@
     "applyFailed": "Couldn’t apply the change",
     "note": "This is worked out from the saved settings. The gateway checks again when you confirm.",
     "configLost": "What is entered here now isn’t kept."
+  },
+  "initial": {
+    "add": "Add plugin",
+    "addTo": "Add plugin: {{target}}",
+    "siteHelp": "Plugins you don’t add use the global setting.",
+    "ruleHelp": "Plugins you don’t add inherit from the site.",
+    "override": "Override",
+    "disable": "Disable",
+    "remove": "Remove {{plugin}} and inherit it",
+    "groupLabel": "{{target}} · {{plugin}}",
+    "notApplicable": "Only for proxy rules, so it won’t be submitted.",
+    "disabledSite": "This site doesn’t use the global setting.",
+    "disabledRule": "This rule doesn’t use the settings of the site or the gateway.",
+    "noKeysDescription": "Once you save, every request gets 401 until you create a key under Access keys."
   }
 }

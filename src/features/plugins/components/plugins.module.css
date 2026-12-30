@@ -54,3 +54,14 @@ textarea.mono {
   margin: 0;
   font-size: var(--ant-font-size-lg);
 }
+
+.initialPlugin {
+  padding: var(--ant-padding-sm) var(--ant-padding);
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+}
+
+.initialRemove {
+  margin-inline-start: auto;
+}

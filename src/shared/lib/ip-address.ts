@@ -1,5 +1,3 @@
-import { parseUniqueLines, type ParsedLines } from './lines';
-
 /**
  * IP 或网段,与后端一致:IPv4 用点分十进制,网段前缀 0 到 32;IPv6 网段前缀 0 到 128。
  */
@@ -38,9 +36,4 @@ export function isValidIpOrCidr(value: string): boolean {
     return false;
   }
   return Number(prefixText) <= (isIpv6 ? MAX_IPV6_PREFIX : MAX_IPV4_PREFIX);
-}
-
-/** 多行文本,一行一个 IP 或网段 */
-export function parseIpLines(text: string): ParsedLines {
-  return parseUniqueLines(text, isValidIpOrCidr);
 }

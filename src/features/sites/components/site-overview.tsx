@@ -216,7 +216,7 @@ function AccessCard({ site, accessKeyCount }: { site: Site; accessKeyCount: numb
   return (
     <Card
       title={t('overview.accessCard')}
-      extra={<CardLink to={buildSitePath(site.id, 'rules')}>{t('overview.edit')}</CardLink>}
+      extra={<CardLink to={buildSitePath(site.id, 'plugins')}>{t('overview.edit')}</CardLink>}
       className={styles.card}
     >
       <Descriptions

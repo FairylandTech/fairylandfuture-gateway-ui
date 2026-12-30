@@ -1,10 +1,11 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { apiFailure, apiSuccess } from '@/test/api-mocks';
 import { server } from '@/test/msw-server';
+import { PLUGIN_CATALOG } from '@/test/plugin-catalog';
 import { renderWithProviders } from '@/test/render-with-providers';
 
 import { NewSiteForm } from './new-site-form';
@@ -40,6 +41,16 @@ async function fillValidSite(user: ReturnType<typeof userEvent.setup>) {
   );
   await user.click(screen.getByLabelText('Rule 1 · Upstream'));
   await user.click(await screen.findByTitle('order-api — backend:8080'));
+}
+
+beforeEach(() => {
+  server.use(http.get('*/api/v1/plugins', () => apiSuccess(PLUGIN_CATALOG)));
+});
+
+async function addPlugin(user: ReturnType<typeof userEvent.setup>, target: string, plugin: string) {
+  await user.click(await screen.findByRole('button', { name: `Add plugin: ${target}` }));
+  await user.click(await screen.findByRole('menuitem', { name: plugin }));
+  return within(await screen.findByRole('group', { name: `${target} · ${plugin}` }));
 }
 
 describe('NewSiteForm', () => {
@@ -85,13 +96,76 @@ describe('NewSiteForm', () => {
       name: 'Order API',
       domains: ['api.example.com'],
       forceHttps: true,
-      ipAllow: [],
-      ipDeny: [],
+      initialPlugins: {},
       owner: 'admin',
       rules: [
-        { path: '/', type: 'PROXY', upstream: 'order-api', websocket: false, requireKey: false },
+        {
+          path: '/',
+          type: 'PROXY',
+          upstream: 'order-api',
+          websocket: false,
+          initialPlugins: {},
+        },
       ],
     });
+  });
+
+  it('站点和规则的插件与站点一次提交;移除后改为继承', async () => {
+    const bodies: Record<string, unknown>[] = [];
+    server.use(
+      http.get('*/api/v1/upstreams', () => apiSuccess(UPSTREAMS)),
+      http.get('*/api/v1/users', () => apiSuccess(USERS)),
+      http.post('*/api/v1/sites', async ({ request }) => {
+        const body = (await request.json()) as Record<string, unknown>;
+        bodies.push(body);
+        return bodies.length === 1
+          ? apiFailure(422, 'VALIDATION_FAILED', {
+              message: '插件 ip-restriction 的 deny 最多 200 项',
+              details: { plugin: 'ip-restriction', field: 'deny' },
+            })
+          : apiSuccess(siteResponse(body), 201);
+      }),
+    );
+    const user = userEvent.setup();
+    const { router } = renderWithProviders(<NewSiteForm />, { path: '/sites/new' });
+    await fillValidSite(user);
+
+    const lists = await addPlugin(user, 'Whole site', 'IP lists');
+    await user.type(lists.getByLabelText('Blocklist'), '203.0.113.9');
+    const size = await addPlugin(user, 'Whole site', 'Request size');
+    await user.click(size.getByRole('button', { name: 'Remove Request size and inherit it' }));
+
+    const key = await addPlugin(user, 'Rule 1', 'Access key');
+    expect(key.getByText('This site has no access keys yet')).toBeInTheDocument();
+    const cors = await addPlugin(user, 'Rule 1', 'Cross-origin access (CORS)');
+    await user.click(cors.getByText('Disable'));
+    expect(
+      cors.getByText('This rule doesn’t use the settings of the site or the gateway.'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Create site' }));
+    // 只有一处设置了这个插件,标在它的字段上
+    expect(await lists.findByText('插件 ip-restriction 的 deny 最多 200 项')).toBeInTheDocument();
+    await user.type(lists.getByLabelText('Blocklist'), '{Enter}203.0.113.10');
+    await user.click(screen.getByRole('button', { name: 'Create site' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/sites/9'));
+    expect(bodies[1]).toMatchObject({
+      initialPlugins: {
+        'ip-restriction': {
+          mode: 'OVERRIDE',
+          config: { deny: ['203.0.113.9', '203.0.113.10'] },
+        },
+      },
+      rules: [
+        {
+          initialPlugins: {
+            'key-auth': { mode: 'OVERRIDE', config: {} },
+            cors: { mode: 'DISABLED' },
+          },
+        },
+      ],
+    });
+    expect(Object.keys(bodies[1]?.initialPlugins as object)).toEqual(['ip-restriction']);
   });
 
   it('网关返回的域名冲突标在域名上,外部标识冲突标在外部标识上并给出已有站点的链接', async () => {

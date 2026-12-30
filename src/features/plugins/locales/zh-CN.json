@@ -260,5 +260,19 @@
     "applyFailed": "无法修改",
     "note": "按已经保存的设置计算,确认时网关会重新检查。",
     "configLost": "现在填写的内容不会保留。"
+  },
+  "initial": {
+    "add": "添加插件",
+    "addTo": "添加插件:{{target}}",
+    "siteHelp": "没有添加的插件使用全局的设置。",
+    "ruleHelp": "没有添加的插件继承站点的设置。",
+    "override": "覆盖",
+    "disable": "禁用",
+    "remove": "移除{{plugin}},改为继承",
+    "groupLabel": "{{target}} · {{plugin}}",
+    "notApplicable": "只用于转发规则,不会提交。",
+    "disabledSite": "这个站点不使用全局的设置。",
+    "disabledRule": "这条规则不使用站点和全局的设置。",
+    "noKeysDescription": "保存后全部请求都会返回 401,直到在“访问密钥”里创建密钥。"
   }
 }

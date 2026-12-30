@@ -871,6 +871,13 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
       }
       const previous = site.rules;
       const isNew = (rule: MockRule) => !previous.some((item) => item.ruleId === rule.ruleId);
+      const matchedWithPlugins = matched.rules.find(
+        (rule, index) =>
+          !isNew(rule) && Object.keys(input.rules[index]?.initialPlugins ?? {}).length > 0,
+      );
+      if (matchedWithPlugins) {
+        return failure(route, 422, 'VALIDATION_FAILED', { ruleId: matchedWithPlugins.ruleId });
+      }
       const removed = previous.filter(
         (rule) => !matched.rules.some((item) => item.ruleId === rule.ruleId),
       );

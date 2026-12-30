@@ -21,8 +21,10 @@ const LISTED_INVALID_LINES = 3;
 export interface PluginFieldsProps {
   definition: PluginDefinition;
   level: PluginLevel;
-  /** 配置在表单里的位置,例如 ['config'] */
+  /** 配置在所处的 Form.List 里的位置,例如 ['config'] */
   namePath: (string | number)[];
+  /** 配置在整个表单里的位置。不在 Form.List 里时与 namePath 相同,可以不传 */
+  absolutePath?: (string | number)[];
 }
 
 export interface PluginFieldItemProps extends PluginFieldsProps {
@@ -31,11 +33,17 @@ export interface PluginFieldItemProps extends PluginFieldsProps {
   label?: ReactNode;
 }
 
-function useFieldRule({ definition, level, namePath, field }: PluginFieldItemProps): Rule {
+function useFieldRule({
+  definition,
+  level,
+  namePath,
+  absolutePath = namePath,
+  field,
+}: PluginFieldItemProps): Rule {
   const { t } = useTranslation('plugins');
   return (form) => ({
     validator: () => {
-      const values = (form.getFieldValue(namePath) as PluginFormValues | undefined) ?? {};
+      const values = (form.getFieldValue(absolutePath) as PluginFormValues | undefined) ?? {};
       const problem = findFieldProblem(definition, field, values, level);
       if (!problem) {
         return Promise.resolve();
@@ -71,17 +79,17 @@ function LinesNote({ plugin, field, text }: { plugin: string; field: PluginField
 
 /** 按字段的类型显示一个输入控件 */
 export function PluginFieldItem(props: PluginFieldItemProps) {
-  const { definition, namePath, field, label } = props;
+  const { definition, namePath, absolutePath = namePath, field, label } = props;
   const { t } = useTranslation('plugins');
   const pluginText = usePluginText();
   const rule = useFieldRule(props);
   const text = pluginText.getField(definition.name, field);
-  const name = [...namePath, field.name];
-  const value: unknown = Form.useWatch(name);
+  // 名称是相对于 Form.List 的,监听和依赖要用完整的位置
+  const value: unknown = Form.useWatch([...absolutePath, field.name]);
 
   return (
     <Form.Item
-      name={name}
+      name={[...namePath, field.name]}
       required={field.isRequired}
       valuePropName={field.type === 'BOOLEAN' ? 'checked' : 'value'}
       label={
@@ -99,7 +107,7 @@ export function PluginFieldItem(props: PluginFieldItemProps) {
         )
       }
       dependencies={getDependentFields(definition.name, field.name).map((item) => [
-        ...namePath,
+        ...absolutePath,
         item,
       ])}
       rules={[rule]}

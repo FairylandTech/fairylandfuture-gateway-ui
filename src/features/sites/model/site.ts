@@ -7,42 +7,59 @@ export interface RateLimit {
   hour: number | null;
 }
 
-interface RuleBase {
-  /**
-   * 规则的编号,由网关分配。修改站点时要原样带上:不带的规则改了路径就会变成新规则,原来的插件设置随旧规则删除。
-   * 新增的规则没有编号。
-   */
-  ruleId?: number;
+/** 转发到后端的规则,自己的设置 */
+export interface ProxyRuleSettings {
+  type: 'PROXY';
   /** 匹配的路径前缀 */
   path: string;
-  /** 不限流时为 null */
-  rateLimit: RateLimit | null;
-}
-
-export interface ProxyRule extends RuleBase {
-  type: 'PROXY';
   /** 后端的名称 */
   upstream: string;
   websocket: boolean;
-  /** 访问时必须用请求头 X-API-Key 带上访问密钥 */
-  requireKey: boolean;
   /** 读超时(秒),没有设置时为 null:默认 60,WebSocket 为 3600 */
   readTimeout: number | null;
 }
 
-export interface StaticRule extends RuleBase {
+/** 静态文件的规则,自己的设置 */
+export interface StaticRuleSettings {
   type: 'STATIC';
+  path: string;
   /** 找不到文件时返回 index.html */
   spaFallback: boolean;
   /** 查找文件前先去掉 path */
   stripPrefix: boolean;
 }
 
-/** 提交的规则。新增的没有编号 */
-export type SiteRuleInput = ProxyRule | StaticRule;
+export type RuleSettings = ProxyRuleSettings | StaticRuleSettings;
 
-/** 接口返回的规则,都有编号 */
-export type SiteRule = SiteRuleInput & { ruleId: number };
+/**
+ * 接口返回的规则。
+ * requireKey 和 rateLimit 只反映规则这一层的覆盖,继承来的和禁用的都看不出来。它们只读,修改用插件接口。
+ */
+export type SiteRule = (
+  | (ProxyRuleSettings & {
+      /** 访问时必须用请求头 X-API-Key 带上访问密钥 */
+      requireKey: boolean;
+    })
+  | StaticRuleSettings
+) & {
+  /** 规则的编号,由网关分配,改路径、调顺序时不变 */
+  ruleId: number;
+  /** 没有覆盖时为 null */
+  rateLimit: RateLimit | null;
+};
+
+/** 与站点一起提交的插件,以插件名为键。没有列出的继承上级 */
+export type SiteInitialPlugins = Record<
+  string,
+  { mode: 'OVERRIDE'; config: Record<string, unknown> } | { mode: 'DISABLED' }
+>;
+
+/**
+ * 提交的规则。原有的规则要带上编号:不带的规则改了路径就会变成新规则,原来的插件设置随旧规则删除。
+ * 新增的规则没有编号,插件在同一次请求里提交,新路径第一次生效时就带着保护。
+ */
+export type SiteRuleInput = RuleSettings &
+  ({ ruleId: number } | { ruleId?: undefined; initialPlugins: SiteInitialPlugins });
 
 export interface Site {
   id: number;
@@ -52,6 +69,7 @@ export interface Site {
   /** 域名,国际化域名是 punycode */
   domains: string[];
   forceHttps: boolean;
+  /** 站点这一层的 IP 名单覆盖。继承来的和禁用的显示为空。只读,修改用插件接口 */
   ipAllow: string[];
   ipDeny: string[];
   rules: SiteRule[];
@@ -63,24 +81,25 @@ export interface Site {
 }
 
 /**
- * 新建或修改站点提交的内容。PUT 要提交全部内容:没有传的访问控制会被取消,没有传的 readTimeout 会恢复默认值。
+ * 修改站点提交的内容。PUT 要提交全部内容:没有传的 readTimeout 会恢复默认值。插件设置保持不变。
  * owner、externalRef 为 undefined 时不传,表示保持不变;externalRef 为空字符串表示取消。
  */
 export interface SiteInput {
   name: string;
   domains: string[];
   forceHttps: boolean;
-  ipAllow: string[];
-  ipDeny: string[];
   rules: SiteRuleInput[];
   owner?: string;
   externalRef?: string;
 }
 
+/** 新建站点提交的内容。站点和每条规则的插件一起保存、一起下发 */
+export interface NewSiteInput extends SiteInput {
+  initialPlugins: SiteInitialPlugins;
+}
+
 /** 一个站点最多 50 条规则 */
 export const MAX_RULES = 50;
-/** 每个 IP 名单最多 200 个 */
-export const MAX_IP_ENTRIES = 200;
 export const MAX_SITE_NAME_LENGTH = 100;
 export const MAX_EXTERNAL_REF_LENGTH = 100;
 /** 增加和移动域名单次最多 1000 个,超过时分批提交 */

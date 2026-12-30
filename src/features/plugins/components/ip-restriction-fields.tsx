@@ -12,10 +12,9 @@ const ALLOW_MODES: readonly AllowListMode[] = ['inherit', 'clear', 'list'];
  * 全局只能设置黑名单。
  */
 export function IpRestrictionFields(props: PluginFieldsProps) {
-  const { definition, level, namePath } = props;
+  const { definition, level, namePath, absolutePath = namePath } = props;
   const { t } = useTranslation('plugins');
-  const allowModeName = [...namePath, ALLOW_MODE_FIELD];
-  const allowMode = Form.useWatch(allowModeName) as AllowListMode | undefined;
+  const allowMode = Form.useWatch([...absolutePath, ALLOW_MODE_FIELD]) as AllowListMode | undefined;
   const findField = (name: string): PluginField | undefined =>
     definition.fields.find((field) => field.name === name);
   const allowField = findField('allow');
@@ -26,7 +25,7 @@ export function IpRestrictionFields(props: PluginFieldsProps) {
       {level !== 'GLOBAL' && allowField ? (
         <>
           <Form.Item
-            name={allowModeName}
+            name={[...namePath, ALLOW_MODE_FIELD]}
             label={t('allowMode.label')}
             extra={t(`allowMode.${allowMode ?? 'inherit'}Help`)}
           >

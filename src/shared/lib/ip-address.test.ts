@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isValidIpOrCidr, parseIpLines } from './ip-address';
+import { isValidIpOrCidr } from './ip-address';
 
 describe('isValidIpOrCidr', () => {
   it.each([
@@ -30,14 +30,5 @@ describe('isValidIpOrCidr', () => {
     '[::1]',
   ])('拒绝 %s', (value) => {
     expect(isValidIpOrCidr(value)).toBe(false);
-  });
-});
-
-describe('parseIpLines', () => {
-  it('去掉空行和重复,列出格式不正确的行', () => {
-    expect(parseIpLines('203.0.113.9\n\n203.0.113.9\nbad\n2001:db8::/32')).toEqual({
-      entries: ['203.0.113.9', '2001:db8::/32'],
-      invalidLines: ['bad'],
-    });
   });
 });

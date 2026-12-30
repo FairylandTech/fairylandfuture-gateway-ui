@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { PluginPreviewInput, PluginScope } from '../model/plugin';
+import type { PluginPreviewInput, PluginScope, PluginSetting } from '../model/plugin';
 import {
   deletePluginSetting,
   getEffectivePlugins,
@@ -53,6 +53,19 @@ export function usePluginSettingsQuery(
     queryFn: ({ signal }) => listPluginSettings(scope, signal),
     enabled: isEnabled,
   });
+}
+
+/** 读取几条规则各自的设置,不使用缓存。删除规则前用来说明会丢掉什么 */
+export function useReadRulePluginSettings(
+  siteId: number,
+): (ruleId: number) => Promise<PluginSetting[]> {
+  const queryClient = useQueryClient();
+  return (ruleId) =>
+    queryClient.query({
+      queryKey: PLUGIN_QUERY_KEYS.ruleSettings(siteId, ruleId),
+      queryFn: ({ signal }) => listPluginSettings({ level: 'RULE', siteId, ruleId }, signal),
+      staleTime: 0,
+    });
 }
 
 export function useEffectivePluginsQuery(siteId: number, ruleId: number) {

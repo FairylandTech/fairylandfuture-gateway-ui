@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-query';
 
 import { CERTIFICATE_QUERY_KEYS } from '@/features/certificates';
+import { PLUGIN_QUERY_KEYS } from '@/features/plugins';
 import { chunk, runWithConcurrency } from '@/shared/lib/batch';
 
 import {
@@ -14,7 +15,12 @@ import {
   type BatchProgress,
   type DomainBindResult,
 } from '../model/domain-bind';
-import { MAX_DOMAINS_PER_REQUEST, type Site, type SiteInput } from '../model/site';
+import {
+  MAX_DOMAINS_PER_REQUEST,
+  type NewSiteInput,
+  type Site,
+  type SiteInput,
+} from '../model/site';
 import { canUpdateSite } from '../model/site-form';
 import {
   addDomains,
@@ -66,6 +72,8 @@ export function useSiteQuery(siteId: number) {
 function storeSite(queryClient: QueryClient, site: Site) {
   queryClient.setQueryData(SITE_QUERY_KEYS.detail(site.id), site);
   void queryClient.invalidateQueries({ queryKey: SITE_QUERY_KEYS.list });
+  // 规则可能有增减或改了类型,最终生效的插件随之变化
+  void queryClient.invalidateQueries({ queryKey: PLUGIN_QUERY_KEYS.site(site.id) });
 }
 
 async function refreshSiteAndCertificates(queryClient: QueryClient, siteId: number) {
@@ -79,7 +87,7 @@ async function refreshSiteAndCertificates(queryClient: QueryClient, siteId: numb
 export function useCreateSiteMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: SiteInput) => createSite(input),
+    mutationFn: (input: NewSiteInput) => createSite(input),
     onSuccess: (site) => storeSite(queryClient, site),
   });
 }
@@ -116,6 +124,7 @@ export function useDeleteSiteMutation(siteId: number) {
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: SITE_QUERY_KEYS.detail(siteId) });
       queryClient.removeQueries({ queryKey: CERTIFICATE_QUERY_KEYS.site(siteId) });
+      queryClient.removeQueries({ queryKey: PLUGIN_QUERY_KEYS.site(siteId) });
       void queryClient.invalidateQueries({ queryKey: SITE_QUERY_KEYS.list });
     },
   });

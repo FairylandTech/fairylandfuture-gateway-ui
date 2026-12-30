@@ -109,6 +109,26 @@ test('对话框、中文和窄屏符合 WCAG 2.1 AA', async ({ page }) => {
   await expectAccessible(page, '390 宽的导航抽屉');
 });
 
+test('新建站点时添加的插件符合 WCAG 2.1 AA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/login?redirect=%2Fsites%2Fnew');
+  await signIn(page, 'gwk_admin_e2e_key');
+  for (const [target, plugin] of [
+    ['Whole site', 'IP lists'],
+    ['Whole site', 'Request size'],
+    ['Rule 1', 'Access key'],
+    ['Rule 1', 'Cross-origin access (CORS)'],
+  ] as const) {
+    await page.getByRole('button', { name: `Add plugin: ${target}` }).click();
+    await page.getByRole('menuitem', { name: plugin }).click();
+    await expect(page.getByRole('group', { name: `${target} · ${plugin}` })).toBeVisible();
+  }
+  await expectAccessible(page, '亮色');
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  await expectAccessible(page, '暗色');
+});
+
 test('插件的抽屉和预览、中文和窄屏符合 WCAG 2.1 AA', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await mockGateway(page);

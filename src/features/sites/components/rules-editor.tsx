@@ -19,23 +19,31 @@ import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { useIsAdmin } from '@/features/auth';
+import { InitialPluginsField } from '@/features/plugins';
 import { UpstreamFormModal, useUpstreamsQuery } from '@/features/upstreams';
+import { buildSitePath } from '@/shared/config/route-paths';
+import { LocalizedLink } from '@/shared/i18n/localized-link';
 
 import {
   findDuplicatePaths,
   isValidReadTimeout,
   MAX_READ_TIMEOUT,
   MIN_READ_TIMEOUT,
-  validateRateLimit,
   validateRulePath,
 } from '../model/rule-validation';
 import { MAX_RULES, type RuleType } from '../model/site';
 import { createEmptyRule, type RuleFormValues } from '../model/site-form';
-import { RateLimitInput, type RateLimitValue } from './rate-limit-input';
 import styles from './site-form.module.css';
 import { SwitchField } from './switch-field';
 
-interface RuleCardProps {
+export interface RulesEditorProps {
+  /** 修改站点时传入,新建时没有 */
+  siteId?: number;
+  /** 站点的访问密钥数量。新建的站点是 0,还没有加载时为 undefined */
+  accessKeyCount: number | undefined;
+}
+
+interface RuleCardProps extends RulesEditorProps {
   /** Form.List 里的序号 */
   name: number;
   index: number;
@@ -44,7 +52,15 @@ interface RuleCardProps {
   onRegisterUpstream: (ruleName: number) => void;
 }
 
-function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: RuleCardProps) {
+function RuleCard({
+  name,
+  index,
+  canRemove,
+  onRemove,
+  onRegisterUpstream,
+  siteId,
+  accessKeyCount,
+}: RuleCardProps) {
   const { t } = useTranslation(['sites', 'status']);
   const form = Form.useFormInstance();
   const isAdmin = useIsAdmin();
@@ -223,18 +239,13 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
                   precision={0}
                   suffix={t('rules.seconds')}
                   aria-label={`${ruleLabel} · ${t('rules.readTimeout')}`}
-                  className={styles.rateLimitInputs}
+                  className={styles.numberInput}
                 />
               </Form.Item>
             </Col>
           </Row>
           <Flex gap={24} wrap className={styles.switches}>
             <SwitchField name={[name, 'websocket']} label={t('rules.websocket')} />
-            <SwitchField
-              name={[name, 'requireKey']}
-              label={t('rules.requireKey')}
-              help={t('rules.requireKeyHelp')}
-            />
           </Flex>
         </>
       ) : (
@@ -252,40 +263,31 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
         </Flex>
       )}
 
-      <SwitchField name={[name, 'hasRateLimit']} label={t('rules.rateLimit')} />
-      {rule?.hasRateLimit ? (
-        <Form.Item
-          name={[name, 'rateLimit']}
-          className={styles.rateLimitItem}
-          extra={
-            type === 'PROXY' && rule.requireKey
-              ? t('rules.rateLimitByKey')
-              : t('rules.rateLimitByIp')
-          }
-          rules={[
-            {
-              validator: (_, value: RateLimitValue | undefined) => {
-                const problem = validateRateLimit({
-                  second: value?.second ?? null,
-                  minute: value?.minute ?? null,
-                  hour: value?.hour ?? null,
-                });
-                if (problem === 'empty') {
-                  return Promise.reject(new Error(t('rules.rateLimitEmpty')));
-                }
-                if (problem === 'notPositive') {
-                  return Promise.reject(new Error(t('rules.rateLimitNotPositive')));
-                }
-                if (problem === 'order') {
-                  return Promise.reject(new Error(t('rules.rateLimitOrder')));
-                }
-                return Promise.resolve();
-              },
-            },
-          ]}
-        >
-          <RateLimitInput ruleLabel={ruleLabel} />
-        </Form.Item>
+      {rule ? (
+        rule.ruleId === undefined ? (
+          <InitialPluginsField
+            target={{ level: 'RULE', ruleType: type }}
+            name={[name, 'initialPlugins']}
+            path={['rules', name, 'initialPlugins']}
+            targetLabel={ruleLabel}
+            accessKeyCount={accessKeyCount}
+          />
+        ) : siteId === undefined ? null : (
+          <Typography.Text type="secondary">
+            <Trans
+              t={t}
+              i18nKey="rules.pluginsLink"
+              components={{
+                a: (
+                  <LocalizedLink
+                    to={`${buildSitePath(siteId, 'plugins')}?rule=${String(rule.ruleId)}`}
+                    aria-label={t('rules.pluginsLinkLabel', { index: index + 1 })}
+                  />
+                ),
+              }}
+            />
+          </Typography.Text>
+        )
       ) : null}
     </Card>
   );
@@ -303,9 +305,10 @@ export function RulesCount() {
 }
 
 /**
- * 规则列表:新建站点和“规则与访问控制”共用。必须放在 Form 里面,字段名是 rules。
+ * 规则列表:新建站点和修改规则共用。必须放在 Form 里面,字段名是 rules。
+ * 新增的规则可以一起设置插件;原有规则的插件在“插件”标签页里修改。
  */
-export function RulesEditor() {
+export function RulesEditor({ siteId, accessKeyCount }: RulesEditorProps) {
   const { t } = useTranslation('sites');
   const form = Form.useFormInstance();
   const [registeringRule, setRegisteringRule] = useState<number | null>(null);
@@ -334,6 +337,8 @@ export function RulesEditor() {
                 canRemove={fields.length > 1}
                 onRemove={() => remove(field.name)}
                 onRegisterUpstream={setRegisteringRule}
+                siteId={siteId}
+                accessKeyCount={accessKeyCount}
               />
             ))}
             <Form.ErrorList errors={errors} />

@@ -41,13 +41,8 @@ textarea.mono {
   max-width: 100%;
 }
 
-.rateLimitInputs {
+.numberInput {
   width: 100%;
-}
-
-.rateLimitInput {
-  width: 180px;
-  max-width: 100%;
 }
 
 .switches {
@@ -71,10 +66,6 @@ textarea.mono {
 
 .switchHelp {
   color: var(--ant-color-text-tertiary);
-}
-
-.rateLimitItem {
-  margin-top: var(--ant-margin-xs);
 }
 
 .matching {

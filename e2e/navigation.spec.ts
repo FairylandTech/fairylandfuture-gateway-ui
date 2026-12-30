@@ -81,3 +81,18 @@ test('页面没有违反内容安全策略', async ({ page }) => {
   await expectSignedIn(page);
   expect(violations).toEqual([]);
 });
+
+test('系统设置了减少动态效果时,菜单和下拉框显示在屏幕里', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/login?redirect=%2Fsites%2Fnew');
+  await signIn(page, 'gwk_admin_e2e_key');
+  await page.getByLabel('Rule 1 · Upstream').click();
+  await expect(page.getByTitle('order-api — backend:8080')).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Add plugin: Rule 1' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Access key' })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'admin' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Sign out' })).toBeInViewport();
+});

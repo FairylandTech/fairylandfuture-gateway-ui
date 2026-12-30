@@ -19,6 +19,13 @@ function ruleTable(page: Page, name = 'Set on this rule') {
   return page.getByRole('table').filter({ has: page.getByRole('columnheader', { name }) });
 }
 
+/** 在表单里添加一个插件。菜单关闭后才能打开下一个 */
+async function addPlugin(page: Page, button: string, plugin: string) {
+  await page.getByRole('button', { name: button }).click();
+  await page.getByRole('menuitem', { name: plugin }).click();
+  await expect(page.getByRole('menuitem', { name: plugin })).toHaveCount(0);
+}
+
 test('在站点上设置限流,规则继承;在规则上禁用,再恢复继承', async ({ page }) => {
   await mockGateway(page);
   await open(page, '/sites/1/plugins');
@@ -58,7 +65,7 @@ test('在站点上设置限流,规则继承;在规则上禁用,再恢复继承',
   await expect(page.getByRole('dialog').getByText(/isn’t kept/)).toBeVisible();
 });
 
-test('改规则的路径后,规则的插件设置还在', async ({ page }) => {
+test('改规则的路径和站点的名称后,插件设置还在', async ({ page }) => {
   const gateway = await mockGateway(page);
   await open(page, '/sites/1/plugins?rule=2');
   await ruleTable(page).getByRole('button', { name: 'Set: Request size' }).click();
@@ -67,18 +74,108 @@ test('改规则的路径后,规则的插件设置还在', async ({ page }) => {
   await drawer.getByRole('button', { name: 'Save' }).click();
   await expect(ruleTable(page).getByText('At most 8 MB').first()).toBeVisible();
 
-  await page.getByRole('tab', { name: 'Rules & access control' }).click();
+  await page.getByRole('tab', { name: 'Rules', exact: true }).click();
   await page.getByLabel('Rule 2 · Path').fill('/v2/');
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(page.getByText('Rules and access control saved')).toBeVisible();
+  await expect(page.getByText('Rules saved')).toBeVisible();
   expect(gateway.sites[0]?.rules.map(({ ruleId, path }) => ({ ruleId, path }))).toEqual([
     { ruleId: 1, path: '/' },
     { ruleId: 2, path: '/v2/' },
   ]);
 
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Portals');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Portals' })).toBeVisible();
+
   await page.getByRole('tab', { name: 'Plugins' }).click();
+  await expect(siteTable(page).getByText('198.51.100.0/24')).toBeVisible();
   await page.getByRole('button', { name: '/v2/ Proxy to upstream' }).click();
   await expect(ruleTable(page).getByText('At most 8 MB').first()).toBeVisible();
+  await expect(ruleTable(page).getByText('Access key required').first()).toBeVisible();
+  await expect(ruleTable(page).getByText('10 per second').first()).toBeVisible();
+});
+
+for (const text of [
+  {
+    language: '英文',
+    prefix: '',
+    name: 'Name',
+    domains: 'Domains, one per line',
+    upstream: 'Rule 1 · Upstream',
+    addToSite: 'Add plugin: Whole site',
+    addToRule: 'Add plugin: Rule 1',
+    rateLimit: 'Rate limit',
+    perSecond: 'Per second',
+    accessKey: 'Access key',
+    create: 'Create site',
+    pluginsTab: 'Plugins',
+    ruleSetting: 'Set on this rule',
+    required: 'Access key required',
+    limit: '20 per second',
+  },
+  {
+    language: '中文',
+    prefix: '/zh-CN',
+    name: '名称',
+    domains: '域名,一行一个',
+    upstream: '规则 1 · 后端',
+    addToSite: '添加插件:整个站点',
+    addToRule: '添加插件:规则 1',
+    rateLimit: '限流',
+    perSecond: '每秒',
+    accessKey: '访问密钥',
+    create: '创建站点',
+    pluginsTab: '插件',
+    ruleSetting: '本规则的设置',
+    required: '需要访问密钥',
+    limit: '每秒 20 次',
+  },
+]) {
+  test(`新建站点时一起设置插件,只发一次请求(${text.language})`, async ({ page }) => {
+    const gateway = await mockGateway(page);
+    await open(page, `${text.prefix}/sites/new`);
+    await page.getByLabel(text.name, { exact: true }).fill('Private API');
+    await page.getByLabel(text.domains).fill('private.example.com');
+    await page.getByLabel(text.upstream).click();
+    await page.getByTitle('order-api — backend:8080').click();
+    await addPlugin(page, text.addToSite, text.rateLimit);
+    await page.getByLabel(text.perSecond, { exact: true }).fill('20');
+    await addPlugin(page, text.addToRule, text.accessKey);
+    const requestCount = gateway.requests.length;
+    await page.getByRole('button', { name: text.create }).click();
+    await expect(page).toHaveURL(`${text.prefix}/sites/4`);
+
+    const changes = gateway.requests
+      .slice(requestCount)
+      .filter(({ method }) => method !== 'GET')
+      .map(({ method, url }) => `${method} ${new URL(url).pathname}`);
+    expect(changes).toEqual(['POST /api/v1/sites']);
+
+    // 只有一条规则,直接展开
+    await page.getByRole('tab', { name: text.pluginsTab }).click();
+    const table = ruleTable(page, text.ruleSetting);
+    await expect(table.getByText(text.required).first()).toBeVisible();
+    await expect(table.getByText(text.limit)).toBeVisible();
+  });
+}
+
+test('有访问密钥的规则不能改为静态文件;删除规则前说明会一起删除插件', async ({ page }) => {
+  const gateway = await mockGateway(page);
+  await open(page, '/sites/1/rules');
+  const type = page.getByRole('radiogroup', { name: 'Rule 2 · Type' });
+  await type.getByText('Static files').click();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('This rule’s type can’t be changed')).toBeVisible();
+  await type.getByText('Proxy to upstream').click();
+
+  await page.getByRole('button', { name: 'Remove rule 2' }).click();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('/api/ · Access key, Rate limit');
+  await dialog.getByRole('button', { name: 'Remove and save' }).click();
+  await expect(page.getByText('Rules saved')).toBeVisible();
+  expect(gateway.sites[0]?.rules).toHaveLength(1);
 });
 
 test('普通用户可以设置自己站点的插件,看不到全局黑名单的地址', async ({ page }) => {

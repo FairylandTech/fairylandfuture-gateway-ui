@@ -3,7 +3,14 @@ import { apiRequest } from '@/shared/api/http-client';
 import { requireField } from '@/shared/api/response-fields';
 
 import type { DomainBindResult } from '../model/domain-bind';
-import type { RateLimit, Site, SiteInput, SiteRule, SiteRuleInput } from '../model/site';
+import type {
+  NewSiteInput,
+  RateLimit,
+  Site,
+  SiteInput,
+  SiteRule,
+  SiteRuleInput,
+} from '../model/site';
 
 type RuleResponse = ApiSchemas['RuleResponse'];
 type RuleRequest = ApiSchemas['RuleRequest'];
@@ -62,56 +69,37 @@ export function toSite(response: ApiSchemas['SiteResponse']): Site {
   };
 }
 
-function toRateLimitRequest(rateLimit: RateLimit): ApiSchemas['RateLimitPayload'] {
-  const request: ApiSchemas['RateLimitPayload'] = {};
-  if (rateLimit.second !== null) {
-    request.second = rateLimit.second;
-  }
-  if (rateLimit.minute !== null) {
-    request.minute = rateLimit.minute;
-  }
-  if (rateLimit.hour !== null) {
-    request.hour = rateLimit.hour;
-  }
-  return request;
-}
-
-/** 只传当前类型用得到的字段:PROXY 不能带 spaFallback、stripPrefix,STATIC 不能带 upstream 等 */
+/**
+ * 只传当前类型用得到的字段:PROXY 不能带 spaFallback、stripPrefix,STATIC 不能带 upstream 等。
+ * 旧的访问控制字段(requireKey、rateLimit)不能出现,传 false 也不行:网关按有没有传来判断。
+ */
 function toRuleRequest(rule: SiteRuleInput): RuleRequest {
   const request: RuleRequest =
     rule.type === 'PROXY'
-      ? {
-          path: rule.path,
-          type: 'PROXY',
-          upstream: rule.upstream,
-          websocket: rule.websocket,
-          requireKey: rule.requireKey,
-        }
+      ? { path: rule.path, type: 'PROXY', upstream: rule.upstream, websocket: rule.websocket }
       : {
           path: rule.path,
           type: 'STATIC',
           spaFallback: rule.spaFallback,
           stripPrefix: rule.stripPrefix,
         };
-  if (rule.ruleId !== undefined) {
-    request.ruleId = rule.ruleId;
-  }
   if (rule.type === 'PROXY' && rule.readTimeout !== null) {
     request.readTimeout = rule.readTimeout;
   }
-  if (rule.rateLimit) {
-    request.rateLimit = toRateLimitRequest(rule.rateLimit);
+  if (rule.ruleId !== undefined) {
+    request.ruleId = rule.ruleId;
+  } else {
+    // 没有选择插件时也要写明:同一次修改删除了有插件的规则时,网关靠它确认这是新规则,不是忘了带编号
+    request.initialPlugins = rule.initialPlugins;
   }
   return request;
 }
 
-export function toSiteRequest(input: SiteInput): ApiSchemas['SiteRequest'] {
+function toBaseRequest(input: SiteInput): ApiSchemas['SiteRequest'] {
   const request: ApiSchemas['SiteRequest'] = {
     name: input.name,
     domains: input.domains,
     forceHttps: input.forceHttps,
-    ipAllow: input.ipAllow,
-    ipDeny: input.ipDeny,
     rules: input.rules.map(toRuleRequest),
   };
   if (input.owner !== undefined) {
@@ -121,6 +109,15 @@ export function toSiteRequest(input: SiteInput): ApiSchemas['SiteRequest'] {
     request.externalRef = input.externalRef;
   }
   return request;
+}
+
+export function toCreateRequest(input: NewSiteInput): ApiSchemas['SiteRequest'] {
+  return { ...toBaseRequest(input), initialPlugins: input.initialPlugins };
+}
+
+/** 站点和原有规则的插件保持不变,只为新增的规则保存 initialPlugins */
+export function toUpdateRequest(input: SiteInput): ApiSchemas['SiteRequest'] {
+  return { ...toBaseRequest(input), preservePlugins: true };
 }
 
 function sitePath(siteId: number): string {
@@ -137,11 +134,11 @@ export async function getSite(siteId: number, signal?: AbortSignal): Promise<Sit
   return toSite(await apiRequest<ApiSchemas['SiteResponse']>(sitePath(siteId), { signal }));
 }
 
-export async function createSite(input: SiteInput): Promise<Site> {
+export async function createSite(input: NewSiteInput): Promise<Site> {
   return toSite(
     await apiRequest<ApiSchemas['SiteResponse']>('/sites', {
       method: 'POST',
-      body: toSiteRequest(input),
+      body: toCreateRequest(input),
     }),
   );
 }
@@ -151,7 +148,7 @@ export async function updateSite(siteId: number, input: SiteInput): Promise<Site
   return toSite(
     await apiRequest<ApiSchemas['SiteResponse']>(sitePath(siteId), {
       method: 'PUT',
-      body: toSiteRequest(input),
+      body: toUpdateRequest(input),
     }),
   );
 }

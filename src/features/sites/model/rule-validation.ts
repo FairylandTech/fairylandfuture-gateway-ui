@@ -1,5 +1,3 @@
-import type { RateLimit } from './site';
-
 /** 与后端一致:以 / 开头,只能包含字母、数字和 . _ ~ - /,每段不能为空 */
 const PATH_FORMAT = /^\/(?:[A-Za-z0-9._~-]+\/)*[A-Za-z0-9._~-]*$/;
 const DOT_SEGMENT = /^(?:.*\/)?\.{1,2}(?:\/.*)?$/;
@@ -42,27 +40,6 @@ export function findDuplicatePaths(paths: readonly string[]): Set<string> {
     seen.add(path);
   }
   return duplicates;
-}
-
-export type RateLimitProblem = 'empty' | 'notPositive' | 'order';
-
-/** 至少设置一个;都要大于 0;较长时间的次数不能小于较短时间的 */
-export function validateRateLimit(limit: RateLimit): RateLimitProblem | null {
-  const values = [limit.second, limit.minute, limit.hour].filter(
-    (value): value is number => value !== null,
-  );
-  if (values.length === 0) {
-    return 'empty';
-  }
-  if (values.some((value) => !Number.isInteger(value) || value < 1)) {
-    return 'notPositive';
-  }
-  for (let index = 1; index < values.length; index += 1) {
-    if ((values[index] ?? 0) < (values[index - 1] ?? 0)) {
-      return 'order';
-    }
-  }
-  return null;
 }
 
 export function isValidReadTimeout(seconds: number): boolean {
