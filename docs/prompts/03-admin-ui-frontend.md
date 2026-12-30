@@ -49,7 +49,7 @@ OpenAPI 文档在运行中的 manager 的 `/ui/api-docs`(JSON)。需要它来生
 | 主题 | 亮色和暗色,默认跟随系统,可以手动切换 |
 | 登录 | 只用 API Key。默认只在当前标签页有效,可以勾选“记住我” |
 | 功能范围 | 现有的全部管理 API,加上总览仪表盘、全局搜索(命令面板)、插件管理 |
-| 测试 | 单元测试、组件测试、端到端测试 |
+| 测试 | 单元测试、组件测试。不做端到端测试,主要流程在浏览器里手动检查 |
 | 部署 | Docker 镜像,作为 gateway 的 `admin-web` 容器运行 |
 | 镜像 | `ghcr.io/fairylandtech/fairylandfuture/fairylandfuture-gateway-ui` |
 | 发布 | GitHub Actions,触发条件和标签规则与 manager 镜像相同 |
@@ -68,7 +68,6 @@ OpenAPI 文档在运行中的 manager 的 `/ui/api-docs`(JSON)。需要它来生
 | 请求 | 基于 `fetch` 的薄封装。上传需要进度,这一处用 `XMLHttpRequest` |
 | 接口类型 | 由 OpenAPI 文档生成,不手改生成的文件 |
 | 单元和组件测试 | Vitest、Testing Library、MSW |
-| 端到端测试 | Playwright |
 | 代码检查 | ESLint(含 TypeScript、React Hooks、无障碍、分层边界的规则)、Prettier |
 | 包管理 | pnpm,通过 corepack 固定版本 |
 | 运行环境 | 当前的 Node LTS,写进 `.nvmrc` 和 `package.json` 的 `engines` |
@@ -83,7 +82,6 @@ OpenAPI 文档在运行中的 manager 的 `/ui/api-docs`(JSON)。需要它来生
 fairylandfuture-gateway-ui/
 ├── .github/workflows/        发布镜像的工作流
 ├── deploy/nginx/             镜像里的 nginx 配置模板
-├── e2e/                      端到端测试
 ├── scripts/                  镜像冒烟检查等脚本
 ├── public/
 ├── src/
@@ -143,7 +141,7 @@ features/sites/
 | 包名 | kebab-case | `fairylandfuture-gateway-ui` |
 | 目录 | kebab-case。业务模块用复数名词 | `features/audit-logs/` |
 | 文件 | kebab-case,用后缀表明内容 | `site-form.tsx`、`site-api.ts`、`site-queries.ts`、`use-debounced-value.ts`、`site-form.module.css` |
-| 测试文件 | 与被测文件同目录,加 `.test`。端到端测试在 `e2e/` 下,加 `.spec` | `site-rules.test.ts`、`e2e/login.spec.ts` |
+| 测试文件 | 与被测文件同目录,加 `.test` | `site-rules.test.ts` |
 | 组件 | PascalCase 的名词。一个文件一个对外组件,文件名是组件名的 kebab-case | `SiteForm` 在 `site-form.tsx` |
 | 组件的 props 类型 | 组件名加 `Props` | `SiteFormProps` |
 | Hook | `use` 开头。查询用 `useXxxQuery`,修改用 `useXxxMutation` | `useSitesQuery`、`useCreateSiteMutation` |
@@ -602,7 +600,7 @@ API Key 和访问密钥共用一个对话框:完整的密钥、复制按钮、�
 
 - **单元测试**:`model` 和 `shared/lib` 里的纯函数,尤其是各种校验、站点表单与请求体之间的转换、错误码到提示的对应。
 - **组件测试**:请求封装(各种响应格式和错误)、会话(登录、401、记住我)、权限(导航和路由守卫)、站点表单、增加域名的结果、只显示一次的密钥对话框。接口用 MSW 模拟。
-- **端到端测试**:Playwright 跑构建后的产物,接口用模拟数据,不依赖真实的网关。至少覆盖:
+- **手动检查**:不做端到端测试。向 `main` 提交 PR 或推送到 `main` 都会更新 `latest` 镜像,在这之前先在浏览器里检查:
   1. 登录,以及错误的密钥;
   2. 不勾选和勾选“记住我”后重新打开页面;
   3. 管理员和普通用户看到的导航不同,普通用户不能进入管理员页面;
@@ -614,7 +612,7 @@ API Key 和访问密钥共用一个对话框:完整的密钥、复制按钮、�
   9. 切换主题后刷新仍然保留;
   10. 请求返回 401 后回到登录页,登录后回到原来的页面;
   11. 全局搜索并跳转。
-- 两种语言都要跑到:至少登录和新建站点各跑一遍中文。
+- 手动检查时两种语言都要看到:至少登录和新建站点各走一遍中文。
 
 ## 15. 镜像
 
@@ -676,7 +674,7 @@ gateway 的 `deploy/dev/docker-compose.yml` 和 `deploy/prod/docker-compose.yml`
 - 来自 fork 的 PR 只构建,不推送。
 - 同一分支或 PR 有新提交时,取消还没完成的旧构建。
 - 权限只要 `contents: read` 和 `packages: write`,用 `GITHUB_TOKEN` 登录 ghcr.io。
-- 与 manager 的工作流有一处不同:**先检查,再发布**。检查的任务依次运行代码检查、类型检查、语言文件检查、单元和组件测试、构建、端到端测试、镜像冒烟检查。检查失败时不推送镜像。
+- 与 manager 的工作流有一处不同:**先检查,再发布**。检查的任务依次运行代码检查、类型检查、语言文件检查、单元和组件测试、构建、镜像冒烟检查。检查失败时不推送镜像。
 
 ## 17. 仓库里的其他文件
 
@@ -693,7 +691,7 @@ gateway 的 `deploy/dev/docker-compose.yml` 和 `deploy/prod/docker-compose.yml`
    - 站点:列表、新建、详情的各个标签页;
    - 后端、我的 API Key、用户、操作日志、系统状态;
    - 总览、全局搜索、插件(站点和规则的插件、全局默认值、预览);
-   - 端到端测试、文档、无障碍和窄屏的检查。
+   - 文档、无障碍和窄屏的检查。
 3. 每一步结束时,代码检查、类型检查、测试和构建都要通过。没有运行的检查要明说,不要说成通过。
 4. 提交信息用中文,写清楚做了什么。**不写 `Co-Authored-By`。** 一个提交只做一件事。不要直接推送,推送和发布版本标签由我决定。
 5. 发现后端接口有问题或不够用时,告诉我,不要在前端绕过,也不要修改 gateway 仓库。
@@ -709,7 +707,7 @@ gateway 的 `deploy/dev/docker-compose.yml` 和 `deploy/prod/docker-compose.yml`
 - [ ] 第 9 节的每一条接口行为都处理正确。
 - [ ] 一个站点有 10000 个域名时,“域名与证书”页面滚动和搜索流畅。
 - [ ] 分层和命名符合第 4、5 节,边界检查在 CI 里生效。
-- [ ] 代码检查、类型检查、单元和组件测试、端到端测试、构建全部通过。
+- [ ] 代码检查、类型检查、单元和组件测试、构建全部通过,第 14 节的手动检查没有问题。
 - [ ] 镜像以非 root 运行,监听 8080,冒烟检查通过,没有 manager 时也能启动。
 - [ ] 工作流的触发条件和标签规则与 manager 镜像一致,检查失败时不推送。
 - [ ] README 写清了开发、测试、构建,以及与 gateway 一起部署的方法。

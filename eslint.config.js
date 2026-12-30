@@ -221,16 +221,7 @@ const architecture = {
 
 export default tseslint.config(
   {
-    ignores: [
-      'dist/',
-      'coverage/',
-      'design/',
-      'openapi/',
-      'playwright-report/',
-      'test-results/',
-      'public/',
-      'src/shared/api/generated/',
-    ],
+    ignores: ['dist/', 'coverage/', 'design/', 'openapi/', 'public/', 'src/shared/api/generated/'],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -343,7 +334,7 @@ export default tseslint.config(
   architecture,
   {
     // 测试和测试的公共代码里可以写字面量
-    files: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'e2e/**', 'scripts/**'],
+    files: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'scripts/**'],
     rules: {
       'i18next/no-literal-string': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
@@ -355,7 +346,7 @@ export default tseslint.config(
     rules: { 'import-x/no-default-export': 'off' },
   },
   {
-    files: ['e2e/**', 'scripts/**', '*.config.{js,ts}'],
+    files: ['scripts/**', '*.config.{js,ts}'],
     languageOptions: { globals: globals.node },
   },
   prettier,

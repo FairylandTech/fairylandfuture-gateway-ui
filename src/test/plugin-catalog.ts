@@ -1,5 +1,5 @@
 /**
- * GET /api/v1/plugins 的返回内容(管理员),取自 gateway 0.3.0。组件测试和端到端测试的假网关共用。
+ * GET /api/v1/plugins 的返回内容(管理员),取自 gateway 0.3.0。各个测试共用。
  * 普通用户得到的 scopes 里没有 GLOBAL。
  */
 export const PLUGIN_CATALOG = [
