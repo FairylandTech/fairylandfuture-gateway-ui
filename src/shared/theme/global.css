@@ -61,14 +61,18 @@ textarea.ant-input:focus-visible {
   font-weight: 500;
 }
 
-/* 尊重“减少动态效果”:骨架屏不闪动,加载图标不旋转,过渡立即完成 */
+/*
+ * 尊重“减少动态效果”:骨架屏不闪动,加载图标不旋转,没有过渡。
+ * 过渡要直接关掉,不能只改成很短的时间:过渡的属性默认是全部,有了时间就会对每个元素生效,
+ * Ant Design 给下拉菜单定位时读到的是旧位置,菜单会跑到屏幕外面。
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
