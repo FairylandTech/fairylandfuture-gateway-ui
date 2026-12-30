@@ -9,6 +9,7 @@ import {
 } from '@/features/plugins';
 import { buildSitePath } from '@/shared/config/route-paths';
 import { useApiErrorText } from '@/shared/hooks/use-api-error-text';
+import { useScrollToError } from '@/shared/hooks/use-scroll-to-error';
 import { useUnsavedChangesPrompt } from '@/shared/hooks/use-unsaved-changes-prompt';
 import { ButtonLink } from '@/shared/ui/button-link';
 import { ErrorAlert } from '@/shared/ui/error-alert';
@@ -68,6 +69,7 @@ export function SiteRulesForm({ site, accessKeyCount }: SiteRulesFormProps) {
   const convertPlugins = useInitialPluginsBuilder();
   const readRulePlugins = useReadRulePluginSettings(site.id);
   const getPluginTitle = usePluginTitle();
+  const alertsRef = useScrollToError(updateSite.error);
   useUnsavedChangesPrompt(isDirty);
 
   const showSite = (latest: Site) => {
@@ -238,7 +240,7 @@ export function SiteRulesForm({ site, accessKeyCount }: SiteRulesFormProps) {
       scrollToFirstError={{ block: 'center' }}
       disabled={updateSite.isPending || isChecking}
     >
-      <div className={styles.alerts}>
+      <div ref={alertsRef} className={styles.alerts}>
         {hasNoDomains ? noDomainsAlert : null}
         {hasRulesChanged ? (
           <Alert

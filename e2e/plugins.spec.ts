@@ -220,11 +220,13 @@ test('在整个站点上设置访问密钥后,概览和访问密钥页都显示�
 
 test('有访问密钥的规则不能改为静态文件;删除规则前说明会一起删除插件', async ({ page }) => {
   const gateway = await mockGateway(page);
+  // 窗口矮时,保存按钮和表单最上面的提示不在同一屏
+  await page.setViewportSize({ width: 1280, height: 500 });
   await open(page, '/sites/1/rules');
   const type = page.getByRole('radiogroup', { name: 'Rule 2 · Type' });
   await type.getByText('Static files').click();
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(page.getByText('This rule’s type can’t be changed')).toBeVisible();
+  await expect(page.getByText('This rule’s type can’t be changed')).toBeInViewport();
   await type.getByText('Proxy to upstream').click();
 
   await page.getByRole('button', { name: 'Remove rule 2' }).click();

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { hasErrorCode, readDetailText } from '@/shared/api/api-error';
 import { buildSitePath } from '@/shared/config/route-paths';
 import { useApiErrorText } from '@/shared/hooks/use-api-error-text';
+import { useScrollToError } from '@/shared/hooks/use-scroll-to-error';
 import { ButtonLink } from '@/shared/ui/button-link';
 import { ErrorAlert } from '@/shared/ui/error-alert';
 
@@ -145,6 +146,7 @@ function PluginSettingForm({
   const { getDescription, getGlobalNote, getNote, getTitle } = usePluginText();
   const describeError = useApiErrorText();
   const changePlugin = useChangePluginMutation();
+  const alertRef = useScrollToError(changePlugin.error);
   const { scope, definition, setting, effective, rateLimitBy } = target;
   const plugin = getTitle(definition);
   const note = getNote(definition);
@@ -211,7 +213,7 @@ function PluginSettingForm({
       disabled={changePlugin.isPending}
     >
       {changePlugin.error ? (
-        <div className={styles.alert}>
+        <div ref={alertRef} className={styles.alert}>
           <ErrorAlert error={changePlugin.error} title={t('editor.saveFailed', { plugin })} />
         </div>
       ) : null}

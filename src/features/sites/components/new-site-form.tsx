@@ -8,6 +8,7 @@ import { useUsersQuery } from '@/features/users';
 import { hasErrorCode, readDetailText } from '@/shared/api/api-error';
 import { buildSitePath, ROUTE_PATHS } from '@/shared/config/route-paths';
 import { useApiErrorText } from '@/shared/hooks/use-api-error-text';
+import { useScrollToError } from '@/shared/hooks/use-scroll-to-error';
 import { useUnsavedChangesPrompt } from '@/shared/hooks/use-unsaved-changes-prompt';
 import { LocalizedLink } from '@/shared/i18n/localized-link';
 import { useLocalizedNavigate } from '@/shared/i18n/use-localized-navigate';
@@ -44,6 +45,7 @@ export function NewSiteForm() {
   const [hasValidationErrors, setHasValidationErrors] = useState(false);
   const [createdSite, setCreatedSite] = useState<Site | null>(null);
   const [initialValues] = useState(() => createNewSiteFormValues(currentUser?.name));
+  const alertsRef = useScrollToError(createSite.error);
   useUnsavedChangesPrompt(isDirty);
 
   // 创建成功后先放开离开页面的确认,再进入站点
@@ -101,7 +103,7 @@ export function NewSiteForm() {
       scrollToFirstError={{ block: 'center' }}
       disabled={createSite.isPending}
     >
-      <div className={styles.alerts}>
+      <div ref={alertsRef} className={styles.alerts}>
         {hasValidationErrors && !error ? (
           <Alert
             type="error"
