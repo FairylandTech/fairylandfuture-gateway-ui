@@ -178,7 +178,8 @@ features/sites/
 | `/sites/new` | 新建站点 | 登录后 |
 | `/sites/:siteId` | 站点详情:概览 | 登录后。普通用户访问别人的站点时,后端返回 404,按“不存在”显示 |
 | `/sites/:siteId/domains` | 域名与证书 | 同上 |
-| `/sites/:siteId/rules` | 规则与访问控制 | 同上 |
+| `/sites/:siteId/rules` | 规则 | 同上 |
+| `/sites/:siteId/plugins` | 插件。`?rule=` 是展开的规则 | 同上 |
 | `/sites/:siteId/releases` | 发布版本 | 同上 |
 | `/sites/:siteId/keys` | 访问密钥 | 同上 |
 | `/sites/:siteId/settings` | 设置 | 同上 |
@@ -268,7 +269,7 @@ features/sites/
 
 ### 整体框架
 
-- 左侧导航(可以收起):Overview、Sites、Upstreams、API Keys;管理员多一组:Users、Audit Logs、Plugins(带“Soon”标记)、System Status。
+- 左侧导航(可以收起):Overview、Sites、Upstreams、API Keys;管理员多一组:Users、Audit Logs、Plugins、System Status。
 - 顶栏:面包屑、全局搜索入口、系统健康指示(管理员)、API 文档链接(`/ui/docs`,新标签页)、语言切换、主题切换、用户菜单。
 - 页面标题的格式:`页面名 · FairylandFuture Gateway`。
 
@@ -294,7 +295,7 @@ features/sites/
 - `GET /api/v1/sites` 一次返回全部站点和它们的全部域名,所以搜索、筛选和排序都在前端完成,不再请求后端。
 - 站点和域名可能很多,加载和渲染都要考虑数量。受 Kong 配置大小的限制,一套网关大约能容纳 1.6 万个带证书的域名,按这个数量保证流畅。
 
-### 新建站点、规则与访问控制
+### 新建站点和规则
 
 一个分区的表单,新建和修改共用:
 

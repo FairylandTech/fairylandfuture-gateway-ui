@@ -5,7 +5,7 @@ FairylandFuture Gateway 的管理前端:一个 React 单页应用,打包成 Dock
 ## 现在的状态
 
 - **设计已经完成**,在 [`design/`](design/README.md)。
-- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。全部页面已经完成:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索,以及插件的预留页面(由 `src/shared/config/feature-flags.ts` 的开关控制是否显示)。端到端测试覆盖需求文档第 14 节的全部场景,并用 axe 检查 WCAG 2.1 AA。还没有与真实的网关联调,也还没有发布过版本。
+- **骨架已经搭好**:工程和工具链、分层和边界检查、主题、带语言前缀的路由、整体框架、请求封装、登录和会话、Dockerfile 和 nginx、发布工作流,以及各类测试的例子。全部页面已经完成:总览、站点、后端、我的 API Key、用户、操作日志、系统状态、全局搜索,以及全局、站点和规则三层的插件。接口与 gateway 0.3.0 对齐,过程见 [`docs/prompts/04-gateway-0.3-alignment.md`](docs/prompts/04-gateway-0.3-alignment.md)。端到端测试覆盖需求文档第 14 节的全部场景和插件的主要流程,并用 axe 检查 WCAG 2.1 AA。还没有与真实的网关联调,也还没有发布过版本。
 - 完整的实现需求在 [`docs/prompts/03-admin-ui-frontend.md`](docs/prompts/03-admin-ui-frontend.md)。本文只摘录需要长期遵守的约定。两者不一致时以需求文档为准,并告诉用户。
 
 ## 先读什么
@@ -127,7 +127,10 @@ features/sites/
 - **地址是语言的唯一依据。** 英文在根路径,中文加 `/zh-CN` 前缀。不根据浏览器语言自动跳转。业务代码不手写语言前缀。
 - **密钥只出现在 `Authorization` 请求头里。** 不放进地址、查询 key、日志和错误信息。
 - **后端返回的 `message` 只有中文。** 错误提示按 `errorCode` 在前端翻译。证书的失败原因这类后端生成的文字原样显示,不翻译。
-- **`PUT /api/v1/sites/{id}` 要提交全部内容。** 增加、移除、移动域名只用专门的接口。
+- **`PUT /api/v1/sites/{id}` 要提交全部内容。** 增加、移除、移动域名只用专门的接口。原有的规则要带 `ruleId`,否则改路径会丢掉插件设置;传 `preservePlugins: true`,不带旧的访问控制字段。
+- **访问控制以最终结果为准。** 站点响应里的 `ipAllow`、`requireKey` 等只反映一层的覆盖,看不到继承来的。判断规则是否需要密钥、是否限流,用 `plugins` 模块的 `effective`。
+- **`plugins` 模块不能引用 `sites`**,否则成环。规则列表和访问密钥的数量由页面传入。
+- Ant Design 的 `Form.List` 里没有登记的字段,提交时会被静默丢掉。不显示的字段(例如 `ruleId`)要登记成隐藏字段。
 - 来自接口的内容一律按文本显示,不使用 `dangerouslySetInnerHTML`。
 - 不加载任何第三方的脚本、字体、统计和错误上报。`index.html` 里没有内联脚本。
 - `/api/`、`/ui/`、`/.well-known/`、`/assets/`、`/healthz` 不能用作页面的路径。
