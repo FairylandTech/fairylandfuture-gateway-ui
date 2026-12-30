@@ -1,27 +1,4 @@
 {
-  "page": {
-    "title": "插件",
-    "soon": "即将推出",
-    "description": "留给以后的版本。这里暂时没有可以配置的内容。"
-  },
-  "plan": {
-    "title": "这个页面以后会做什么",
-    "description": "管理员可以设置整个网关默认使用的插件。每个站点、每条规则都可以决定如何对待这些默认值。"
-  },
-  "modes": {
-    "inherit": {
-      "title": "继承",
-      "description": "直接使用网关的默认值。什么都不设置时就是继承。"
-    },
-    "override": {
-      "title": "覆盖",
-      "description": "保留这个插件,但这个站点或这条规则使用不同的设置。"
-    },
-    "disable": {
-      "title": "禁用",
-      "description": "只对这个站点或这条规则关闭这个插件。"
-    }
-  },
   "catalog": {
     "ipRestriction": {
       "title": "IP 黑白名单",
@@ -185,7 +162,9 @@
     "ruleSetting": "本规则的设置",
     "effective": "最终结果",
     "source": "来源",
-    "actions": "操作"
+    "actions": "操作",
+    "globalSetting": "全局的设置",
+    "updated": "修改时间"
   },
   "site": {
     "cardTitle": "整个站点",
@@ -224,7 +203,8 @@
     "cancel": "取消",
     "saved": "已保存{{plugin}}",
     "saveFailed": "无法保存{{plugin}}",
-    "optional": "(可选)"
+    "optional": "(可选)",
+    "preview": "预览影响"
   },
   "preview": {
     "disableTitle": "在“{{target}}”上禁用{{plugin}}?",
@@ -259,7 +239,8 @@
     "inherited": "{{plugin}}已恢复继承",
     "applyFailed": "无法修改",
     "note": "按已经保存的设置计算,确认时网关会重新检查。",
-    "configLost": "现在填写的内容不会保留。"
+    "configLost": "现在填写的内容不会保留。",
+    "affectedSites_other": "涉及 {{count, number}} 个站点。"
   },
   "initial": {
     "add": "添加插件",
@@ -274,5 +255,33 @@
     "disabledSite": "这个站点不使用全局的设置。",
     "disabledRule": "这条规则不使用站点和全局的设置。",
     "noKeysDescription": "保存后全部请求都会返回 401,直到在“访问密钥”里创建密钥。"
+  },
+  "global": {
+    "title": "插件",
+    "description": "整个网关的默认值。站点和规则没有自己的设置时使用它们。",
+    "target": "全局",
+    "scopeNote": "只作用于业务站点,不影响管理 API、API 文档和证书验证。",
+    "notAllowed": "只能在站点和规则上设置。",
+    "notSet": "没有设置。站点和规则没有设置时不启用。",
+    "enforce": "强制",
+    "release": "解除强制",
+    "remove": "删除",
+    "enforceLabel": "强制全部站点和规则使用",
+    "enforceHelp": "站点和规则自己的设置不起作用,包括比它更严格的。它们会保留,解除强制后恢复。",
+    "enforceIpHelp": "只强制全局黑名单:站点和规则不能去掉这些地址。它们自己的白名单和黑名单照常生效。",
+    "denyHelp": "填写 IP 或网段,一行一个。站点和规则的黑名单会追加在它们后面。",
+    "rateLimitingNote": "也作用于静态文件规则。单页应用打开首页时一次加载很多文件,设置过低会返回 429。",
+    "corsNote": "会允许这些来源的网页访问全部业务站点。",
+    "saveTitle": "保存全局的{{plugin}}?",
+    "saveDescription": "没有自己设置的站点和规则会使用这份配置。",
+    "backToEdit": "返回修改",
+    "enforceTitle": "强制使用全局的{{plugin}}?",
+    "releaseTitle": "解除{{plugin}}的强制?",
+    "releaseDescription": "站点和规则自己的设置会恢复作用。",
+    "removeTitle": "删除全局的{{plugin}}?",
+    "removeDescription": "没有自己设置的站点和规则不再启用它。",
+    "enforced": "已强制使用全局的{{plugin}}",
+    "released": "已解除{{plugin}}的强制",
+    "removed": "已删除全局的{{plugin}}"
   }
 }

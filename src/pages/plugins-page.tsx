@@ -1,5 +1,5 @@
-import { PluginsPlaceholder } from '@/features/plugins';
+import { GlobalPlugins } from '@/features/plugins';
 
 export function PluginsPage() {
-  return <PluginsPlaceholder />;
+  return <GlobalPlugins />;
 }

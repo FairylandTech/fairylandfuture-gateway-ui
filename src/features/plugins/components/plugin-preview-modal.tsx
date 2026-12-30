@@ -36,6 +36,8 @@ export interface PendingPluginChange {
   /** 会发生什么 */
   description: ReactNode;
   confirmText: string;
+  /** 默认是“取消”。从表单来的可以回去继续修改 */
+  cancelText?: string;
   /** 完成后的提示 */
   doneText: string;
 }
@@ -83,7 +85,7 @@ export function PluginPreviewModal({ change, preview, onClose, onDone }: PluginP
       title={change?.title}
       width={720}
       okText={change?.confirmText}
-      cancelText={t('preview.cancel')}
+      cancelText={change?.cancelText ?? t('preview.cancel')}
       okButtonProps={{ danger: isRisky, disabled: result === undefined }}
       confirmLoading={applyChange.isPending}
       onOk={handleConfirm}
@@ -142,7 +144,10 @@ function PreviewResult({ preview, isGlobal }: { preview: PluginPreview; isGlobal
   );
   return (
     <>
-      <Typography.Text>{t('preview.affected', { count: affectedRuleCount })}</Typography.Text>
+      <Typography.Text>
+        {t('preview.affected', { count: affectedRuleCount })}
+        {isGlobal ? ` ${t('preview.affectedSites', { count: preview.affectedSiteCount })}` : null}
+      </Typography.Text>
       {relaxedRuleCount > 0 ? (
         <Alert
           type="warning"

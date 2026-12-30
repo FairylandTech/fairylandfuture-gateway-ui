@@ -39,8 +39,18 @@ export function IpRestrictionFields(props: PluginFieldsProps) {
           ) : null}
         </>
       ) : null}
-      {denyField ? <PluginFieldItem {...props} field={denyField} /> : null}
-      <Typography.Paragraph type="secondary">{t('editor.ipOwnHelp')}</Typography.Paragraph>
+      {!denyField ? null : level === 'GLOBAL' ? (
+        <PluginFieldItem
+          {...props}
+          field={{ ...denyField, isRequired: true }}
+          help={t('global.denyHelp')}
+        />
+      ) : (
+        <>
+          <PluginFieldItem {...props} field={denyField} />
+          <Typography.Paragraph type="secondary">{t('editor.ipOwnHelp')}</Typography.Paragraph>
+        </>
+      )}
     </>
   );
 }

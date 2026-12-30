@@ -67,6 +67,18 @@ export function usePluginText() {
     return key ? t(`catalog.${key}.note`) : undefined;
   };
 
+  /** 设置在全局上时要特别注意的。只有部分插件有 */
+  const getGlobalNote = ({ name }: PluginDefinition): string | undefined => {
+    switch (name) {
+      case RATE_LIMITING:
+        return t('global.rateLimitingNote');
+      case CORS:
+        return t('global.corsNote');
+      default:
+        return undefined;
+    }
+  };
+
   const getField = (plugin: string, field: PluginField): { label: string; help: string } => {
     const key = FIELD_KEYS.find((item) => item === `${getPluginKey(plugin) ?? ''}.${field.name}`);
     return key
@@ -79,5 +91,5 @@ export function usePluginText() {
     return key ? t(`options.${key}`) : option;
   };
 
-  return { getTitle, getDescription, getNote, getField, getOption };
+  return { getTitle, getDescription, getNote, getGlobalNote, getField, getOption };
 }

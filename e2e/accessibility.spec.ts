@@ -129,6 +129,24 @@ test('新建站点时添加的插件符合 WCAG 2.1 AA', async ({ page }) => {
   await expectAccessible(page, '暗色');
 });
 
+test('全局插件的抽屉和预览符合 WCAG 2.1 AA', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mockGateway(page);
+  await page.goto('/login?redirect=%2Fplugins');
+  await signIn(page, 'gwk_admin_e2e_key');
+  await page.getByRole('button', { name: 'Set: Rate limit' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Rate limit · global' });
+  await drawer.getByLabel('Per second').fill('100');
+  await expectAccessible(page, '抽屉');
+  await drawer.getByRole('button', { name: 'Preview impact' }).click();
+  await expect(page.getByText(/They belong to/)).toBeVisible();
+  await expectAccessible(page, '预览');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(drawer).toBeHidden();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectAccessible(page, '窄屏');
+});
+
 test('插件的抽屉和预览、中文和窄屏符合 WCAG 2.1 AA', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await mockGateway(page);

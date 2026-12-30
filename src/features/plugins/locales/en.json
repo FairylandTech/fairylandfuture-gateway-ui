@@ -1,27 +1,4 @@
 {
-  "page": {
-    "title": "Plugins",
-    "soon": "Soon",
-    "description": "Reserved for a later release. Nothing can be configured here yet."
-  },
-  "plan": {
-    "title": "What this page will do",
-    "description": "Admins will set the plugins that apply to the whole gateway by default. Every site, and every single rule, can then decide what to do with each default."
-  },
-  "modes": {
-    "inherit": {
-      "title": "Inherit",
-      "description": "Use the gateway default as it is. This is what happens when nothing is set."
-    },
-    "override": {
-      "title": "Override",
-      "description": "Keep the plugin, but with different settings for this site or rule."
-    },
-    "disable": {
-      "title": "Disable",
-      "description": "Turn the plugin off for this site or rule only."
-    }
-  },
   "catalog": {
     "ipRestriction": {
       "title": "IP lists",
@@ -190,7 +167,9 @@
     "ruleSetting": "Set on this rule",
     "effective": "Result",
     "source": "Comes from",
-    "actions": "Actions"
+    "actions": "Actions",
+    "globalSetting": "Global setting",
+    "updated": "Modified"
   },
   "site": {
     "cardTitle": "Whole site",
@@ -229,7 +208,8 @@
     "cancel": "Cancel",
     "saved": "{{plugin}} saved",
     "saveFailed": "Couldn’t save {{plugin}}",
-    "optional": "(optional)"
+    "optional": "(optional)",
+    "preview": "Preview impact"
   },
   "preview": {
     "disableTitle": "Disable {{plugin}} on {{target}}?",
@@ -268,7 +248,9 @@
     "inherited": "{{plugin}} is inherited again",
     "applyFailed": "Couldn’t apply the change",
     "note": "This is worked out from the saved settings. The gateway checks again when you confirm.",
-    "configLost": "What is entered here now isn’t kept."
+    "configLost": "What is entered here now isn’t kept.",
+    "affectedSites_one": "They belong to {{count, number}} site.",
+    "affectedSites_other": "They belong to {{count, number}} sites."
   },
   "initial": {
     "add": "Add plugin",
@@ -283,5 +265,33 @@
     "disabledSite": "This site doesn’t use the global setting.",
     "disabledRule": "This rule doesn’t use the settings of the site or the gateway.",
     "noKeysDescription": "Once you save, every request gets 401 until you create a key under Access keys."
+  },
+  "global": {
+    "title": "Plugins",
+    "description": "Defaults for the whole gateway. Sites and rules use them when they have no setting of their own.",
+    "target": "global",
+    "scopeNote": "Applies to your sites only. The management API, API docs and certificate validation aren’t affected.",
+    "notAllowed": "Can only be set on sites and rules.",
+    "notSet": "Not set. It is off unless a site or rule sets it.",
+    "enforce": "Enforce",
+    "release": "Stop enforcing",
+    "remove": "Remove",
+    "enforceLabel": "Enforce on every site and rule",
+    "enforceHelp": "Settings of sites and rules have no effect, even when they are stricter. They are kept and apply again once you stop enforcing.",
+    "enforceIpHelp": "Only the global blocklist is enforced: sites and rules can’t drop these addresses. Their own allowlists and blocklists still apply.",
+    "denyHelp": "IPs or CIDR ranges, one per line. Blocklists of sites and rules are added to them.",
+    "rateLimitingNote": "Also applies to static-files rules. A single-page app loads many files at once when it opens, so a low limit makes it fail with 429.",
+    "corsNote": "Pages from these origins will be able to call every site on this gateway.",
+    "saveTitle": "Save the global {{plugin}}?",
+    "saveDescription": "Sites and rules without a setting of their own will use this.",
+    "backToEdit": "Back to editing",
+    "enforceTitle": "Enforce the global {{plugin}}?",
+    "releaseTitle": "Stop enforcing {{plugin}}?",
+    "releaseDescription": "Settings of sites and rules apply again.",
+    "removeTitle": "Remove the global {{plugin}}?",
+    "removeDescription": "It turns off for sites and rules without a setting of their own.",
+    "enforced": "Global {{plugin}} is now enforced",
+    "released": "{{plugin}} is no longer enforced",
+    "removed": "Global {{plugin}} removed"
   }
 }

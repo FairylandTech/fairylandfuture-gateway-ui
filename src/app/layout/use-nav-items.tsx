@@ -8,13 +8,12 @@ import {
   MonitorOutlined,
   TeamOutlined,
 } from '@ant-design/icons';
-import { Tag, type MenuProps } from 'antd';
+import type { MenuProps } from 'antd';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { useIsAdmin } from '@/features/auth';
-import { FEATURE_FLAGS } from '@/shared/config/feature-flags';
 import { ROUTE_PATHS } from '@/shared/config/route-paths';
 import { stripLanguagePrefix } from '@/shared/i18n/language';
 import { LocalizedLink } from '@/shared/i18n/localized-link';
@@ -100,29 +99,19 @@ export function useNavItems(): NavItems {
         icon: <AuditOutlined aria-hidden />,
         label: t('pages.auditLogs'),
       }),
-    ];
-    if (FEATURE_FLAGS.plugins) {
-      adminItems.push(
-        toMenuItem({
-          key: 'plugins',
-          path: ROUTE_PATHS.plugins,
-          icon: <BuildOutlined aria-hidden />,
-          label: (
-            <>
-              {t('pages.plugins')} <Tag variant="outlined">{t('nav.soon')}</Tag>
-            </>
-          ),
-        }),
-      );
-    }
-    adminItems.push(
+      toMenuItem({
+        key: 'plugins',
+        path: ROUTE_PATHS.plugins,
+        icon: <BuildOutlined aria-hidden />,
+        label: t('pages.plugins'),
+      }),
       toMenuItem({
         key: 'system',
         path: ROUTE_PATHS.system,
         icon: <MonitorOutlined aria-hidden />,
         label: t('pages.system'),
       }),
-    );
+    ];
     items.push({
       type: 'group',
       key: 'administration',

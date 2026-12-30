@@ -7,12 +7,13 @@ import { ErrorState } from '@/shared/ui/error-state';
 import { MonoText } from '@/shared/ui/mono-text';
 import { StatusTag } from '@/shared/ui/status-tag';
 
-import { usePluginDefinitionsQuery, usePreviewPluginMutation } from '../api/plugin-queries';
-import { PluginPreviewModal, type PendingPluginChange } from './plugin-preview-modal';
+import { usePluginDefinitionsQuery } from '../api/plugin-queries';
+import { PluginPreviewModal } from './plugin-preview-modal';
 import { PluginSettingDrawer, type PluginSettingTarget } from './plugin-setting-drawer';
 import styles from './plugins.module.css';
 import { RuleLevelTable, type PluginRule } from './rule-level-table';
 import { SiteLevelCard } from './site-level-card';
+import { usePluginPreview } from './use-plugin-preview';
 
 /** 展开的规则写在地址里,刷新和分享链接后不丢 */
 const RULE_PARAM = 'rule';
@@ -37,18 +38,7 @@ export function SitePluginsPanel({
   const [searchParams, setSearchParams] = useSearchParams();
   const definitionsQuery = usePluginDefinitionsQuery();
   const [editing, setEditing] = useState<PluginSettingTarget | null>(null);
-  const [pending, setPending] = useState<PendingPluginChange | null>(null);
-  const preview = usePreviewPluginMutation();
-
-  const handlePreview = (change: PendingPluginChange) => {
-    preview.reset();
-    setPending(change);
-    preview.mutate({
-      scope: change.scope,
-      name: change.definition.name,
-      input: change.input,
-    });
-  };
+  const { change, preview, openPreview, closePreview } = usePluginPreview();
 
   if (definitionsQuery.isPending) {
     return (
@@ -80,7 +70,7 @@ export function SitePluginsPanel({
         siteId={siteId}
         definitions={definitions}
         onEdit={setEditing}
-        onPreview={handlePreview}
+        onPreview={openPreview}
       />
       <div>
         <Typography.Title level={2} className={styles.sectionTitle}>
@@ -113,7 +103,7 @@ export function SitePluginsPanel({
                 rule={rule}
                 definitions={definitions}
                 onEdit={setEditing}
-                onPreview={handlePreview}
+                onPreview={openPreview}
               />
             ),
             styles: { body: { padding: 0 } },
@@ -127,9 +117,9 @@ export function SitePluginsPanel({
         onSaved={onChanged}
       />
       <PluginPreviewModal
-        change={pending}
+        change={change}
         preview={preview}
-        onClose={() => setPending(null)}
+        onClose={closePreview}
         onDone={onChanged}
       />
     </Flex>

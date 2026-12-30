@@ -1,4 +1,4 @@
-import { Alert, App, Button, Drawer, Flex, Form, Typography } from 'antd';
+import { Alert, App, Button, Drawer, Flex, Form, Switch, Typography } from 'antd';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -16,6 +16,7 @@ import {
   type PluginDefinition,
   type PluginScope,
   type PluginSetting,
+  type PluginSettingInput,
   type RateLimitBy,
 } from '../model/plugin';
 import {
@@ -30,20 +31,23 @@ import styles from './plugins.module.css';
 import { usePluginText } from './use-plugin-text';
 
 const CONFIG_NAME = 'config';
+const ENFORCED_NAME = 'isEnforced';
 
 interface DrawerFormValues {
   [CONFIG_NAME]?: PluginFormValues;
+  /** 只有全局可以强制 */
+  [ENFORCED_NAME]?: boolean;
 }
 
 export interface PluginSettingTarget {
-  scope: Exclude<PluginScope, { level: 'GLOBAL' }>;
+  scope: PluginScope;
   definition: PluginDefinition;
   /** 本层现在的设置,没有时为 undefined */
   setting: PluginSetting | undefined;
   /** 规则现在的最终结果。站点这一层没有 */
   effective?: EffectivePlugin;
   rateLimitBy?: RateLimitBy;
-  /** 规则的路径,或“整个站点” */
+  /** 规则的路径、“整个站点”或“全局” */
   targetLabel: string;
 }
 
@@ -51,9 +55,11 @@ export interface PluginSettingDrawerProps {
   /** 为 null 时关闭 */
   target: PluginSettingTarget | null;
   /** 站点的访问密钥数量,还没有加载时为 undefined */
-  accessKeyCount: number | undefined;
+  accessKeyCount?: number;
   onClose: () => void;
   onSaved: () => void;
+  /** 传入时不直接保存,把要提交的内容交给调用方预览。抽屉保持打开,可以回来继续修改 */
+  onPreview?: (target: PluginSettingTarget, input: PluginSettingInput) => void;
 }
 
 /** 填写一层的一个插件,保存为覆盖 */
@@ -62,6 +68,7 @@ export function PluginSettingDrawer({
   accessKeyCount,
   onClose,
   onSaved,
+  onPreview,
 }: PluginSettingDrawerProps) {
   const { t } = useTranslation('plugins');
   const { getTitle } = usePluginText();
@@ -91,7 +98,7 @@ export function PluginSettingDrawer({
             {t('editor.cancel')}
           </Button>
           <Button type="primary" loading={isSaving} onClick={() => form.submit()}>
-            {t('editor.save')}
+            {onPreview ? t('editor.preview') : t('editor.save')}
           </Button>
         </Flex>
       }
@@ -103,6 +110,7 @@ export function PluginSettingDrawer({
           accessKeyCount={accessKeyCount}
           onDirtyChange={setIsDirty}
           onSavingChange={setIsSaving}
+          onPreview={onPreview ? (input) => onPreview(target, input) : undefined}
           onSaved={() => {
             onSaved();
             onClose();
@@ -120,6 +128,7 @@ interface PluginSettingFormProps {
   onDirtyChange: (isDirty: boolean) => void;
   onSavingChange: (isSaving: boolean) => void;
   onSaved: () => void;
+  onPreview: ((input: PluginSettingInput) => void) | undefined;
 }
 
 function PluginSettingForm({
@@ -129,33 +138,39 @@ function PluginSettingForm({
   onDirtyChange,
   onSavingChange,
   onSaved,
+  onPreview,
 }: PluginSettingFormProps) {
   const { t } = useTranslation('plugins');
   const { message } = App.useApp();
-  const { getDescription, getNote, getTitle } = usePluginText();
+  const { getDescription, getGlobalNote, getNote, getTitle } = usePluginText();
   const describeError = useApiErrorText();
   const changePlugin = useChangePluginMutation();
   const { scope, definition, setting, effective, rateLimitBy } = target;
   const plugin = getTitle(definition);
   const note = getNote(definition);
+  const isGlobal = scope.level === 'GLOBAL';
+  const globalNote = isGlobal ? getGlobalNote(definition) : undefined;
   // 只填本层自己的设置。继承或禁用时是空表单
   const [initialValues] = useState<DrawerFormValues>(() => ({
     [CONFIG_NAME]: setting?.config
       ? configToFormValues(definition, setting.config)
       : createFormValues(definition),
+    [ENFORCED_NAME]: setting?.isEnforced ?? false,
   }));
 
   const handleFinish = (values: DrawerFormValues) => {
+    const input: PluginSettingInput = {
+      mode: 'OVERRIDE',
+      config: formValuesToConfig(definition, values[CONFIG_NAME] ?? {}),
+      ...(isGlobal ? { isEnforced: values[ENFORCED_NAME] === true } : {}),
+    };
+    if (onPreview) {
+      onPreview(input);
+      return;
+    }
     onSavingChange(true);
     changePlugin.mutate(
-      {
-        scope,
-        name: definition.name,
-        input: {
-          mode: 'OVERRIDE',
-          config: formValuesToConfig(definition, values[CONFIG_NAME] ?? {}),
-        },
-      },
+      { scope, name: definition.name, input },
       {
         onSuccess: () => {
           void message.success(t('editor.saved', { plugin }));
@@ -215,7 +230,7 @@ function PluginSettingForm({
           className={styles.alert}
         />
       ) : null}
-      {definition.name === KEY_AUTH && accessKeyCount === 0 ? (
+      {scope.level !== 'GLOBAL' && definition.name === KEY_AUTH && accessKeyCount === 0 ? (
         <Alert
           type="warning"
           showIcon
@@ -230,12 +245,26 @@ function PluginSettingForm({
         />
       ) : null}
       {note ? <Alert type="info" showIcon title={note} className={styles.alert} /> : null}
+      {globalNote ? (
+        <Alert type="warning" showIcon title={globalNote} className={styles.alert} />
+      ) : null}
       {definition.fields.length === 0 ? (
         <Typography.Paragraph type="secondary">{t('editor.noFields')}</Typography.Paragraph>
       ) : (
         <PluginConfigForm definition={definition} level={scope.level} namePath={[CONFIG_NAME]} />
       )}
-      {definition.fields.length > 0 && definition.name !== IP_RESTRICTION ? (
+      {isGlobal ? (
+        <Form.Item
+          name={ENFORCED_NAME}
+          valuePropName="checked"
+          label={t('global.enforceLabel')}
+          extra={
+            definition.name === IP_RESTRICTION ? t('global.enforceIpHelp') : t('global.enforceHelp')
+          }
+        >
+          <Switch aria-label={t('global.enforceLabel')} />
+        </Form.Item>
+      ) : definition.fields.length > 0 && definition.name !== IP_RESTRICTION ? (
         <Typography.Paragraph type="secondary">{t('editor.ownHelp')}</Typography.Paragraph>
       ) : null}
     </Form>

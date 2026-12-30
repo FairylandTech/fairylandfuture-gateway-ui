@@ -160,6 +160,45 @@ for (const text of [
   });
 }
 
+test('管理员强制全局的限流:先看到影响,确认后站点里标明被覆盖;解除后恢复', async ({ page }) => {
+  await mockGateway(page);
+  await open(page, '/plugins');
+  const limit = page.getByRole('row', { name: /Rate limit/ });
+  await limit.getByRole('button', { name: 'Set: Rate limit' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Rate limit · global' });
+  await drawer.getByLabel('Per second').fill('100');
+  await drawer.getByLabel('Per minute').fill('3000');
+  await drawer.getByRole('switch', { name: 'Enforce on every site and rule' }).click();
+  await drawer.getByRole('button', { name: 'Preview impact' }).click();
+
+  // 规则原来是每秒 10 次,强制后反而放宽了
+  const preview = page.getByRole('dialog', { name: 'Save the global Rate limit?' });
+  await expect(preview.getByText('Limits are relaxed on 1 rule')).toBeVisible();
+  await expect(preview.getByText(/4 rules change. They belong to 3 sites./)).toBeVisible();
+  await preview.getByRole('button', { name: 'Save' }).click();
+  await expect(preview).toBeHidden();
+  await expect(drawer).toBeHidden();
+  await expect(limit).toContainText('100 per second');
+  await expect(limit).toContainText('Enforced');
+
+  await page.goto('/sites/1/plugins?rule=2');
+  const rule = ruleTable(page).getByRole('row', { name: /Rate limit/ });
+  await expect(rule).toContainText('Has no effect now');
+  await expect(rule).toContainText('100 per second');
+  await expect(rule).toContainText('Global');
+
+  await page.goto('/plugins');
+  await limit.getByRole('button', { name: 'Stop enforcing: Rate limit' }).click();
+  await page
+    .getByRole('dialog', { name: 'Stop enforcing Rate limit?' })
+    .getByRole('button', { name: 'Stop enforcing' })
+    .click();
+  await expect(limit).not.toContainText('Enforced');
+  await page.goto('/sites/1/plugins?rule=2');
+  await expect(rule).not.toContainText('Has no effect now');
+  await expect(rule).toContainText('This rule');
+});
+
 test('有访问密钥的规则不能改为静态文件;删除规则前说明会一起删除插件', async ({ page }) => {
   const gateway = await mockGateway(page);
   await open(page, '/sites/1/rules');

@@ -65,3 +65,9 @@ textarea.mono {
 .initialRemove {
   margin-inline-start: auto;
 }
+
+.table {
+  border: var(--ant-line-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-lg);
+  overflow: hidden;
+}

@@ -31,6 +31,8 @@ export interface PluginFieldItemProps extends PluginFieldsProps {
   field: PluginField;
   /** 代替默认的标签,null 表示不显示 */
   label?: ReactNode;
+  /** 代替默认的说明 */
+  help?: string;
 }
 
 function useFieldRule({
@@ -79,7 +81,7 @@ function LinesNote({ plugin, field, text }: { plugin: string; field: PluginField
 
 /** 按字段的类型显示一个输入控件 */
 export function PluginFieldItem(props: PluginFieldItemProps) {
-  const { definition, namePath, absolutePath = namePath, field, label } = props;
+  const { definition, namePath, absolutePath = namePath, field, label, help } = props;
   const { t } = useTranslation('plugins');
   const pluginText = usePluginText();
   const rule = useFieldRule(props);
@@ -113,7 +115,7 @@ export function PluginFieldItem(props: PluginFieldItemProps) {
       rules={[rule]}
       extra={
         <>
-          <div>{text.help}</div>
+          <div>{help ?? text.help}</div>
           {field.type === 'STRING_LIST' ? (
             <LinesNote plugin={definition.name} field={field} text={readText(value)} />
           ) : null}

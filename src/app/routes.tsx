@@ -2,7 +2,6 @@ import type { ComponentType } from 'react';
 import type { RouteObject } from 'react-router';
 
 import { NotFoundPage } from '@/pages/not-found-page';
-import { FEATURE_FLAGS } from '@/shared/config/feature-flags';
 import { ROUTE_PATHS } from '@/shared/config/route-paths';
 
 import { AppShell } from './app-shell';
@@ -106,21 +105,16 @@ const adminRoutes: RouteObject[] = [
     lazyPage(() => import('@/pages/audit-logs-page'), 'AuditLogsPage'),
   ),
   page(
+    trimLeadingSlash(ROUTE_PATHS.plugins),
+    { titleKey: 'plugins', parents: ADMIN_PARENT },
+    lazyPage(() => import('@/pages/plugins-page'), 'PluginsPage'),
+  ),
+  page(
     trimLeadingSlash(ROUTE_PATHS.system),
     { titleKey: 'system', parents: ADMIN_PARENT },
     lazyPage(() => import('@/pages/system-page'), 'SystemPage'),
   ),
 ];
-if (FEATURE_FLAGS.plugins) {
-  adminRoutes.push(
-    page(
-      trimLeadingSlash(ROUTE_PATHS.plugins),
-      { titleKey: 'plugins', parents: ADMIN_PARENT },
-      lazyPage(() => import('@/pages/plugins-page'), 'PluginsPage'),
-    ),
-  );
-}
-
 const signedInRoutes: RouteObject[] = [
   page(
     undefined,
