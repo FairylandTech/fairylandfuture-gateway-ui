@@ -141,7 +141,9 @@ export function AuditLogsList() {
           rowKey="id"
           pagination={false}
           dataSource={visible}
-          scroll={{ x: 1100 }}
+          // 按设定的列宽排列:插件的路径很长,否则会把时间和用户挤得断行
+          tableLayout="fixed"
+          scroll={{ x: 1240 }}
           className={styles.table}
           locale={{
             emptyText: (
