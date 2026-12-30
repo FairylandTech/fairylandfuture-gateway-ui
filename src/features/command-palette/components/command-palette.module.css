@@ -34,10 +34,6 @@
   text-overflow: ellipsis;
 }
 
-.hint {
-  cursor: default;
-}
-
 .empty,
 .status {
   margin: 0;

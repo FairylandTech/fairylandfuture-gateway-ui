@@ -9,31 +9,35 @@ import {
   TranslationOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
 import { useIsAdmin, useSignOut } from '@/features/auth';
-import { indexSites, matchSite, useSitesQuery, type Site, type SiteMatch } from '@/features/sites';
-import { useUpstreamsQuery, type Upstream } from '@/features/upstreams';
-import { useUsersQuery, type User } from '@/features/users';
 import { buildSitePath, buildUserPath, ROUTE_PATHS } from '@/shared/config/route-paths';
 import { CREATE_INTENT_STATE } from '@/shared/hooks/use-create-intent';
+import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { switchLanguageInPath } from '@/shared/i18n/language';
 import { useLanguage } from '@/shared/i18n/use-language';
 import { useLocalizedNavigate } from '@/shared/i18n/use-localized-navigate';
 import { useThemeMode } from '@/shared/theme/use-theme-mode';
 import { useThemeStore } from '@/shared/theme/theme-store';
 
+import { useSearchQuery } from '../api/search-queries';
 import { matchByText, normalizeQuery } from '../model/palette-search';
 import type { RecentVisit } from '../model/recent-visits';
+import {
+  isFoundByDomainOnly,
+  isSearchable,
+  type SiteSearchHit,
+  type UserSearchHit,
+} from '../model/search';
 import { PALETTE_PAGES, type PalettePage } from './palette-pages';
 import { readRecentVisits, recordRecentVisit } from './recent-visits-storage';
+import { useRecentVisitObjects } from './use-recent-visit-objects';
 
-/** 每组最多显示的条数,其余的继续输入来缩小范围 */
-const MAX_SITES = 8;
-const MAX_UPSTREAMS = 5;
-const MAX_USERS = 5;
+/** 停止输入多久后才请求 */
+const SEARCH_DELAY_MS = 200;
 
 export interface PaletteEntry {
   /** 在整个列表里唯一 */
@@ -42,9 +46,7 @@ export interface PaletteEntry {
   label: string;
   /** 右侧的补充说明 */
   detail?: string;
-  /** 只是提示,不能选择 */
-  isHint?: boolean;
-  onSelect?: () => void;
+  onSelect: () => void;
 }
 
 export interface PaletteGroup {
@@ -55,15 +57,17 @@ export interface PaletteGroup {
 
 export interface PaletteGroups {
   groups: PaletteGroup[];
-  /** 站点、后端、用户还在加载 */
+  /** 站点、后端、用户还在搜索 */
   isLoading: boolean;
-  /** 有一项加载失败 */
   hasError: boolean;
 }
 
+function withSearchQuery(path: string, query: string): string {
+  return `${path}?${new URLSearchParams({ q: query }).toString()}`;
+}
+
 /**
- * 全局搜索的结果。后端没有搜索接口,站点、后端、用户(管理员)都在前端搜索,
- * 与列表页共用查询缓存;面板第一次打开时才加载。
+ * 全局搜索的结果。站点、后端、用户由搜索接口查找,不加载完整的列表;页面和操作在前端匹配,立即显示。
  */
 export function usePaletteGroups(query: string): PaletteGroups {
   const { t } = useTranslation(['command-palette', 'common']);
@@ -75,35 +79,16 @@ export function usePaletteGroups(query: string): PaletteGroups {
   const location = useLocation();
   const themeMode = useThemeMode();
   const setThemePreference = useThemeStore((state) => state.setPreference);
-  const sitesQuery = useSitesQuery();
-  const upstreamsQuery = useUpstreamsQuery();
-  const usersQuery = useUsersQuery({ isEnabled: isAdmin });
   // 打开面板时读一次
   const [recentVisits] = useState(readRecentVisits);
 
-  const sites = sitesQuery.data;
-  const upstreams = upstreamsQuery.data;
-  const users = isAdmin ? usersQuery.data : undefined;
-  // 站点和域名可能很多,先建好小写的索引,输入时不再重复转换
-  const siteIndex = useMemo(() => indexSites(sites ?? []), [sites]);
   const normalizedQuery = normalizeQuery(query);
-  // 只在搜索词或站点变化时重新匹配;上下键选择时不重复计算
-  const siteMatches = useMemo(() => {
-    const items: { match: SiteMatch; isNameMatch: boolean }[] = [];
-    let total = 0;
-    if (normalizedQuery !== '') {
-      for (const indexed of siteIndex) {
-        const match = matchSite(indexed, normalizedQuery);
-        if (match) {
-          total += 1;
-          if (items.length < MAX_SITES) {
-            items.push({ match, isNameMatch: indexed.text.includes(normalizedQuery) });
-          }
-        }
-      }
-    }
-    return { items, total };
-  }, [siteIndex, normalizedQuery]);
+  const recentObjects = useRecentVisitObjects(recentVisits, normalizedQuery === '');
+  const debouncedQuery = useDebouncedValue(normalizedQuery, SEARCH_DELAY_MS);
+  const searchQuery = useSearchQuery(debouncedQuery);
+  // 停顿期间结果还是上一个关键字的,不显示
+  const isSettled = debouncedQuery === normalizedQuery;
+  const results = isSettled ? searchQuery.data : undefined;
 
   const pages = PALETTE_PAGES.filter((page) => isAdmin || !page.isAdminOnly);
 
@@ -115,32 +100,43 @@ export function usePaletteGroups(query: string): PaletteGroups {
     onSelect: () => navigateLocalized(page.path),
   });
 
-  const siteEntry = (site: Site, matchedDomain?: string, matchedCount = 0): PaletteEntry => {
-    const [firstDomain] = site.domains;
-    const domainCount = t('detail.domains', { count: site.domains.length });
-    return {
-      key: `site:${String(site.id)}`,
-      icon: <GlobalOutlined aria-hidden />,
-      label: site.name,
-      detail:
-        matchedDomain !== undefined
-          ? matchedCount > 1
-            ? t('detail.moreDomains', { domain: matchedDomain, count: matchedCount - 1 })
-            : matchedDomain
-          : firstDomain !== undefined
-            ? `${firstDomain} · ${domainCount}`
-            : domainCount,
-      // 按域名找到的,直接打开“域名与证书”并搜索这个域名
-      onSelect: () =>
-        navigateLocalized(
-          matchedDomain !== undefined
-            ? `${buildSitePath(site.id, 'domains')}?${new URLSearchParams({ q: matchedDomain }).toString()}`
-            : buildSitePath(site.id),
-        ),
-    };
+  const siteEntry = (
+    site: { id: number; name: string },
+    detail: string,
+    /** 打开“域名与证书”并搜索这个域名 */
+    domain?: string,
+  ): PaletteEntry => ({
+    key: `site:${String(site.id)}`,
+    icon: <GlobalOutlined aria-hidden />,
+    label: site.name,
+    detail,
+    onSelect: () =>
+      navigateLocalized(
+        domain !== undefined
+          ? withSearchQuery(buildSitePath(site.id, 'domains'), domain)
+          : buildSitePath(site.id),
+      ),
+  });
+
+  const siteHitEntry = (hit: SiteSearchHit): PaletteEntry => {
+    const { matchedDomain, matchedDomainCount } = hit;
+    if (matchedDomain === null) {
+      return siteEntry(hit, t('detail.domains', { count: hit.domainCount }));
+    }
+    return siteEntry(
+      hit,
+      matchedDomainCount > 1
+        ? t('detail.moreDomains', { domain: matchedDomain, count: matchedDomainCount - 1 })
+        : matchedDomain,
+      isFoundByDomainOnly(hit, normalizedQuery) ? matchedDomain : undefined,
+    );
   };
 
-  const upstreamEntry = (upstream: Upstream): PaletteEntry => ({
+  const upstreamEntry = (upstream: {
+    id: number;
+    name: string;
+    targets: string[];
+  }): PaletteEntry => ({
     key: `upstream:${String(upstream.id)}`,
     icon: <CloudServerOutlined aria-hidden />,
     label: upstream.name,
@@ -152,7 +148,7 @@ export function usePaletteGroups(query: string): PaletteGroups {
     },
   });
 
-  const userEntry = (user: User): PaletteEntry => ({
+  const userEntry = (user: UserSearchHit): PaletteEntry => ({
     key: `user:${String(user.id)}`,
     icon: <UserOutlined aria-hidden />,
     label: user.name,
@@ -233,74 +229,54 @@ export function usePaletteGroups(query: string): PaletteGroups {
     addGroup(
       'pages',
       t('groups.pages'),
-      matchByText(
-        pages,
-        (page) => [t(`pages.${page.key}`)],
-        normalizedQuery,
-        pages.length,
-      ).items.map((page) => pageEntry(page)),
+      matchByText(pages, (page) => t(`pages.${page.key}`), normalizedQuery).map((page) =>
+        pageEntry(page),
+      ),
     );
 
-    const siteEntries: PaletteEntry[] = siteMatches.items.map(({ match, isNameMatch }) =>
-      isNameMatch
-        ? siteEntry(match.site)
-        : siteEntry(match.site, match.matchedDomains[0], match.matchedDomainCount),
-    );
-    const siteTotal = siteMatches.total;
-    if (siteTotal > MAX_SITES) {
-      siteEntries.push({
-        key: 'site:all',
-        icon: <SearchOutlined aria-hidden />,
-        label: t('more.allSites', { count: siteTotal }),
-        onSelect: () =>
-          navigateLocalized(
-            `${ROUTE_PATHS.sites}?${new URLSearchParams({ q: query.trim() }).toString()}`,
-          ),
-      });
-    }
-    addGroup('sites', t('groups.sites'), siteEntries);
-
-    const upstreamMatches = matchByText(
-      upstreams ?? [],
-      (upstream) => [upstream.name, ...upstream.targets],
-      normalizedQuery,
-      MAX_UPSTREAMS,
-    );
-    addGroup('upstreams', t('groups.upstreams'), [
-      ...upstreamMatches.items.map(upstreamEntry),
-      ...moreHint('upstream', upstreamMatches.total - upstreamMatches.items.length),
-    ]);
-
-    if (users) {
-      const userMatches = matchByText(users, (user) => [user.name], normalizedQuery, MAX_USERS);
-      addGroup('users', t('groups.users'), [
-        ...userMatches.items.map(userEntry),
-        ...moreHint('user', userMatches.total - userMatches.items.length),
+    if (results) {
+      addGroup('sites', t('groups.sites'), [
+        ...results.sites.items.map(siteHitEntry),
+        ...showAllEntry('sites', ROUTE_PATHS.sites, results.sites.hasMore),
       ]);
+      addGroup('upstreams', t('groups.upstreams'), [
+        ...results.upstreams.items.map(upstreamEntry),
+        ...showAllEntry('upstreams', ROUTE_PATHS.upstreams, results.upstreams.hasMore),
+      ]);
+      if (results.users) {
+        addGroup('users', t('groups.users'), [
+          ...results.users.items.map(userEntry),
+          ...showAllEntry('users', ROUTE_PATHS.users, results.users.hasMore),
+        ]);
+      }
     }
 
     addGroup(
       'actions',
       t('groups.actions'),
-      matchByText(actions, (action) => [action.label], normalizedQuery, actions.length).items,
+      matchByText(actions, (action) => action.label, normalizedQuery),
     );
   }
 
   return {
     groups,
-    isLoading:
-      sitesQuery.isPending || upstreamsQuery.isPending || (isAdmin && usersQuery.isPending),
-    hasError: sitesQuery.isError || upstreamsQuery.isError || (isAdmin && usersQuery.isError),
+    isLoading: isSearchable(normalizedQuery) && (!isSettled || searchQuery.isPending),
+    hasError: isSettled && searchQuery.isError,
   };
 
-  function moreHint(kind: string, count: number): PaletteEntry[] {
-    return count > 0
+  /** 还有更多结果时,跳到对应的列表并带上关键字 */
+  function showAllEntry(
+    kind: 'sites' | 'upstreams' | 'users',
+    path: string,
+    hasMore: boolean,
+  ): PaletteEntry[] {
+    return hasMore
       ? [
           {
-            key: `${kind}:more`,
+            key: `${kind}:all`,
             icon: <SearchOutlined aria-hidden />,
-            label: t('more.keepTyping', { count }),
-            isHint: true,
+            label: t(`more.${kind}`),
+            onSelect: () => navigateLocalized(withSearchQuery(path, query.trim())),
           },
         ]
       : [];
@@ -316,17 +292,24 @@ export function usePaletteGroups(query: string): PaletteGroups {
           entries.push(pageEntry(page, t('groups.pages')));
         }
       } else if (visit.kind === 'site') {
-        const site = sites?.find((item) => item.id === visit.id);
+        const site = recentObjects.sites.get(visit.id);
         if (site) {
-          entries.push(siteEntry(site));
+          const domainCount = t('detail.domains', { count: site.domains.length });
+          const [firstDomain] = site.domains;
+          entries.push(
+            siteEntry(
+              site,
+              firstDomain === undefined ? domainCount : `${firstDomain} · ${domainCount}`,
+            ),
+          );
         }
       } else if (visit.kind === 'upstream') {
-        const upstream = upstreams?.find((item) => item.id === visit.id);
+        const upstream = recentObjects.upstreams.get(visit.id);
         if (upstream) {
           entries.push(upstreamEntry(upstream));
         }
       } else {
-        const user = users?.find((item) => item.id === visit.id);
+        const user = recentObjects.users.get(visit.id);
         if (user) {
           entries.push(userEntry(user));
         }

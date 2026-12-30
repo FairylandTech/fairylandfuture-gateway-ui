@@ -1,8 +1,9 @@
 import { SearchOutlined } from '@ant-design/icons';
 import { Flex, Input, Menu, Modal, Spin, Typography, type InputRef, type MenuProps } from 'antd';
-import { useDeferredValue, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MAX_SEARCH_LENGTH } from '../model/search';
 import styles from './command-palette.module.css';
 import { usePaletteGroups, type PaletteEntry } from './use-palette-groups';
 
@@ -54,12 +55,15 @@ function PalettePanel({
   const { t } = useTranslation('command-palette');
   const listId = useId();
   const [query, setQuery] = useState('');
-  // 域名上万个时输入不卡:先更新输入框,再计算结果
-  const deferredQuery = useDeferredValue(query);
-  const { groups, isLoading, hasError } = usePaletteGroups(deferredQuery);
-  const selectable = groups.flatMap((group) => group.entries).filter((entry) => !entry.isHint);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const active = selectable[Math.min(activeIndex, selectable.length - 1)];
+  const { groups, isLoading, hasError } = usePaletteGroups(query);
+  const selectable = groups.flatMap((group) => group.entries);
+  // 记当前项的 key,不记序号:搜索结果晚到时会插进列表中间,选中的项不能跟着变
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const activeIndex = Math.max(
+    0,
+    selectable.findIndex((entry) => entry.key === activeKey),
+  );
+  const active = selectable[activeIndex];
   const optionId = (key: string) => `${listId}-${key}`;
   const activeOptionId = active ? optionId(active.key) : undefined;
 
@@ -75,7 +79,7 @@ function PalettePanel({
   }, [activeOptionId]);
 
   const run = (entry: PaletteEntry | undefined) => {
-    if (!entry?.onSelect) {
+    if (!entry) {
       return;
     }
     onClose();
@@ -89,10 +93,10 @@ function PalettePanel({
     }
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setActiveIndex(Math.min(selectable.length - 1, activeIndex + 1));
+      setActiveKey(selectable[Math.min(selectable.length - 1, activeIndex + 1)]?.key ?? null);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActiveIndex(Math.max(0, activeIndex - 1));
+      setActiveKey(selectable[Math.max(0, activeIndex - 1)]?.key ?? null);
     } else if (event.key === 'Enter') {
       event.preventDefault();
       run(active);
@@ -103,28 +107,22 @@ function PalettePanel({
     type: 'group',
     key: group.key,
     label: group.label,
-    children: group.entries.map((entry) => {
-      const index = selectable.indexOf(entry);
-      return {
-        key: entry.key,
-        // 输入框用 aria-activedescendant 指向当前项
-        id: optionId(entry.key),
-        icon: entry.icon,
-        label: entry.label,
-        extra: entry.detail,
-        disabled: entry.isHint,
-        className: entry.isHint ? styles.hint : undefined,
-        onMouseEnter: () => {
-          if (index >= 0) {
-            setActiveIndex(index);
-          }
-        },
-      } as MenuItem;
-    }),
+    children: group.entries.map(
+      (entry) =>
+        ({
+          key: entry.key,
+          // 输入框用 aria-activedescendant 指向当前项
+          id: optionId(entry.key),
+          icon: entry.icon,
+          label: entry.label,
+          extra: entry.detail,
+          onMouseEnter: () => setActiveKey(entry.key),
+        }) as MenuItem,
+    ),
   }));
 
-  const trimmedQuery = deferredQuery.trim();
-  const hasNoResults = trimmedQuery !== '' && selectable.length === 0 && !isLoading;
+  const trimmedQuery = query.trim();
+  const hasNoResults = trimmedQuery !== '' && selectable.length === 0 && !isLoading && !hasError;
 
   return (
     <div className={styles.panel}>
@@ -136,9 +134,10 @@ function PalettePanel({
         suffix={<kbd className={styles.kbd}>{t('keys.esc')}</kbd>}
         placeholder={t('placeholder')}
         value={query}
+        maxLength={MAX_SEARCH_LENGTH}
         onChange={(event) => {
           setQuery(event.target.value);
-          setActiveIndex(0);
+          setActiveKey(null);
         }}
         onKeyDown={handleKeyDown}
         role="combobox"
@@ -166,7 +165,7 @@ function PalettePanel({
             style={{ borderInlineEnd: 0 }}
           />
         )}
-        {isLoading && trimmedQuery !== '' ? (
+        {isLoading ? (
           <Flex align="center" gap={8} className={styles.status} role="status">
             <Spin size="small" />
             <Typography.Text type="secondary">{t('loading')}</Typography.Text>

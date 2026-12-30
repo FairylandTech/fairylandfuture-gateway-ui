@@ -314,6 +314,12 @@ function createState(): MockGatewayState {
     upstreams: [
       { id: 1, name: 'order-api', targets: ['backend:8080'] },
       { id: 2, name: 'billing', targets: ['10.0.3.12:9000', '10.0.3.13:9000'] },
+      // 数量超过搜索接口一次返回的上限
+      ...Array.from({ length: 9 }, (_, index) => ({
+        id: index + 3,
+        name: `worker-${String(index + 1)}`,
+        targets: [`worker-${String(index + 1)}:8080`],
+      })),
     ],
     users: [
       { ...ADMIN, enabled: true, createdAt: '2026-08-14T00:00:00Z' },
@@ -542,6 +548,53 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
   }
   if (path === '/upstreams' && method === 'GET') {
     return respond(route, state.upstreams);
+  }
+  if ((match = /^\/upstreams\/(\d+)$/.exec(path)) && method === 'GET') {
+    const upstreamId = match[1];
+    const upstream = state.upstreams.find((item) => String(item.id) === upstreamId);
+    return upstream ? respond(route, upstream) : failure(route, 404, 'NOT_FOUND');
+  }
+  if (path === '/search' && method === 'GET') {
+    const params = new URL(request.url()).searchParams;
+    const query = (params.get('q') ?? '').trim().toLowerCase();
+    const limit = Number(params.get('limit') ?? '5');
+    if (query === '' || query.length > 253) {
+      return failure(route, 422, 'VALIDATION_FAILED');
+    }
+    const includes = (text: string | null) => text?.toLowerCase().includes(query) ?? false;
+    const group = <T>(items: T[]) => ({
+      items: items.slice(0, limit),
+      hasMore: items.length > limit,
+    });
+    return respond(route, {
+      sites: group(
+        visibleSites().flatMap((site) => {
+          const matched = site.domains.filter(includes);
+          return matched.length > 0 || includes(site.name) || includes(site.externalRef)
+            ? [
+                {
+                  id: site.id,
+                  name: site.name,
+                  owner: site.owner,
+                  externalRef: site.externalRef,
+                  domainCount: site.domains.length,
+                  matchedDomain: matched[0] ?? null,
+                  matchedDomainCount: matched.length,
+                },
+              ]
+            : [];
+        }),
+      ),
+      upstreams: group(
+        state.upstreams
+          .filter((upstream) => [upstream.name, ...upstream.targets].some(includes))
+          .map((upstream) => ({
+            ...upstream,
+            matchedTarget: upstream.targets.find(includes) ?? null,
+          })),
+      ),
+      users: isAdmin ? group(state.users.filter((item) => includes(item.name))) : null,
+    });
   }
   if (path === '/upstreams' && method === 'POST') {
     const input = body() as { name: string; targets: string[] };

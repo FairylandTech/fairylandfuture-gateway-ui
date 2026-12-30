@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query';
 
 import { CERTIFICATE_QUERY_KEYS } from '@/features/certificates';
 import { chunk, runWithConcurrency } from '@/shared/lib/batch';
@@ -30,7 +36,7 @@ export const SITE_QUERY_KEYS = {
   detail: (siteId: number) => ['sites', 'detail', siteId] as const,
 };
 
-/** 全部站点和它们的全部域名。列表、全局搜索、移动域名的目标共用这一份缓存 */
+/** 全部站点和它们的全部域名。列表、移动域名的目标共用这一份缓存 */
 export function useSitesQuery({ isEnabled = true }: { isEnabled?: boolean } = {}) {
   return useQuery({
     queryKey: SITE_QUERY_KEYS.list,
@@ -39,11 +45,17 @@ export function useSitesQuery({ isEnabled = true }: { isEnabled?: boolean } = {}
   });
 }
 
-export function useSiteQuery(siteId: number) {
-  const queryClient = useQueryClient();
-  return useQuery<Site>({
+export function getSiteQueryOptions(siteId: number) {
+  return queryOptions({
     queryKey: SITE_QUERY_KEYS.detail(siteId),
     queryFn: ({ signal }) => getSite(siteId, signal),
+  });
+}
+
+export function useSiteQuery(siteId: number) {
+  const queryClient = useQueryClient();
+  return useQuery({
+    ...getSiteQueryOptions(siteId),
     enabled: Number.isInteger(siteId) && siteId > 0,
     // 从列表进入时先显示列表里的数据,同时重新读取
     placeholderData: () =>
@@ -94,12 +106,7 @@ export function useUpdateSiteMutation(siteId: number) {
 /** 不管缓存是否过期,重新读取站点 */
 export function useReloadSite(siteId: number): () => Promise<Site> {
   const queryClient = useQueryClient();
-  return () =>
-    queryClient.query({
-      queryKey: SITE_QUERY_KEYS.detail(siteId),
-      queryFn: ({ signal }) => getSite(siteId, signal),
-      staleTime: 0,
-    });
+  return () => queryClient.query({ ...getSiteQueryOptions(siteId), staleTime: 0 });
 }
 
 export function useDeleteSiteMutation(siteId: number) {
