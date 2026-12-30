@@ -1,5 +1,5 @@
 import { parseDomainLines } from './domain-name';
-import { parseIpLines } from './ip-address';
+import { parseIpLines } from '@/shared/lib/ip-address';
 import type { RateLimit, RuleType, Site, SiteInput, SiteRuleInput } from './site';
 
 /** 表单里的一条规则。两种类型的字段都在,提交时只取当前类型用得到的 */

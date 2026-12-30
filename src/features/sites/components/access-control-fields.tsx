@@ -1,7 +1,7 @@
 import { Alert, Col, Form, Input, Row, Typography } from 'antd';
 import { useTranslation } from 'react-i18next';
 
-import { parseIpLines } from '../model/ip-address';
+import { parseIpLines } from '@/shared/lib/ip-address';
 import { MAX_IP_ENTRIES } from '../model/site';
 import styles from './site-form.module.css';
 
