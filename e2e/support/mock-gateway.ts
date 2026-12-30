@@ -1,5 +1,13 @@
 import type { Page, Route } from '@playwright/test';
 
+import { PLUGIN_CATALOG } from '../../src/test/plugin-catalog';
+import {
+  MockPlugins,
+  type MockPluginRequest,
+  type MockPluginRule,
+  type MockTarget,
+} from './mock-plugins';
+
 /**
  * 端到端测试用的假网关:在浏览器里拦截 /api/v1/ 的请求,用内存里的数据回答。
  * 返回格式、错误码和权限与 manager 一致,只实现测试用得到的部分。
@@ -20,17 +28,12 @@ export const KEYS: Record<string, MockUser> = {
   gwk_alice_e2e_key: ALICE,
 };
 
-interface MockRule {
-  ruleId: number;
-  path: string;
-  type: 'PROXY' | 'STATIC';
+interface MockRule extends MockPluginRule {
   upstream?: string;
   websocket?: boolean;
-  requireKey?: boolean;
   readTimeout?: number;
   spaFallback?: boolean;
   stripPrefix?: boolean;
-  rateLimit?: { second?: number; minute?: number; hour?: number };
 }
 
 interface MockSite {
@@ -39,8 +42,6 @@ interface MockSite {
   owner: string;
   domains: string[];
   forceHttps: boolean;
-  ipAllow: string[];
-  ipDeny: string[];
   rules: MockRule[];
   currentRelease: number | null;
   externalRef: string | null;
@@ -71,6 +72,7 @@ export interface MockGatewayState {
   /** 收到的请求,用来检查有没有发请求、密钥有没有出现在地址里 */
   requests: { method: string; url: string; authorization: string | null }[];
   sites: MockSite[];
+  plugins: MockPlugins;
   certificates: Map<number, MockCertificate[]>;
   releases: Map<number, MockRelease[]>;
   keys: Map<number, { id: number; name: string; prefix: string; createdAt: string }[]>;
@@ -152,8 +154,6 @@ function createState(): MockGatewayState {
       owner: 'admin',
       domains: portal,
       forceHttps: true,
-      ipAllow: [],
-      ipDeny: ['198.51.100.0/24'],
       rules: [
         { ruleId: 1, path: '/', type: 'STATIC', spaFallback: true, stripPrefix: true },
         {
@@ -162,8 +162,6 @@ function createState(): MockGatewayState {
           type: 'PROXY',
           upstream: 'order-api',
           websocket: false,
-          requireKey: true,
-          rateLimit: { second: 10, minute: 300 },
         },
       ],
       currentRelease: 7,
@@ -177,8 +175,6 @@ function createState(): MockGatewayState {
       owner: 'admin',
       domains: ['www.example.com', 'example.com'],
       forceHttps: true,
-      ipAllow: [],
-      ipDeny: [],
       rules: [{ ruleId: 3, path: '/', type: 'STATIC', spaFallback: false, stripPrefix: true }],
       currentRelease: null,
       externalRef: 'mkt-web',
@@ -191,8 +187,6 @@ function createState(): MockGatewayState {
       owner: 'alice',
       domains: ['api.example.com', TAKEN_DOMAIN],
       forceHttps: true,
-      ipAllow: ['203.0.113.0/24'],
-      ipDeny: [],
       rules: [
         {
           ruleId: 4,
@@ -200,7 +194,6 @@ function createState(): MockGatewayState {
           type: 'PROXY',
           upstream: 'order-api',
           websocket: false,
-          requireKey: false,
         },
       ],
       currentRelease: null,
@@ -209,6 +202,25 @@ function createState(): MockGatewayState {
       updatedAt: '2026-12-18T05:58:00Z',
     },
   ];
+  const [portals, , orders] = sites;
+  const plugins = new MockPlugins();
+  const override = (config: Record<string, unknown>): MockPluginRequest => ({
+    mode: 'OVERRIDE',
+    config,
+  });
+  plugins.save(
+    { level: 'SITE', siteId: 1 },
+    'ip-restriction',
+    override({ deny: ['198.51.100.0/24'] }),
+  );
+  const apiRule: MockTarget = { level: 'RULE', siteId: 1, rule: portals!.rules[1]! };
+  plugins.save(apiRule, 'key-auth', override({}));
+  plugins.save(apiRule, 'rate-limiting', override({ second: 10, minute: 300 }));
+  plugins.save(
+    { level: 'SITE', siteId: orders!.id },
+    'ip-restriction',
+    override({ allow: ['203.0.113.0/24'] }),
+  );
   const certificates = new Map<number, MockCertificate[]>();
   certificates.set(
     1,
@@ -308,6 +320,7 @@ function createState(): MockGatewayState {
     isKeyRevoked: false,
     requests: [],
     sites,
+    plugins,
     certificates,
     releases,
     keys,
@@ -432,7 +445,111 @@ function siteCertificates(state: MockGatewayState, sites: MockSite[]) {
   });
 }
 
-type MockRuleInput = Omit<MockRule, 'ruleId'> & { ruleId?: number };
+interface MockRuleInput extends Omit<MockRule, 'ruleId'> {
+  ruleId?: number;
+  requireKey?: boolean;
+  rateLimit?: Record<string, number>;
+  initialPlugins?: Record<string, MockPluginRequest>;
+}
+
+interface MockSiteInput {
+  name: string;
+  domains: string[];
+  forceHttps?: boolean;
+  ipAllow?: string[];
+  ipDeny?: string[];
+  preservePlugins?: boolean;
+  initialPlugins?: Record<string, MockPluginRequest>;
+  owner?: string;
+  externalRef?: string;
+  rules: MockRuleInput[];
+}
+
+/** 旧的访问控制字段只反映这一层的覆盖,继承来的和禁用的都显示为空 */
+function toSiteResponse(state: MockGatewayState, site: MockSite) {
+  const readConfig = (target: MockTarget, name: string) => state.plugins.find(target, name)?.config;
+  const ip = readConfig({ level: 'SITE', siteId: site.id }, 'ip-restriction');
+  return {
+    ...site,
+    ipAllow: ip?.allow ?? [],
+    ipDeny: ip?.deny ?? [],
+    rules: site.rules.map((rule) => {
+      const target: MockTarget = { level: 'RULE', siteId: site.id, rule };
+      const rateLimit = readConfig(target, 'rate-limiting');
+      return {
+        ...rule,
+        ...(rule.type === 'PROXY'
+          ? { requireKey: readConfig(target, 'key-auth') !== undefined }
+          : {}),
+        ...(rateLimit ? { rateLimit } : {}),
+      };
+    }),
+  };
+}
+
+/** 只保存规则自己的字段。旧的访问控制字段和初始插件另外保存 */
+function toStoredRule(input: MockRuleInput, ruleId: number): MockRule {
+  return {
+    ruleId,
+    path: input.path,
+    type: input.type,
+    upstream: input.upstream,
+    websocket: input.websocket,
+    readTimeout: input.readTimeout,
+    spaFallback: input.spaFallback,
+    stripPrefix: input.stripPrefix,
+  };
+}
+
+function usesLegacyFields(input: MockSiteInput): boolean {
+  return (
+    input.ipAllow !== undefined ||
+    input.ipDeny !== undefined ||
+    input.rules.some((rule) => rule.requireKey !== undefined || rule.rateLimit !== undefined)
+  );
+}
+
+function usesInitialPlugins(input: MockSiteInput): boolean {
+  const hasPlugins = (item?: Record<string, unknown>) => Object.keys(item ?? {}).length > 0;
+  return (
+    hasPlugins(input.initialPlugins) || input.rules.some((rule) => hasPlugins(rule.initialPlugins))
+  );
+}
+
+/** 旧字段有值时保存为覆盖,没有值时恢复继承,已有的禁用不变 */
+function saveLegacyFields(state: MockGatewayState, site: MockSite, input: MockSiteInput) {
+  const replace = (target: MockTarget, name: string, config: Record<string, unknown> | null) => {
+    if (config) {
+      state.plugins.save(target, name, { mode: 'OVERRIDE', config });
+    } else if (state.plugins.find(target, name)?.mode === 'OVERRIDE') {
+      state.plugins.save(target, name, { mode: 'INHERIT' });
+    }
+  };
+  const lists = {
+    ...(input.ipAllow?.length ? { allow: input.ipAllow } : {}),
+    ...(input.ipDeny?.length ? { deny: input.ipDeny } : {}),
+  };
+  replace(
+    { level: 'SITE', siteId: site.id },
+    'ip-restriction',
+    Object.keys(lists).length > 0 ? lists : null,
+  );
+  site.rules.forEach((rule, index) => {
+    const target: MockTarget = { level: 'RULE', siteId: site.id, rule };
+    replace(target, 'key-auth', input.rules[index]?.requireKey ? {} : null);
+    replace(target, 'rate-limiting', input.rules[index]?.rateLimit ?? null);
+  });
+}
+
+function saveInitialPlugins(
+  state: MockGatewayState,
+  target: MockTarget,
+  initial: Record<string, MockPluginRequest> | undefined,
+) {
+  for (const [name, request] of Object.entries(initial ?? {})) {
+    state.plugins.save(target, name, request);
+  }
+}
 
 /**
  * 提交的规则对应原有的规则,与 manager 的 RuleMatches 相同:先按编号,再按完全相同的路径,都没有的是新规则。
@@ -455,14 +572,14 @@ function matchRules(
   let nextRuleId = Math.max(0, ...state.sites.flatMap((s) => s.rules.map((r) => r.ruleId))) + 1;
   const rules = inputs.map((input): MockRule => {
     if (input.ruleId !== undefined) {
-      return { ...input, ruleId: input.ruleId };
+      return toStoredRule(input, input.ruleId);
     }
     const samePath = existing.find((rule) => !used.has(rule.ruleId) && rule.path === input.path);
     if (samePath) {
       used.add(samePath.ruleId);
-      return { ...input, ruleId: samePath.ruleId };
+      return toStoredRule(input, samePath.ruleId);
     }
-    return { ...input, ruleId: nextRuleId++ };
+    return toStoredRule(input, nextRuleId++);
   });
   return { rules };
 }
@@ -686,17 +803,13 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     return respond(route, state.auditLogs.filter((log) => log.id < before).slice(0, limit));
   }
   if (path === '/sites' && method === 'GET') {
-    return respond(route, visibleSites());
+    return respond(
+      route,
+      visibleSites().map((site) => toSiteResponse(state, site)),
+    );
   }
   if (path === '/sites' && method === 'POST') {
-    const input = body() as Omit<
-      MockSite,
-      'id' | 'createdAt' | 'updatedAt' | 'currentRelease' | 'owner' | 'externalRef' | 'rules'
-    > & {
-      rules: MockRuleInput[];
-      owner?: string;
-      externalRef?: string;
-    };
+    const input = body() as unknown as MockSiteInput;
     const taken = input.domains.filter((domain) =>
       state.sites.some((site) => site.domains.includes(domain)),
     );
@@ -704,13 +817,15 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
       return failure(route, 409, 'DOMAIN_CONFLICT', { domains: taken });
     }
     const matched = matchRules(state, [], input.rules);
-    if ('unknownRuleId' in matched) {
+    if ('unknownRuleId' in matched || (usesLegacyFields(input) && usesInitialPlugins(input))) {
       return failure(route, 422, 'VALIDATION_FAILED');
     }
     const site: MockSite = {
-      ...input,
-      rules: matched.rules,
       id: Math.max(...state.sites.map((item) => item.id)) + 1,
+      name: input.name,
+      domains: input.domains,
+      forceHttps: input.forceHttps ?? true,
+      rules: matched.rules,
       owner: input.owner ?? user.name,
       externalRef: input.externalRef ?? null,
       currentRelease: null,
@@ -719,7 +834,19 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     };
     state.sites.push(site);
     state.certificates.set(site.id, []);
-    return respond(route, site, 201);
+    if (usesInitialPlugins(input)) {
+      saveInitialPlugins(state, { level: 'SITE', siteId: site.id }, input.initialPlugins);
+      site.rules.forEach((rule, index) => {
+        saveInitialPlugins(
+          state,
+          { level: 'RULE', siteId: site.id, rule },
+          input.rules[index]?.initialPlugins,
+        );
+      });
+    } else {
+      saveLegacyFields(state, site, input);
+    }
+    return respond(route, toSiteResponse(state, site), 201);
   }
   if ((match = /^\/sites\/(\d+)$/.exec(path))) {
     const site = findSite(match[1]);
@@ -727,21 +854,93 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
       return failure(route, 404, 'SITE_NOT_FOUND');
     }
     if (method === 'GET') {
-      return respond(route, site);
+      return respond(route, toSiteResponse(state, site));
     }
     if (method === 'PUT') {
-      const input = body() as { rules: MockRuleInput[] };
+      const input = body() as unknown as MockSiteInput;
+      const isPreserving = input.preservePlugins === true;
+      if (
+        (usesLegacyFields(input) && (isPreserving || usesInitialPlugins(input))) ||
+        (usesInitialPlugins(input) && !isPreserving)
+      ) {
+        return failure(route, 422, 'VALIDATION_FAILED');
+      }
       const matched = matchRules(state, site.rules, input.rules);
       if ('unknownRuleId' in matched) {
         return failure(route, 422, 'VALIDATION_FAILED', { ruleId: matched.unknownRuleId });
       }
-      Object.assign(site, input, { rules: matched.rules, updatedAt: NOW });
-      return respond(route, site);
+      const previous = site.rules;
+      const isNew = (rule: MockRule) => !previous.some((item) => item.ruleId === rule.ruleId);
+      const removed = previous.filter(
+        (rule) => !matched.rules.some((item) => item.ruleId === rule.ruleId),
+      );
+      const lost = removed.filter((rule) => state.plugins.hasRuleSettings(rule.ruleId));
+      const unspecified = matched.rules.filter(
+        (rule, index) => isNew(rule) && input.rules[index]?.initialPlugins === undefined,
+      );
+      if (isPreserving && lost.length > 0 && unspecified.length > 0) {
+        return failure(route, 409, 'CONFLICT', {
+          removedRuleIds: lost.map((rule) => rule.ruleId),
+          newPaths: unspecified.map((rule) => rule.path),
+        });
+      }
+      const blocked = matched.rules.find(
+        (rule) =>
+          isPreserving &&
+          rule.type === 'STATIC' &&
+          state.plugins.find({ level: 'RULE', siteId: site.id, rule }, 'key-auth') !== undefined,
+      );
+      if (blocked) {
+        return failure(route, 409, 'CONFLICT', { ruleId: blocked.ruleId, plugin: 'key-auth' });
+      }
+      removed.forEach((rule) => {
+        state.plugins.removeRule(rule.ruleId);
+      });
+      Object.assign(site, {
+        name: input.name,
+        domains: input.domains,
+        forceHttps: input.forceHttps ?? true,
+        owner: input.owner ?? site.owner,
+        externalRef: input.externalRef ?? site.externalRef,
+        rules: matched.rules,
+        updatedAt: NOW,
+      });
+      if (isPreserving) {
+        matched.rules.forEach((rule, index) => {
+          if (isNew(rule)) {
+            saveInitialPlugins(
+              state,
+              { level: 'RULE', siteId: site.id, rule },
+              input.rules[index]?.initialPlugins,
+            );
+          }
+        });
+      } else {
+        saveLegacyFields(state, site, input);
+      }
+      return respond(route, toSiteResponse(state, site));
     }
     if (method === 'DELETE') {
       state.sites = state.sites.filter((item) => item.id !== site.id);
       return respond(route, null, 204);
     }
+  }
+  if (path === '/plugins' && method === 'GET') {
+    return respond(
+      route,
+      PLUGIN_CATALOG.map((definition) => ({
+        ...definition,
+        scopes: definition.scopes.filter((scope) => isAdmin || scope !== 'GLOBAL'),
+      })),
+    );
+  }
+  if (
+    (match =
+      /^\/(?:global|sites\/(\d+)(?:\/rules\/(\d+))?)\/plugins(?:\/([a-z-]+)(\/preview)?)?$/.exec(
+        path,
+      ))
+  ) {
+    return handlePlugins(route, state, isAdmin, visibleSites(), match);
   }
   if ((match = /^\/sites\/(\d+)\/domains$/.exec(path)) && method === 'POST') {
     const site = findSite(match[1]);
@@ -855,6 +1054,58 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     return respond(route, { id: key.id, name, key: 'gsk_e2eNewAccessKey0123456789' }, 201);
   }
   return failure(route, 404, 'NOT_FOUND');
+}
+
+/** 三层的插件设置。match 依次是站点编号、规则编号、插件名、是否预览 */
+function handlePlugins(
+  route: Route,
+  state: MockGatewayState,
+  isAdmin: boolean,
+  visibleSites: MockSite[],
+  [, siteId, ruleId, name, preview]: RegExpExecArray,
+) {
+  const method = route.request().method();
+  const site = visibleSites.find((item) => String(item.id) === siteId);
+  const rule = site?.rules.find((item) => String(item.ruleId) === ruleId);
+  if (siteId === undefined && !isAdmin) {
+    return failure(route, 403, 'FORBIDDEN');
+  }
+  if (siteId !== undefined && !site) {
+    return failure(route, 404, 'SITE_NOT_FOUND');
+  }
+  if (ruleId !== undefined && !rule) {
+    return failure(route, 404, 'NOT_FOUND');
+  }
+  const target: MockTarget = !site
+    ? { level: 'GLOBAL' }
+    : rule
+      ? { level: 'RULE', siteId: site.id, rule }
+      : { level: 'SITE', siteId: site.id };
+  if (name === undefined) {
+    return respond(route, state.plugins.list(target));
+  }
+  if (name === 'effective' && site && rule) {
+    return respond(route, state.plugins.effective(site, rule, isAdmin));
+  }
+  if (method === 'DELETE') {
+    state.plugins.save(target, name, { mode: 'INHERIT' });
+    return respond(route, null, 204);
+  }
+  const request = route.request().postDataJSON() as MockPluginRequest;
+  if (!MockPlugins.isValid(target, name, request)) {
+    return failure(route, 422, 'VALIDATION_FAILED', { plugin: name });
+  }
+  if (preview !== undefined) {
+    return respond(route, state.plugins.preview(state.sites, target, name, request, isAdmin));
+  }
+  if (request.mode === 'INHERIT') {
+    return failure(route, 422, 'VALIDATION_FAILED', { plugin: name, field: 'mode' });
+  }
+  state.plugins.save(target, name, request);
+  return respond(
+    route,
+    state.plugins.list(target).find((setting) => setting.name === name),
+  );
 }
 
 function createApiKey(

@@ -14,7 +14,8 @@ export const ROUTE_PATHS = {
   plugins: '/plugins',
 } as const;
 
-export type SiteSection = 'overview' | 'domains' | 'rules' | 'releases' | 'keys' | 'settings';
+export type SiteSection =
+  'overview' | 'domains' | 'rules' | 'plugins' | 'releases' | 'keys' | 'settings';
 
 export function buildSitePath(siteId: number | string, section: SiteSection = 'overview'): string {
   const base = `/sites/${encodeURIComponent(String(siteId))}`;

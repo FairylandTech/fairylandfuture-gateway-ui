@@ -163,6 +163,7 @@
       "overview": "概览",
       "domains": "域名与证书",
       "rules": "规则与访问控制",
+      "plugins": "插件",
       "releases": "发布版本",
       "keys": "访问密钥",
       "settings": "设置"

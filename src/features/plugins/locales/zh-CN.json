@@ -21,5 +21,244 @@
       "title": "禁用",
       "description": "只对这个站点或这条规则关闭这个插件。"
     }
+  },
+  "catalog": {
+    "ipRestriction": {
+      "title": "IP 黑白名单",
+      "description": "只让名单里的 IP 访问,或者拒绝名单里的 IP。",
+      "note": "网关判断的是直接连接它的 IP。前面有 CDN 或其他代理时不要使用:网关看到的是代理的 IP,不是访客的。同时在两个名单里的 IP 不能访问。"
+    },
+    "keyAuth": {
+      "title": "访问密钥",
+      "description": "调用方必须用请求头 X-API-Key 带上本站点的访问密钥。",
+      "note": "域名的证书签发之前也接受 HTTP,密钥会以明文传输。请等证书有效后再使用。"
+    },
+    "rateLimiting": {
+      "title": "限流",
+      "description": "限制每个访客或每个访问密钥的请求次数。",
+      "note": "每条规则单独计数。需要访问密钥的规则按密钥计数,其他规则按访客 IP 计数,所以网关前面有 CDN 时不要依赖它。"
+    },
+    "cors": {
+      "title": "跨域访问(CORS)",
+      "description": "允许其他来源的网页调用这个站点。",
+      "note": "预检请求由网关直接应答,不检查访问密钥和 IP 名单。之后的实际请求仍然会检查。"
+    },
+    "requestSize": {
+      "title": "请求大小限制",
+      "description": "拒绝请求体过大的请求。",
+      "note": "超过时返回 413。不影响管理 API 上传发布版本。"
+    }
+  },
+  "fields": {
+    "ipRestriction": {
+      "allow": {
+        "label": "白名单",
+        "help": "填写 IP 或网段,一行一个。"
+      },
+      "deny": {
+        "label": "黑名单",
+        "help": "填写 IP 或网段,一行一个。它们会追加到上级的黑名单,不会代替上级的。"
+      }
+    },
+    "rateLimiting": {
+      "second": {
+        "label": "每秒",
+        "help": "一秒内最多的请求数。"
+      },
+      "minute": {
+        "label": "每分钟",
+        "help": "不能小于较短时间的次数。"
+      },
+      "hour": {
+        "label": "每小时",
+        "help": "不能小于较短时间的次数。"
+      }
+    },
+    "cors": {
+      "origins": {
+        "label": "允许的来源",
+        "help": "完整的来源,例如 https://app.example.com,一行一个,不支持通配。允许全部来源时只填写一个 *。"
+      },
+      "methods": {
+        "label": "允许的方法",
+        "help": "不填写时允许全部方法。"
+      },
+      "headers": {
+        "label": "允许的请求头",
+        "help": "一行一个。不填写时允许预检请求列出的全部请求头。"
+      },
+      "exposedHeaders": {
+        "label": "网页可以读取的响应头",
+        "help": "一行一个。"
+      },
+      "credentials": {
+        "label": "允许带上凭据",
+        "help": "cookie 等凭据。来源是 * 时不能使用。"
+      },
+      "maxAge": {
+        "label": "预检结果的缓存时间",
+        "help": "浏览器可以缓存多少秒,0 到 86400。"
+      }
+    },
+    "requestSize": {
+      "allowedPayloadSize": {
+        "label": "请求体的上限",
+        "help": "最大 1024 MB。需要更大时不要启用。"
+      },
+      "sizeUnit": {
+        "label": "单位",
+        "help": "1 MB 是 1024 KB。"
+      }
+    }
+  },
+  "options": {
+    "megabytes": "MB",
+    "kilobytes": "KB",
+    "bytes": "字节"
+  },
+  "allowMode": {
+    "label": "白名单",
+    "inherit": "继承",
+    "inheritHelp": "沿用上级的白名单。",
+    "clear": "清空",
+    "clearHelp": "不使用上级的白名单。除了黑名单里的,所有 IP 都可以访问。",
+    "list": "指定名单",
+    "listHelp": "只有下面的 IP 可以访问。"
+  },
+  "problems": {
+    "required": "必须填写。",
+    "integer": "请填写整数。",
+    "range": "请填写 {{min, number}} 到 {{max, number}} 的整数。",
+    "tooMany": "最多 {{max, number}} 行。",
+    "invalidLines": "请修正或删除格式不正确的行。",
+    "limitRequired": "至少填写一个限流值。",
+    "limitOrder": "较长时间的次数不能小于较短时间的次数。",
+    "ipRequired": "请至少填写一个要拒绝的 IP,或者把白名单改为“继承”以外的选择。",
+    "allowRequired": "请至少填写一个 IP。要让所有人访问,请选择“清空”。",
+    "denyRequired": "请至少填写一个要拒绝的 IP。",
+    "anyOriginAlone": "* 已经允许全部来源,请删除其他行。",
+    "anyOriginWithCredentials": "允许全部来源时,浏览器不接受凭据。请列出具体的来源,不要用 *。",
+    "tooLarge": "最大 {{max, number}},也就是 1 GB。"
+  },
+  "lines": {
+    "count": "{{count, number}} / {{max, number}}",
+    "countOnly_other": "{{count, number}} 行",
+    "invalid_other": "{{count, number}} 行格式不正确:{{lines}}"
+  },
+  "summary": {
+    "second": "每秒 {{count, number}} 次",
+    "minute": "每分钟 {{count, number}} 次",
+    "hour": "每小时 {{count, number}} 次",
+    "keyRequired": "需要访问密钥",
+    "allowCleared": "清空白名单",
+    "allow": "白名单",
+    "deny": "黑名单",
+    "origins": "来源",
+    "methods": "方法",
+    "headers": "请求头",
+    "exposedHeaders": "可以读取的响应头",
+    "credentials": "允许凭据",
+    "maxAge": "预检结果缓存 {{count, number}} 秒",
+    "megabytes": "最大 {{count, number}} MB",
+    "kilobytes": "最大 {{count, number}} KB",
+    "bytes": "最大 {{count, number}} 字节",
+    "more_other": "等,另有 {{count, number}} 项",
+    "copyAll": "复制全部"
+  },
+  "source": {
+    "NONE": "各层都没有设置",
+    "GLOBAL": "全局",
+    "SITE": "站点",
+    "RULE": "本规则",
+    "allow": "白名单:{{source}}",
+    "deny": "黑名单:{{sources}}",
+    "globalDeny_other": "包括 {{count, number}} 条全局黑名单",
+    "globalDenyHidden_other": "另有 {{count, number}} 条全局黑名单生效,地址只对管理员显示"
+  },
+  "rateLimitBy": {
+    "KEY": "按访问密钥计数",
+    "IP": "按访客 IP 计数"
+  },
+  "columns": {
+    "plugin": "插件",
+    "siteSetting": "本站点的设置",
+    "ruleSetting": "本规则的设置",
+    "effective": "最终结果",
+    "source": "来源",
+    "actions": "操作"
+  },
+  "site": {
+    "cardTitle": "整个站点",
+    "cardDescription": "作用于这个站点的全部规则。规则有自己的设置时以规则为准。",
+    "inheritsGlobal": "使用全局的设置:",
+    "inheritsNothing": "全局也没有设置,不启用。",
+    "inheritsUnknown": "使用全局的设置。展开下面的规则可以看到最终结果。",
+    "rulesTitle": "规则",
+    "rulesDescription": "展开一条规则,可以看到最终生效的结果,以及每项设置来自哪一层。",
+    "notApplicable": "访问密钥只用于转发规则,静态文件规则不会列出它。",
+    "errorTitle": "插件加载失败",
+    "notSet": "没有设置,不启用。"
+  },
+  "state": {
+    "overriddenByEnforced": "现在不起作用:管理员强制使用全局的设置。解除强制后恢复。",
+    "globalDenyEnforced": "全局黑名单仍然有效:管理员设置了强制。"
+  },
+  "actions": {
+    "set": "设置",
+    "edit": "修改",
+    "disable": "禁用",
+    "inherit": "恢复继承",
+    "label": "{{action}}:{{plugin}}"
+  },
+  "editor": {
+    "title": "{{plugin}} · {{target}}",
+    "wholeSite": "整个站点",
+    "current": "现在的最终结果",
+    "ownHelp": "这里填写的内容会代替上级的设置,不会与它合并。",
+    "ipOwnHelp": "两个名单分别计算:白名单代替上级的,黑名单追加到上级的后面。",
+    "noFields": "没有需要填写的内容。保存后就需要访问密钥。",
+    "noKeysTitle": "这个站点还没有访问密钥",
+    "noKeysDescription": "保存后,这些规则的全部请求都会返回 401,直到创建密钥。",
+    "openKeys": "访问密钥",
+    "save": "保存",
+    "cancel": "取消",
+    "saved": "已保存{{plugin}}",
+    "saveFailed": "无法保存{{plugin}}",
+    "optional": "(可选)"
+  },
+  "preview": {
+    "disableTitle": "在“{{target}}”上禁用{{plugin}}?",
+    "inheritTitle": "让“{{target}}”的{{plugin}}恢复继承?",
+    "disableSite": "这个站点不再使用全局的设置。规则自己的设置不受影响。",
+    "disableRule": "这条规则不再使用站点和全局的设置。",
+    "inheritSite": "删除这个站点的设置,改为使用全局的。全局没有设置时不启用。",
+    "inheritRule": "删除这条规则的设置,改为使用站点的;站点没有设置时使用全局的。",
+    "loading": "正在计算会有哪些变化…",
+    "failed": "无法计算会有哪些变化",
+    "retry": "重试",
+    "none": "对访客没有变化。",
+    "affected_other": "有 {{count, number}} 条规则会变化。",
+    "relaxed_other": "{{count, number}} 条规则的限制会放宽",
+    "review_other": "请自己核对 {{count, number}} 条规则",
+    "reviewDescription": "名单里的地址同时有增加和删除,网关无法判断会不会让更多访客通过。",
+    "relaxedDescription": "现在被拒绝的访客可能可以通过。",
+    "truncated_other": "只列出了前 {{count, number}} 条。上面的数量包括全部规则。",
+    "columns": {
+      "rule": "规则",
+      "before": "现在",
+      "after": "之后"
+    },
+    "countedBy": "限流:{{value}}",
+    "notCounted": "不再计数",
+    "httpRejected": "用 HTTP 访问会返回 426,不再跳转到 HTTPS。",
+    "httpRedirected": "用 HTTP 访问会跳转到 HTTPS。",
+    "confirmDisable": "禁用",
+    "confirmInherit": "恢复继承",
+    "cancel": "取消",
+    "disabled": "已禁用{{plugin}}",
+    "inherited": "{{plugin}}已恢复继承",
+    "applyFailed": "无法修改",
+    "note": "按已经保存的设置计算,确认时网关会重新检查。",
+    "configLost": "现在填写的内容不会保留。"
   }
 }

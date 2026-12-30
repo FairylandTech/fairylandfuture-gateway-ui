@@ -1,0 +1,56 @@
+.mono,
+textarea.mono {
+  font-family: var(--ant-font-family-code);
+}
+
+.summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.alert {
+  margin-bottom: var(--ant-margin);
+}
+
+.number {
+  width: 100%;
+}
+
+.current {
+  margin-bottom: var(--ant-margin);
+  padding: var(--ant-padding-sm) var(--ant-padding);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-fill-alter);
+}
+
+.optional {
+  margin-inline-start: var(--ant-margin-xxs);
+  font-weight: normal;
+}
+
+.rules {
+  background: var(--ant-color-bg-container);
+}
+
+/* 折叠面板默认用控件的边框色,太深。与卡片一致 */
+.rules.rules,
+.rules.rules > div,
+.rules.rules > div > div {
+  border-color: var(--ant-color-border-secondary);
+}
+
+.cardTable {
+  border-radius: 0 0 var(--ant-border-radius-lg) var(--ant-border-radius-lg);
+  overflow: hidden;
+}
+
+.loading {
+  padding: var(--ant-padding-lg);
+}
+
+.sectionTitle.sectionTitle {
+  margin: 0;
+  font-size: var(--ant-font-size-lg);
+}

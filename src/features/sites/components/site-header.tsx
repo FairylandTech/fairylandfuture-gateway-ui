@@ -31,7 +31,15 @@ import { MonoText } from '@/shared/ui/mono-text';
 import type { Site } from '../model/site';
 import styles from './site-header.module.css';
 
-const SECTIONS: SiteSection[] = ['overview', 'domains', 'rules', 'releases', 'keys', 'settings'];
+const SECTIONS: SiteSection[] = [
+  'overview',
+  'domains',
+  'rules',
+  'plugins',
+  'releases',
+  'keys',
+  'settings',
+];
 
 function getActiveSection(pathname: string, siteId: number): SiteSection {
   const path = stripLanguagePrefix(pathname);

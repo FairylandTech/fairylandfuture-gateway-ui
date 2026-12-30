@@ -68,6 +68,11 @@ const siteRoutes: RouteObject[] = [
     lazyPage(() => import('@/pages/site-rules-page'), 'SiteRulesPage'),
   ),
   sitePage(
+    'plugins',
+    'sitePlugins',
+    lazyPage(() => import('@/pages/site-plugins-page'), 'SitePluginsPage'),
+  ),
+  sitePage(
     'releases',
     'siteReleases',
     lazyPage(() => import('@/pages/site-releases-page'), 'SiteReleasesPage'),
