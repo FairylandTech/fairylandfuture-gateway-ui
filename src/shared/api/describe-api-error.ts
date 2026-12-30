@@ -29,6 +29,7 @@ export const KNOWN_ERROR_CODES: readonly ErrorCode[] = [
   'PACKAGE_INVALID',
   'KONG_REJECTED',
   'KONG_UNAVAILABLE',
+  'CHANGE_QUEUE_TIMEOUT',
 ];
 
 /** 这些错误码的具体原因只在后端的 message 里,所以把原文附在说明后面 */
@@ -40,6 +41,9 @@ const CODES_WITH_SERVER_REASON: ReadonlySet<ErrorCode> = new Set([
 
 const PACKAGE_LIMITS = ['maxUploadBytes', 'maxExtractedBytes', 'maxFiles'] as const;
 type PackageLimit = (typeof PACKAGE_LIMITS)[number];
+
+/** 修改排队等待的上限。响应里没有时用后端固定的值 */
+const DEFAULT_QUEUE_WAIT_SECONDS = 30;
 
 /** 错误提示里最多列出的域名 */
 const MAX_LISTED_DOMAINS = 10;
@@ -125,6 +129,10 @@ function describeKnownCode(
       break;
     case 'UPSTREAM_NOT_FOUND':
       description.values.upstream = asText(details.upstream);
+      break;
+    case 'CHANGE_QUEUE_TIMEOUT':
+      description.values.maxWaitSeconds =
+        asNumber(details.maxWaitSeconds) ?? DEFAULT_QUEUE_WAIT_SECONDS;
       break;
     case 'RETRY_COOLDOWN':
       description.dateTimeValues.retryAt = asText(details.retryAt);

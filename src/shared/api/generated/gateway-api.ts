@@ -83,6 +83,81 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * 设置规则的插件
+         * @description 完整替换规则这一层的设置。插件必须适用于规则的类型,例如 key-auth 只用于 PROXY。
+         *     与原来的设置相同时不重新下发。
+         */
+        put: operations["putRule"];
+        post?: never;
+        /**
+         * 规则的插件恢复继承
+         * @description 删除规则这一层的设置。没有设置时直接返回 204,不重新下发。
+         */
+        delete: operations["deleteRule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sites/{siteId}/plugins/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * 设置站点的插件
+         * @description 完整替换站点这一层的设置。OVERRIDE 替换全局的配置,DISABLED 关闭并且不再继承全局。
+         *     站点的设置作用于全部适用的规则,规则可以再覆盖或禁用。与原来的设置相同时不重新下发。
+         */
+        put: operations["putSite"];
+        post?: never;
+        /**
+         * 站点的插件恢复继承
+         * @description 删除站点这一层的设置。没有设置时直接返回 204,不重新下发。
+         */
+        delete: operations["deleteSite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/global/plugins/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * 设置全局的插件
+         * @description **需要管理员权限。**完整替换全局的设置,只能是 OVERRIDE。enforced 为 true 时直接使用这份配置,即使下级原来更严格;
+         *     ip-restriction 只强制全局黑名单。提交前请先预览。与原来的设置相同时不重新下发。
+         */
+        put: operations["put"];
+        post?: never;
+        /**
+         * 取消全局的插件
+         * @description **需要管理员权限。**删除全局的默认值。没有设置时直接返回 204,不重新下发。
+         */
+        delete: operations["delete_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users": {
         parameters: {
             query?: never;
@@ -197,6 +272,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/{name}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 预览规则的插件变化
+         * @description 请求体与设置相同,另外可以传 {"mode":"INHERIT"} 模拟删除。不保存、不下发。
+         */
+        post: operations["previewRule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sites/{siteId}/releases": {
         parameters: {
             query?: never;
@@ -237,6 +332,26 @@ export interface paths {
          * @description 用于回滚,立即生效。
          */
         post: operations["activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sites/{siteId}/plugins/{name}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 预览站点的插件变化
+         * @description 请求体与设置相同,另外可以传 {"mode":"INHERIT"} 模拟删除。不保存、不下发。
+         */
+        post: operations["previewSite"];
         delete?: never;
         options?: never;
         head?: never;
@@ -353,6 +468,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/global/plugins/{name}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 预览全局的插件变化
+         * @description **需要管理员权限。**请求体与设置相同,另外可以传 {"mode":"INHERIT"} 模拟删除。不保存、不下发。
+         *     统计全部受影响的规则,特别是限制被放宽的。
+         */
+        post: operations["preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/api-keys": {
         parameters: {
             query?: never;
@@ -394,6 +530,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 规则的插件设置
+         * @description 只有规则这一层的显式设置,继承的不列出。最终结果见 effective。
+         */
+        get: operations["listRule"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/effective": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 规则最终生效的插件
+         * @description 按数据库里的设置计算的最终结果和来源,不代表 Kong 的实时状态,是否已同步见系统状态。
+         *     普通用户看不到全局黑名单的地址,只看到条数。
+         */
+        get: operations["effective"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sites/{siteId}/plugins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 站点的插件设置
+         * @description 只有站点这一层的显式设置,继承的不列出。
+         */
+        get: operations["listSite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sites/{siteId}/certificates": {
         parameters: {
             query?: never;
@@ -406,6 +603,69 @@ export interface paths {
          * @description 每个域名一条。一个域名签发失败,不影响其他域名。
          */
         get: operations["list_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 全局搜索
+         * @description 不区分大小写,按包含匹配,关键字里的 % 和 _ 按字面匹配。国际化域名按 punycode 匹配。
+         *     管理员搜索全部站点和用户;普通用户只搜索自己的站点,users 为 null。后端所有用户都能搜索。
+         *     每个类别最多返回 limit 个,hasMore 为 true 时还有更多,没有总数。
+         *     没有传 q 时返回 400;q 去掉首尾空格后为空,或超过 253 个字符时返回 422。
+         */
+        get: operations["search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plugins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 插件列表
+         * @description 当前用户可以使用的插件。scopes 只包括当前用户可以设置的层级。
+         */
+        get: operations["catalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plugins/{name}/schema": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 插件的表单定义
+         * @description 配置的字段、类型、取值范围和默认值。默认值只用于填写表单,不会自动启用插件。
+         */
+        get: operations["schema"];
         put?: never;
         post?: never;
         delete?: never;
@@ -452,6 +712,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/global/plugins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 全局的插件设置
+         * @description **需要管理员权限。**全局的默认值。没有设置的插件默认不启用。
+         */
+        get: operations["list_7"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/certificates": {
         parameters: {
             query?: never;
@@ -464,7 +744,7 @@ export interface paths {
          * @description 跨站点查询,每个域名一条,新绑定的域名在前。管理员得到全部站点的,普通用户得到自己站点的。
          *     不包含管理域名的证书,它在系统状态里。翻页时把上一页最后一条的 id 传给 before。
          */
-        get: operations["search"];
+        get: operations["search_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -484,7 +764,7 @@ export interface paths {
          * 操作日志
          * @description **需要管理员权限。**新的在前。记录所有修改操作,包括被拒绝的。
          */
-        get: operations["list_7"];
+        get: operations["list_8"];
         put?: never;
         post?: never;
         delete?: never;
@@ -507,7 +787,7 @@ export interface paths {
          * 删除访问密钥
          * @description 使用它的调用方立即无法访问。
          */
-        delete: operations["delete_3"];
+        delete: operations["delete_4"];
         options?: never;
         head?: never;
         patch?: never;
@@ -549,7 +829,7 @@ export interface paths {
          * 删除 API Key
          * @description 立即失效。管理员可以删除任何人的。
          */
-        delete: operations["delete_4"];
+        delete: operations["delete_5"];
         options?: never;
         head?: never;
         patch?: never;
@@ -584,7 +864,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -641,7 +921,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -657,6 +937,32 @@ export interface components {
             name?: string;
             /** @description 地址,格式为 主机:端口 */
             targets?: string[];
+        };
+        /**
+         * @example {
+         *       "mode": "OVERRIDE",
+         *       "config": {
+         *         "second": 50
+         *       }
+         *     }
+         */
+        PluginRequest: {
+            /**
+             * @description OVERRIDE 用 config 替换上级的配置;DISABLED 不启用,也不再向上查找,全局不能禁用。预览时可以传 INHERIT,模拟删除本层的设置
+             * @enum {string}
+             */
+            mode: "INHERIT" | "OVERRIDE" | "DISABLED";
+            /**
+             * @description 插件的配置,字段见 /api/v1/plugins/{name}/schema。只用于 OVERRIDE,不合并上级的字段。不认识的字段和显式的 null 会被拒绝
+             * @example {
+             *       "second": 50
+             *     }
+             */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** @description 是否强制下级使用这份配置,只有管理员可以在全局上设置。强制的 ip-restriction 只强制全局黑名单 */
+            enforced?: boolean;
         };
         RateLimitPayload: {
             /**
@@ -680,6 +986,12 @@ export interface components {
         };
         RuleRequest: {
             /**
+             * Format: int64
+             * @description 规则的编号,只用于修改站点。填写后保留这条规则的编号,可以同时修改 path、调整顺序。必须是本站点的规则,不能重复。不传时按 path 对应原有的规则,没有对应的作为新规则。新建站点时不能填写
+             * @example 12
+             */
+            ruleId?: number;
+            /**
              * @description 匹配的路径前缀,按完整的路径段匹配:/auth 匹配 /auth 和 /auth/login,不匹配 /authorize。PROXY 规则以 / 结尾时,只匹配它下面的路径。STATIC 规则写不写末尾的 / 结果相同,访问 /docs 时跳转到 /docs/
              * @example /api/
              */
@@ -700,9 +1012,9 @@ export interface components {
             spaFallback?: boolean;
             /** @description 查找文件前是否先去掉 path,只用于 STATIC。为 true 时,规则 /docs 下的 /docs/js/app.js 对应 zip 里的 js/app.js;为 false 时对应 docs/js/app.js。新规则不传时为 true,修改原有的规则时不传表示不变 */
             stripPrefix?: boolean;
-            /** @description 访问时是否必须用请求头 X-API-Key 带上站点的访问密钥,只用于 PROXY */
+            /** @description 旧字段:规则的访问密钥覆盖,访问时必须用请求头 X-API-Key 带上站点的访问密钥,只用于 PROXY。新的调用方请用插件 key-auth */
             requireKey?: boolean;
-            /** @description 限流,不传时不限制。requireKey 为 true 时按访问密钥计数,否则按访客 IP 计数 */
+            /** @description 旧字段:规则的限流覆盖,不传时恢复继承。需要访问密钥时按密钥计数,否则按访客 IP 计数。新的调用方请用插件 rate-limiting */
             rateLimit?: components["schemas"]["RateLimitPayload"];
             /**
              * Format: int32
@@ -710,6 +1022,10 @@ export interface components {
              * @example 360
              */
             readTimeout?: number;
+            /** @description 新规则上的插件,以插件名为键,值与插件接口的请求体相同。新建站点时可以使用;修改站点时要同时传 preservePlugins: true,并且只能用在对应后确定为新增的规则上。同一次修改会删除有插件的规则时,新增的规则必须填写,没有插件时填写 {},否则返回 409 */
+            initialPlugins?: {
+                [key: string]: components["schemas"]["PluginRequest"];
+            };
         };
         /**
          * @example {
@@ -718,20 +1034,30 @@ export interface components {
          *         "api.example.com"
          *       ],
          *       "forceHttps": true,
-         *       "ipAllow": [],
-         *       "ipDeny": [
-         *         "203.0.113.9"
-         *       ],
+         *       "initialPlugins": {
+         *         "ip-restriction": {
+         *           "mode": "OVERRIDE",
+         *           "config": {
+         *             "deny": [
+         *               "203.0.113.9"
+         *             ]
+         *           }
+         *         }
+         *       },
          *       "rules": [
          *         {
          *           "path": "/",
          *           "type": "PROXY",
          *           "upstream": "order-api",
          *           "websocket": false,
-         *           "requireKey": false,
-         *           "rateLimit": {
-         *             "second": 10,
-         *             "minute": 300
+         *           "initialPlugins": {
+         *             "rate-limiting": {
+         *               "mode": "OVERRIDE",
+         *               "config": {
+         *                 "second": 10,
+         *                 "minute": 300
+         *               }
+         *             }
          *           }
          *         }
          *       ]
@@ -756,19 +1082,25 @@ export interface components {
              */
             forceHttps?: boolean;
             /**
-             * @description IP 白名单,填写 IP 或网段。不为空时,只有名单里的 IP 可以访问
+             * @description 旧字段:站点的 IP 白名单覆盖,填写 IP 或网段。不为空时,只有名单里的 IP 可以访问。修改时不传或为空表示恢复继承。新的调用方请用插件 ip-restriction
              * @example [
              *       "203.0.113.0/24"
              *     ]
              */
             ipAllow?: string[];
             /**
-             * @description IP 黑名单,填写 IP 或网段。同时在白名单里时,仍然不能访问
+             * @description 旧字段:站点的 IP 黑名单覆盖,填写 IP 或网段。同时在白名单里时,仍然不能访问
              * @example [
              *       "203.0.113.9"
              *     ]
              */
             ipDeny?: string[];
+            /** @description 修改站点时保留站点和原有规则的插件设置,只为新增的规则保存 initialPlugins。新的管理页面修改站点时应传 true。为 true 时不能使用旧的访问控制字段 */
+            preservePlugins?: boolean;
+            /** @description 新建站点时站点上的插件,以插件名为键,值与插件接口的请求体相同,只接受 OVERRIDE 和 DISABLED。没有列出的插件继承全局。与站点一起保存、一起下发。修改站点时不能使用 */
+            initialPlugins?: {
+                [key: string]: components["schemas"]["PluginRequest"];
+            };
             /** @description 所有者的用户名,只有管理员可以指定其他人。新建时不传表示自己,修改时不传表示不变 */
             owner?: string;
             /**
@@ -776,7 +1108,7 @@ export interface components {
              * @example order-42
              */
             externalRef?: string;
-            /** @description 转发规则,路径不能重复 */
+            /** @description 转发规则,路径不能重复。修改站点时,带 ruleId 的规则按编号对应原有的规则,不带的按完全相同的 path 对应,没有对应上的原有规则会被删除 */
             rules: components["schemas"]["RuleRequest"][];
         };
         ResponseSiteResponse: {
@@ -795,13 +1127,18 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
             };
         };
         RuleResponse: {
+            /**
+             * Format: int64
+             * @description 规则的编号。修改路径、调整顺序时不变,修改站点时用它对应这条规则
+             */
+            ruleId?: number;
             /** @description 匹配的路径前缀 */
             path?: string;
             /**
@@ -815,9 +1152,9 @@ export interface components {
             websocket?: boolean;
             /** @description 找不到文件时是否返回 index.html,只用于 STATIC */
             spaFallback?: boolean;
-            /** @description 访问时是否需要访问密钥,只用于 PROXY */
+            /** @description 旧字段:规则这一层是否覆盖为需要访问密钥,只用于 PROXY。继承来的显示为 false */
             requireKey?: boolean;
-            /** @description 限流,没有设置时不返回 */
+            /** @description 旧字段:规则这一层的限流覆盖,没有覆盖时不返回 */
             rateLimit?: components["schemas"]["RateLimitPayload"];
             /**
              * Format: int32
@@ -841,9 +1178,9 @@ export interface components {
             domains?: string[];
             /** @description 有证书后是否把 HTTP 跳转到 HTTPS */
             forceHttps?: boolean;
-            /** @description IP 白名单,为空时不限制 */
+            /** @description 旧字段:站点这一层的 IP 白名单覆盖。继承来的和禁用的显示为空,最终结果见插件接口 */
             ipAllow?: string[];
-            /** @description IP 黑名单 */
+            /** @description 旧字段:站点这一层的 IP 黑名单覆盖。继承来的和禁用的显示为空 */
             ipDeny?: string[];
             /** @description 转发规则 */
             rules?: components["schemas"]["RuleResponse"][];
@@ -864,6 +1201,67 @@ export interface components {
              * @description 修改时间,只切换发布版本时不变
              */
             updatedAt?: string;
+        };
+        PluginConfigResponse: {
+            /** @description 插件名 */
+            name?: string;
+            /**
+             * @description 层级
+             * @enum {string}
+             */
+            scope?: "GLOBAL" | "SITE" | "RULE";
+            /**
+             * Format: int64
+             * @description 站点编号,全局时不返回
+             */
+            siteId?: number;
+            /**
+             * Format: int64
+             * @description 规则编号,只用于规则
+             */
+            ruleId?: number;
+            /**
+             * @description OVERRIDE 或 DISABLED
+             * @enum {string}
+             */
+            mode?: "INHERIT" | "OVERRIDE" | "DISABLED";
+            /** @description 是否强制下级使用,只有全局可能为 true */
+            enforced?: boolean;
+            /** @description 本层填写的配置,DISABLED 时不返回 */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** @description 是否被全局强制的设置覆盖、暂时不起作用。解除强制后恢复 */
+            overriddenByEnforced?: boolean;
+            /** @description 只用于 ip-restriction:全局黑名单是否强制。强制时,本层禁用也不能去掉全局黑名单 */
+            globalDenyEnforced?: boolean;
+            /**
+             * Format: date-time
+             * @description 修改时间
+             */
+            updatedAt?: string;
+        };
+        ResponsePluginConfigResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["PluginConfigResponse"];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
         };
         CreateUserRequest: {
             /**
@@ -922,7 +1320,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -965,11 +1363,154 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
             };
+        };
+        EffectivePluginResponse: {
+            /** @description 插件名 */
+            name?: string;
+            /**
+             * @description 规则自己的选择,没有设置时为 INHERIT
+             * @enum {string}
+             */
+            mode?: "INHERIT" | "OVERRIDE" | "DISABLED";
+            /** @description 最终是否启用 */
+            enabled?: boolean;
+            /**
+             * @description 生效的配置来自哪一层,各层都没有设置时为 NONE
+             * @enum {string}
+             */
+            source?: "NONE" | "GLOBAL" | "SITE" | "RULE";
+            /** @description 是否被全局强制 */
+            enforced?: boolean;
+            /** @description 生效的配置,没有启用时不返回。普通用户看到的 ip-restriction 不包括全局黑名单的地址 */
+            config?: {
+                [key: string]: unknown;
+            };
+            /** @description 只用于 ip-restriction:两个名单分别来自哪些层级 */
+            sources?: components["schemas"]["IpSources"];
+            /** @description 只用于 ip-restriction:全局黑名单强制时为 ["deny"],否则为空 */
+            enforcedFields?: string[];
+            /**
+             * Format: int32
+             * @description 只用于 ip-restriction:参与计算的全局黑名单条数
+             */
+            globalDenyCount?: number;
+        };
+        IpSources: {
+            /**
+             * @description 决定白名单的层级,包括显式清空或禁用所在的层级。没有设置时为 NONE
+             * @enum {string}
+             */
+            allow?: "NONE" | "GLOBAL" | "SITE" | "RULE";
+            /** @description 参与合并并且提供了地址的层级,按合并的顺序 */
+            deny?: ("NONE" | "GLOBAL" | "SITE" | "RULE")[];
+        };
+        PluginChangeResponse: {
+            /** @description 插件名 */
+            name?: string;
+            /**
+             * @description 对访客的影响:RELAXED 放宽,REVIEW 需要核对,TIGHTENED 收紧,CHANGED 其他变化
+             * @enum {string}
+             */
+            impact?: "RELAXED" | "REVIEW" | "TIGHTENED" | "CHANGED";
+            /** @description 变化前的生效结果 */
+            before?: components["schemas"]["EffectivePluginResponse"];
+            /** @description 变化后的生效结果 */
+            after?: components["schemas"]["EffectivePluginResponse"];
+        };
+        PluginPreviewResponse: {
+            /**
+             * Format: int32
+             * @description 生效结果有变化的站点数
+             */
+            affectedSiteCount?: number;
+            /**
+             * Format: int32
+             * @description 生效结果有变化的规则数
+             */
+            affectedRuleCount?: number;
+            /**
+             * Format: int32
+             * @description 限制被放宽的规则数,例如关闭鉴权、提高限额、移除黑名单地址、允许新的跨域来源
+             */
+            relaxedRuleCount?: number;
+            /**
+             * Format: int32
+             * @description 无法自动判断是否放宽、需要人工核对的规则数,例如替换了白名单里的网段
+             */
+            reviewRuleCount?: number;
+            /** @description changes 是否没有列全 */
+            truncated?: boolean;
+            /** @description 规则的变化,最多 20 条,放宽限制和需要核对的在前 */
+            changes?: components["schemas"]["RuleChangeResponse"][];
+        };
+        ResponsePluginPreviewResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["PluginPreviewResponse"];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        RuleChangeResponse: {
+            /**
+             * Format: int64
+             * @description 站点编号
+             */
+            siteId?: number;
+            /** @description 站点名称 */
+            siteName?: string;
+            /**
+             * Format: int64
+             * @description 规则编号
+             */
+            ruleId?: number;
+            /** @description 规则的路径 */
+            path?: string;
+            /** @description 是否有限制被放宽 */
+            relaxed?: boolean;
+            /** @description 是否需要人工核对 */
+            review?: boolean;
+            /** @description 生效结果有变化的插件 */
+            plugins?: components["schemas"]["PluginChangeResponse"][];
+            /**
+             * @description 变化前限流的计数方式,不限流时为 null
+             * @enum {string}
+             */
+            rateLimitByBefore?: "KEY" | "IP";
+            /**
+             * @description 变化后限流的计数方式,不限流时为 null
+             * @enum {string}
+             */
+            rateLimitByAfter?: "KEY" | "IP";
+            /**
+             * Format: int32
+             * @description 变化前用 HTTP 访问已有证书的域名得到的状态码,不强制 HTTPS 时为 null
+             */
+            httpRedirectStatusBefore?: number;
+            /**
+             * Format: int32
+             * @description 变化后用 HTTP 访问已有证书的域名得到的状态码,不强制 HTTPS 时为 null
+             */
+            httpRedirectStatusAfter?: number;
         };
         ReleaseResponse: {
             /**
@@ -1013,7 +1554,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1053,7 +1594,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1098,7 +1639,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1135,7 +1676,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1157,7 +1698,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1205,7 +1746,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1227,7 +1768,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1263,7 +1804,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1295,7 +1836,82 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        ResponseListPluginConfigResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["PluginConfigResponse"][];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        EffectivePluginsResponse: {
+            /**
+             * Format: int64
+             * @description 站点编号
+             */
+            siteId?: number;
+            /**
+             * Format: int64
+             * @description 规则编号
+             */
+            ruleId?: number;
+            /** @description 规则的路径 */
+            path?: string;
+            /**
+             * @description 规则的类型
+             * @enum {string}
+             */
+            type?: "PROXY" | "STATIC";
+            /** @description 适用于这条规则的全部插件 */
+            plugins?: components["schemas"]["EffectivePluginResponse"][];
+            /**
+             * @description 限流按什么计数:KEY 按访问密钥,IP 按访客 IP。不限流时为 null
+             * @enum {string}
+             */
+            rateLimitBy?: "KEY" | "IP";
+            /**
+             * Format: int32
+             * @description 域名有证书、强制 HTTPS 时,用 HTTP 访问得到的状态码:需要访问密钥时 426,否则 308。站点不强制 HTTPS 时为 null
+             */
+            httpRedirectStatus?: number;
+        };
+        ResponseEffectivePluginsResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["EffectivePluginsResponse"];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1317,7 +1933,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1339,7 +1955,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1360,6 +1976,185 @@ export interface components {
              * @description 创建时间
              */
             createdAt?: string;
+        };
+        ResponseSearchResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["SearchResponse"];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        SearchResponse: {
+            /** @description 站点。名称、外部标识或任意一个域名包含关键字即可,一个站点只出现一次 */
+            sites?: components["schemas"]["SiteHits"];
+            /** @description 后端。名称或任意一个地址包含关键字即可。所有用户都能搜索 */
+            upstreams?: components["schemas"]["UpstreamHits"];
+            /** @description 用户,按用户名匹配。只有管理员有这一类,普通用户为 null */
+            users?: components["schemas"]["UserHits"];
+        };
+        SiteHit: {
+            /**
+             * Format: int64
+             * @description 编号
+             */
+            id?: number;
+            /** @description 名称 */
+            name?: string;
+            /** @description 所有者的用户名 */
+            owner?: string;
+            /** @description 调用方自己的标识,没有设置时为 null */
+            externalRef?: string;
+            /**
+             * Format: int64
+             * @description 站点全部域名的数量
+             */
+            domainCount?: number;
+            /** @description 按绑定顺序第一个包含关键字的域名。只有名称或外部标识匹配时为 null */
+            matchedDomain?: string;
+            /**
+             * Format: int64
+             * @description 包含关键字的域名的数量。只有名称或外部标识匹配时为 0
+             */
+            matchedDomainCount?: number;
+        };
+        SiteHits: {
+            /** @description 找到的站点,最多 limit 个 */
+            items?: components["schemas"]["SiteHit"][];
+            /** @description 是否还有更多站点没有返回 */
+            hasMore?: boolean;
+        };
+        UpstreamHit: {
+            /**
+             * Format: int64
+             * @description 编号
+             */
+            id?: number;
+            /** @description 名称 */
+            name?: string;
+            /** @description 全部地址,格式为“主机:端口” */
+            targets?: string[];
+            /** @description 第一个包含关键字的地址。只有名称匹配时为 null */
+            matchedTarget?: string;
+        };
+        UpstreamHits: {
+            /** @description 找到的后端,最多 limit 个 */
+            items?: components["schemas"]["UpstreamHit"][];
+            /** @description 是否还有更多后端没有返回 */
+            hasMore?: boolean;
+        };
+        UserHits: {
+            /** @description 找到的用户,最多 limit 个 */
+            items?: components["schemas"]["UserResponse"][];
+            /** @description 是否还有更多用户没有返回 */
+            hasMore?: boolean;
+        };
+        FieldResponse: {
+            /** @description 字段名 */
+            name?: string;
+            /**
+             * @description 类型
+             * @enum {string}
+             */
+            type?: "INTEGER" | "BOOLEAN" | "ENUM" | "STRING_LIST" | "ENUM_LIST";
+            /** @description 说明 */
+            description?: string;
+            /** @description OVERRIDE 时是否必须填写 */
+            required?: boolean;
+            /** @description 填写表单时的默认值,不会自动启用插件 */
+            defaultValue?: unknown;
+            /**
+             * Format: int64
+             * @description 整数的最小值
+             */
+            minimum?: number;
+            /**
+             * Format: int64
+             * @description 整数的最大值
+             */
+            maximum?: number;
+            /**
+             * Format: int32
+             * @description 列表最多的项数
+             */
+            maxItems?: number;
+            /** @description ENUM 和 ENUM_LIST 可以选择的值 */
+            options?: string[];
+        };
+        PluginDefinitionResponse: {
+            /**
+             * @description 插件名,也是接口路径里的名称
+             * @example rate-limiting
+             */
+            name?: string;
+            /** @description 显示名称 */
+            title?: string;
+            /** @description 说明 */
+            description?: string;
+            /** @description 当前用户可以设置的层级 */
+            scopes?: ("GLOBAL" | "SITE" | "RULE")[];
+            /** @description 适用的规则类型。不适用的规则不受上级设置影响,也不能直接设置 */
+            ruleTypes?: ("PROXY" | "STATIC")[];
+            /** @description 配置的字段,按它生成表单 */
+            fields?: components["schemas"]["FieldResponse"][];
+        };
+        ResponseListPluginDefinitionResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["PluginDefinitionResponse"][];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
+        };
+        ResponsePluginDefinitionResponse: {
+            /**
+             * Format: int32
+             * @description 与 HTTP 状态码相同
+             */
+            code?: number;
+            /** @description 成功时为“成功”,出错时为原因 */
+            message?: string;
+            /** @description 返回的内容,出错时为 null */
+            data?: components["schemas"]["PluginDefinitionResponse"];
+            /** @description 用来在日志里查找这次请求,与响应头 X-Trace-Id 相同 */
+            traceId?: string;
+            /**
+             * @description 机器可读的错误码,只在出错时有。含义见文档开头
+             * @enum {string}
+             */
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
+            /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
+            details?: {
+                [key: string]: unknown;
+            };
         };
         CertificateCounts: {
             /**
@@ -1428,7 +2223,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1464,7 +2259,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1486,7 +2281,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1570,7 +2365,7 @@ export interface components {
              * @description 机器可读的错误码,只在出错时有。含义见文档开头
              * @enum {string}
              */
-            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE";
+            errorCode?: "BAD_REQUEST" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "UNSUPPORTED_MEDIA_TYPE" | "CONFLICT" | "VALIDATION_FAILED" | "INTERNAL_ERROR" | "SITE_NOT_FOUND" | "UPSTREAM_NOT_FOUND" | "DOMAIN_NOT_FOUND" | "DOMAIN_INVALID" | "DOMAIN_CONFLICT" | "DOMAIN_LIMIT_EXCEEDED" | "EXTERNAL_REF_CONFLICT" | "RETRY_COOLDOWN" | "NO_FAILED_CERTIFICATE" | "STATIC_RULE_REQUIRED" | "RELEASE_NOT_FOUND" | "PACKAGE_TOO_LARGE" | "PACKAGE_INVALID" | "KONG_REJECTED" | "KONG_UNAVAILABLE" | "CHANGE_QUEUE_TIMEOUT";
             /** @description 错误的结构化详情,只在部分错误里有。内容见文档开头 */
             details?: {
                 [key: string]: unknown;
@@ -1831,6 +2626,192 @@ export interface operations {
             header?: never;
             path: {
                 siteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    putRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                ruleId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                ruleId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    putSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    delete_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
             };
             cookie?: never;
         };
@@ -2118,6 +3099,41 @@ export interface operations {
             };
         };
     };
+    previewRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                ruleId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginPreviewResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_3: {
         parameters: {
             query?: never;
@@ -2208,6 +3224,40 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ResponseReleaseResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    previewSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginPreviewResponse"];
                 };
             };
             /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
@@ -2406,6 +3456,39 @@ export interface operations {
             };
         };
     };
+    preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PluginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginPreviewResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_5: {
         parameters: {
             query?: never;
@@ -2491,6 +3574,95 @@ export interface operations {
             };
         };
     };
+    listRule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                ruleId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseListPluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    effective: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+                ruleId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseEffectivePluginsResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                siteId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseListPluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_6: {
         parameters: {
             query?: never;
@@ -2509,6 +3681,94 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ResponseListCertificateResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query: {
+                /** @description 关键字,去掉首尾空格后 1 到 253 个字符 */
+                q: string;
+                /** @description 每个类别最多返回的数量,1 到 20。超出时取最接近的值 */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseSearchResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    catalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseListPluginDefinitionResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    schema: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponsePluginDefinitionResponse"];
                 };
             };
             /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
@@ -2574,7 +3834,34 @@ export interface operations {
             };
         };
     };
-    search: {
+    list_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ResponseListPluginConfigResponse"];
+                };
+            };
+            /** @description 出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    search_1: {
         parameters: {
             query?: {
                 /** @description 只返回这种状态的证书,不传时不限制 */
@@ -2612,7 +3899,7 @@ export interface operations {
             };
         };
     };
-    list_7: {
+    list_8: {
         parameters: {
             query?: {
                 /** @description 只返回编号小于它的记录。翻页时填写上一页最后一条的 id,不传时从最新的开始 */
@@ -2644,7 +3931,7 @@ export interface operations {
             };
         };
     };
-    delete_3: {
+    delete_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -2700,7 +3987,7 @@ export interface operations {
             };
         };
     };
-    delete_4: {
+    delete_5: {
         parameters: {
             query?: never;
             header?: never;

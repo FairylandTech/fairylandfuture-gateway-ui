@@ -34,7 +34,8 @@
     "PACKAGE_TOO_LARGE": "The package is too large.",
     "PACKAGE_INVALID": "The zip is damaged, has no index.html at its root, or contains a path that isn’t allowed.",
     "KONG_REJECTED": "Kong didn’t accept the new configuration, so the change was rolled back. Adjust the content and try again.",
-    "KONG_UNAVAILABLE": "Kong didn’t respond, so the change was rolled back. Nothing was changed. Try again."
+    "KONG_UNAVAILABLE": "Kong didn’t respond, so the change was rolled back. Nothing was changed. Try again.",
+    "CHANGE_QUEUE_TIMEOUT": "Other changes are still being applied, and this one waited longer than {{maxWaitSeconds}} seconds. It was not applied. Try again in a moment."
   },
   "packageLimits": {
     "maxUploadBytes": "The zip is larger than the limit of {{limit}}.",

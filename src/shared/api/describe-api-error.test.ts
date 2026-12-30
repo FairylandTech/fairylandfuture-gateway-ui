@@ -49,6 +49,15 @@ describe('describeApiError', () => {
     expect(description.dateTimeValues.retryAt).toBe('2026-12-17T04:22:10Z');
   });
 
+  it('CHANGE_QUEUE_TIMEOUT 说明等待的上限,响应里没有时用固定的值', () => {
+    expect(
+      describeApiError(gatewayError(503, 'CHANGE_QUEUE_TIMEOUT', { maxWaitSeconds: 45 })).values,
+    ).toEqual({ maxWaitSeconds: 45 });
+    expect(describeApiError(gatewayError(503, 'CHANGE_QUEUE_TIMEOUT')).values).toEqual({
+      maxWaitSeconds: 30,
+    });
+  });
+
   it('PACKAGE_TOO_LARGE 按超出的上限说明', () => {
     expect(
       describeApiError(gatewayError(413, 'PACKAGE_TOO_LARGE', { maxUploadBytes: 1024 })),

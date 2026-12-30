@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Fairyland Gateway 管理 API",
-    "description": "所有接口都需要 API Key,点击 Authorize 填写后可以直接调用。**调用的是真实的网关,修改会立即生效。**\n\n| 状态码 | 含义 |\n|--------|------|\n| `400` | JSON 格式错误或有不认识的字段 |\n| `401` | 密钥缺失、错误、已过期,或用户已停用 |\n| `403` | 需要管理员权限 |\n| `404` | 不存在,或是他人的站点 |\n| `409` | 与当前状态冲突,如域名已被占用、后端正在使用 |\n| `413` | 上传的 zip 过大 |\n| `422` | 内容不合法,或 Kong 校验未通过 |\n| `500` | 内部错误。用返回的 `traceId` 查 manager 日志 |\n| `503` | Kong 未响应,修改已回滚 |\n\n出错时用 `errorCode` 判断原因,不要匹配 `message`,它的文字可能会改。以后可能增加新的错误码。\n\n| errorCode | 状态码 | 含义和 details 的内容 |\n|-----------|--------|-----------------------|\n| `DOMAIN_CONFLICT` | `409` | 域名已被占用或保留给管理 API。`domains`:冲突的域名 |\n| `DOMAIN_INVALID` | `422` | 域名格式不正确。`domains`:有问题的域名 |\n| `DOMAIN_LIMIT_EXCEEDED` | `422` | 超过单个站点的域名上限。`limit`:上限,`count`:修改后的数量 |\n| `DOMAIN_NOT_FOUND` | `404` | 域名不在这个站点里。`domains`:这些域名 |\n| `SITE_NOT_FOUND` | `404` | 站点不存在,或是他人的站点 |\n| `UPSTREAM_NOT_FOUND` | `422` | 规则里的后端不存在。`upstream`:后端的名称 |\n| `EXTERNAL_REF_CONFLICT` | `409` | externalRef 重复。`siteId`:已有站点的编号,`externalRef`:重复的值 |\n| `RETRY_COOLDOWN` | `409` | 证书还不能重试。`retryAt`:可以重试的时间 |\n| `NO_FAILED_CERTIFICATE` | `409` | 没有失败的证书 |\n| `PACKAGE_TOO_LARGE` | `413` `422` | zip 超过大小(413),或解压后的大小、文件数(422)超过上限。`maxUploadBytes`、`maxExtractedBytes` 或 `maxFiles`:上限 |\n| `PACKAGE_INVALID` | `422` | zip 损坏、没有 index.html,或含有不允许的路径、符号链接等 |\n| `STATIC_RULE_REQUIRED` | `409` | 站点没有 STATIC 规则,不能上传 |\n| `RELEASE_NOT_FOUND` | `404` | 版本不存在 |\n| `KONG_REJECTED` | `422` | Kong 校验未通过,修改已回滚 |\n| `KONG_UNAVAILABLE` | `503` | Kong 未响应,修改已回滚,可以重试 |\n| `VALIDATION_FAILED` | `422` | 其他内容不合法的情况 |\n| `CONFLICT` | `409` | 其他冲突,如名称重复 |\n| `BAD_REQUEST` `UNAUTHORIZED` `FORBIDDEN` `NOT_FOUND` `METHOD_NOT_ALLOWED` `UNSUPPORTED_MEDIA_TYPE` `INTERNAL_ERROR` | 与名称对应 | 通用错误 |\n",
+    "title": "FairylandFuture Gateway 管理 API",
+    "description": "所有接口都需要 API Key,点击 Authorize 填写后可以直接调用。**调用的是真实的网关,修改会立即生效。**\n\n| 状态码 | 含义 |\n|--------|------|\n| `400` | JSON 格式错误或有不认识的字段 |\n| `401` | 密钥缺失、错误、已过期,或用户已停用 |\n| `403` | 需要管理员权限 |\n| `404` | 不存在,或是他人的站点 |\n| `409` | 与当前状态冲突,如域名已被占用、后端正在使用 |\n| `413` | 上传的 zip 过大 |\n| `422` | 内容不合法,或 Kong 校验未通过 |\n| `500` | 内部错误。用返回的 `traceId` 查 manager 日志 |\n| `503` | Kong 未响应,修改已回滚;或等待其他修改超过 30 秒,修改没有执行。都可以稍后重试 |\n\n出错时用 `errorCode` 判断原因,不要匹配 `message`,它的文字可能会改。以后可能增加新的错误码。\n\n| errorCode | 状态码 | 含义和 details 的内容 |\n|-----------|--------|-----------------------|\n| `DOMAIN_CONFLICT` | `409` | 域名已被占用或保留给管理 API。`domains`:冲突的域名 |\n| `DOMAIN_INVALID` | `422` | 域名格式不正确。`domains`:有问题的域名 |\n| `DOMAIN_LIMIT_EXCEEDED` | `422` | 超过单个站点的域名上限。`limit`:上限,`count`:修改后的数量 |\n| `DOMAIN_NOT_FOUND` | `404` | 域名不在这个站点里。`domains`:这些域名 |\n| `SITE_NOT_FOUND` | `404` | 站点不存在,或是他人的站点 |\n| `UPSTREAM_NOT_FOUND` | `422` | 规则里的后端不存在。`upstream`:后端的名称 |\n| `EXTERNAL_REF_CONFLICT` | `409` | externalRef 重复。`siteId`:已有站点的编号,`externalRef`:重复的值 |\n| `RETRY_COOLDOWN` | `409` | 证书还不能重试。`retryAt`:可以重试的时间 |\n| `NO_FAILED_CERTIFICATE` | `409` | 没有失败的证书 |\n| `PACKAGE_TOO_LARGE` | `413` `422` | zip 超过大小(413),或解压后的大小、文件数(422)超过上限。`maxUploadBytes`、`maxExtractedBytes` 或 `maxFiles`:上限 |\n| `PACKAGE_INVALID` | `422` | zip 损坏、没有 index.html,或含有不允许的路径、符号链接等 |\n| `STATIC_RULE_REQUIRED` | `409` | 站点没有 STATIC 规则,不能上传 |\n| `RELEASE_NOT_FOUND` | `404` | 版本不存在 |\n| `KONG_REJECTED` | `422` | Kong 校验未通过,修改已回滚 |\n| `KONG_UNAVAILABLE` | `503` | Kong 未响应,修改已回滚,可以重试 |\n| `CHANGE_QUEUE_TIMEOUT` | `503` | 修改依次执行,等待其他修改超过 30 秒,这次修改没有执行,可以重试。`maxWaitSeconds`:等待的上限 |\n| `VALIDATION_FAILED` | `422` | 其他内容不合法的情况 |\n| `CONFLICT` | `409` | 其他冲突,如名称重复 |\n| `BAD_REQUEST` `UNAUTHORIZED` `FORBIDDEN` `NOT_FOUND` `METHOD_NOT_ALLOWED` `UNSUPPORTED_MEDIA_TYPE` `INTERNAL_ERROR` | 与名称对应 | 通用错误 |\n",
     "version": "v1"
   },
   "servers": [
@@ -16,6 +16,14 @@
     }
   ],
   "tags": [
+    {
+      "name": "插件",
+      "description": "全局、站点和规则三层的插件设置。规则继承站点,站点继承全局,每个插件单独计算。全局只作用于业务站点,不影响管理 API 和证书验证"
+    },
+    {
+      "name": "搜索",
+      "description": "按关键字同时搜索站点、后端和用户"
+    },
     {
       "name": "总览",
       "description": "站点、域名、后端和证书的数量"
@@ -377,6 +385,273 @@
         }
       }
     },
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/{name}": {
+      "put": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "设置规则的插件",
+        "description": "完整替换规则这一层的设置。插件必须适用于规则的类型,例如 key-auth 只用于 PROXY。\n与原来的设置相同时不重新下发。",
+        "operationId": "putRule",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "规则的插件恢复继承",
+        "description": "删除规则这一层的设置。没有设置时直接返回 204,不重新下发。",
+        "operationId": "deleteRule",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/plugins/{name}": {
+      "put": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "设置站点的插件",
+        "description": "完整替换站点这一层的设置。OVERRIDE 替换全局的配置,DISABLED 关闭并且不再继承全局。\n站点的设置作用于全部适用的规则,规则可以再覆盖或禁用。与原来的设置相同时不重新下发。",
+        "operationId": "putSite",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "站点的插件恢复继承",
+        "description": "删除站点这一层的设置。没有设置时直接返回 204,不重新下发。",
+        "operationId": "deleteSite",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/global/plugins/{name}": {
+      "put": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "设置全局的插件",
+        "description": "**需要管理员权限。**完整替换全局的设置,只能是 OVERRIDE。enforced 为 true 时直接使用这份配置,即使下级原来更严格;\nip-restriction 只强制全局黑名单。提交前请先预览。与原来的设置相同时不重新下发。",
+        "operationId": "put",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "取消全局的插件",
+        "description": "**需要管理员权限。**删除全局的默认值。没有设置时直接返回 204,不重新下发。",
+        "operationId": "delete_3",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
     "/api/v1/users": {
       "get": {
         "tags": [
@@ -666,6 +941,69 @@
         }
       }
     },
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/{name}/preview": {
+      "post": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "预览规则的插件变化",
+        "description": "请求体与设置相同,另外可以传 {\"mode\":\"INHERIT\"} 模拟删除。不保存、不下发。",
+        "operationId": "previewRule",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginPreviewResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
     "/api/v1/sites/{siteId}/releases": {
       "get": {
         "tags": [
@@ -730,8 +1068,8 @@
           "required": true
         },
         "responses": {
-          "201": {
-            "description": "已发布新版本",
+          "200": {
+            "description": "内容与正在使用的版本相同,没有新建版本",
             "content": {
               "*/*": {
                 "schema": {
@@ -740,8 +1078,8 @@
               }
             }
           },
-          "200": {
-            "description": "内容与正在使用的版本相同,没有新建版本",
+          "201": {
+            "description": "已发布新版本",
             "content": {
               "*/*": {
                 "schema": {
@@ -791,6 +1129,60 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseReleaseResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/plugins/{name}/preview": {
+      "post": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "预览站点的插件变化",
+        "description": "请求体与设置相同,另外可以传 {\"mode\":\"INHERIT\"} 模拟删除。不保存、不下发。",
+        "operationId": "previewSite",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginPreviewResponse"
                 }
               }
             }
@@ -1052,6 +1444,51 @@
         }
       }
     },
+    "/api/v1/global/plugins/{name}/preview": {
+      "post": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "预览全局的插件变化",
+        "description": "**需要管理员权限。**请求体与设置相同,另外可以传 {\"mode\":\"INHERIT\"} 模拟删除。不保存、不下发。\n统计全部受影响的规则,特别是限制被放宽的。",
+        "operationId": "preview",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginPreviewResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
     "/api/v1/api-keys": {
       "get": {
         "tags": [
@@ -1134,6 +1571,132 @@
         }
       }
     },
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "规则的插件设置",
+        "description": "只有规则这一层的显式设置,继承的不列出。最终结果见 effective。",
+        "operationId": "listRule",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListPluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/rules/{ruleId}/plugins/effective": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "规则最终生效的插件",
+        "description": "按数据库里的设置计算的最终结果和来源,不代表 Kong 的实时状态,是否已同步见系统状态。\n普通用户看不到全局黑名单的地址,只看到条数。",
+        "operationId": "effective",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEffectivePluginsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/sites/{siteId}/plugins": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "站点的插件设置",
+        "description": "只有站点这一层的显式设置,继承的不列出。",
+        "operationId": "listSite",
+        "parameters": [
+          {
+            "name": "siteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListPluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
     "/api/v1/sites/{siteId}/certificates": {
       "get": {
         "tags": [
@@ -1160,6 +1723,113 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseListCertificateResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "tags": [
+          "搜索"
+        ],
+        "summary": "全局搜索",
+        "description": "不区分大小写,按包含匹配,关键字里的 % 和 _ 按字面匹配。国际化域名按 punycode 匹配。\n管理员搜索全部站点和用户;普通用户只搜索自己的站点,users 为 null。后端所有用户都能搜索。\n每个类别最多返回 limit 个,hasMore 为 true 时还有更多,没有总数。\n没有传 q 时返回 400;q 去掉首尾空格后为空,或超过 253 个字符时返回 422。",
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "关键字,去掉首尾空格后 1 到 253 个字符",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每个类别最多返回的数量,1 到 20。超出时取最接近的值",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseSearchResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/plugins": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "插件列表",
+        "description": "当前用户可以使用的插件。scopes 只包括当前用户可以设置的层级。",
+        "operationId": "catalog",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListPluginDefinitionResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
+    "/api/v1/plugins/{name}/schema": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "插件的表单定义",
+        "description": "配置的字段、类型、取值范围和默认值。默认值只用于填写表单,不会自动启用插件。",
+        "operationId": "schema",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsePluginDefinitionResponse"
                 }
               }
             }
@@ -1219,6 +1889,31 @@
         }
       }
     },
+    "/api/v1/global/plugins": {
+      "get": {
+        "tags": [
+          "插件"
+        ],
+        "summary": "全局的插件设置",
+        "description": "**需要管理员权限。**全局的默认值。没有设置的插件默认不启用。",
+        "operationId": "list_7",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseListPluginConfigResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "出错。格式与成功时相同,data 为 null,原因在 errorCode 和 message 里。状态码的含义见文档开头"
+          }
+        }
+      }
+    },
     "/api/v1/certificates": {
       "get": {
         "tags": [
@@ -1226,7 +1921,7 @@
         ],
         "summary": "全部站点的证书",
         "description": "跨站点查询,每个域名一条,新绑定的域名在前。管理员得到全部站点的,普通用户得到自己站点的。\n不包含管理域名的证书,它在系统状态里。翻页时把上一页最后一条的 id 传给 before。",
-        "operationId": "search",
+        "operationId": "search_1",
         "parameters": [
           {
             "name": "state",
@@ -1308,7 +2003,7 @@
         ],
         "summary": "操作日志",
         "description": "**需要管理员权限。**新的在前。记录所有修改操作,包括被拒绝的。",
-        "operationId": "list_7",
+        "operationId": "list_8",
         "parameters": [
           {
             "name": "before",
@@ -1356,7 +2051,7 @@
         ],
         "summary": "删除访问密钥",
         "description": "使用它的调用方立即无法访问。",
-        "operationId": "delete_3",
+        "operationId": "delete_4",
         "parameters": [
           {
             "name": "siteId",
@@ -1431,7 +2126,7 @@
         ],
         "summary": "删除 API Key",
         "description": "立即失效。管理员可以删除任何人的。",
-        "operationId": "delete_4",
+        "operationId": "delete_5",
         "parameters": [
           {
             "name": "keyId",
@@ -1524,7 +2219,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -1639,7 +2335,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -1670,6 +2367,41 @@
           }
         }
       },
+      "PluginRequest": {
+        "type": "object",
+        "example": {
+          "mode": "OVERRIDE",
+          "config": {
+            "second": 50
+          }
+        },
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "OVERRIDE 用 config 替换上级的配置;DISABLED 不启用,也不再向上查找,全局不能禁用。预览时可以传 INHERIT,模拟删除本层的设置",
+            "enum": [
+              "INHERIT",
+              "OVERRIDE",
+              "DISABLED"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "插件的配置,字段见 /api/v1/plugins/{name}/schema。只用于 OVERRIDE,不合并上级的字段。不认识的字段和显式的 null 会被拒绝",
+            "example": {
+              "second": 50
+            }
+          },
+          "enforced": {
+            "type": "boolean",
+            "description": "是否强制下级使用这份配置,只有管理员可以在全局上设置。强制的 ip-restriction 只强制全局黑名单"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
       "RateLimitPayload": {
         "type": "object",
         "properties": {
@@ -1699,6 +2431,12 @@
       "RuleRequest": {
         "type": "object",
         "properties": {
+          "ruleId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "规则的编号,只用于修改站点。填写后保留这条规则的编号,可以同时修改 path、调整顺序。必须是本站点的规则,不能重复。不传时按 path 对应原有的规则,没有对应的作为新规则。新建站点时不能填写",
+            "example": 12
+          },
           "path": {
             "type": "string",
             "description": "匹配的路径前缀,按完整的路径段匹配:/auth 匹配 /auth 和 /auth/login,不匹配 /authorize。PROXY 规则以 / 结尾时,只匹配它下面的路径。STATIC 规则写不写末尾的 / 结果相同,访问 /docs 时跳转到 /docs/",
@@ -1731,17 +2469,24 @@
           },
           "requireKey": {
             "type": "boolean",
-            "description": "访问时是否必须用请求头 X-API-Key 带上站点的访问密钥,只用于 PROXY"
+            "description": "旧字段:规则的访问密钥覆盖,访问时必须用请求头 X-API-Key 带上站点的访问密钥,只用于 PROXY。新的调用方请用插件 key-auth"
           },
           "rateLimit": {
             "$ref": "#/components/schemas/RateLimitPayload",
-            "description": "限流,不传时不限制。requireKey 为 true 时按访问密钥计数,否则按访客 IP 计数"
+            "description": "旧字段:规则的限流覆盖,不传时恢复继承。需要访问密钥时按密钥计数,否则按访客 IP 计数。新的调用方请用插件 rate-limiting"
           },
           "readTimeout": {
             "type": "integer",
             "format": "int32",
             "description": "等待后端返回数据的最长秒数,1 到 3600,只用于 PROXY。不传时为 60,websocket 为 true 时为 3600。设置后,请求失败时不会自动重试",
             "example": 360
+          },
+          "initialPlugins": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PluginRequest"
+            },
+            "description": "新规则上的插件,以插件名为键,值与插件接口的请求体相同。新建站点时可以使用;修改站点时要同时传 preservePlugins: true,并且只能用在对应后确定为新增的规则上。同一次修改会删除有插件的规则时,新增的规则必须填写,没有插件时填写 {},否则返回 409"
           }
         },
         "required": [
@@ -1757,20 +2502,30 @@
             "api.example.com"
           ],
           "forceHttps": true,
-          "ipAllow": [],
-          "ipDeny": [
-            "203.0.113.9"
-          ],
+          "initialPlugins": {
+            "ip-restriction": {
+              "mode": "OVERRIDE",
+              "config": {
+                "deny": [
+                  "203.0.113.9"
+                ]
+              }
+            }
+          },
           "rules": [
             {
               "path": "/",
               "type": "PROXY",
               "upstream": "order-api",
               "websocket": false,
-              "requireKey": false,
-              "rateLimit": {
-                "second": 10,
-                "minute": 300
+              "initialPlugins": {
+                "rate-limiting": {
+                  "mode": "OVERRIDE",
+                  "config": {
+                    "second": 10,
+                    "minute": 300
+                  }
+                }
               }
             }
           ]
@@ -1801,7 +2556,7 @@
           },
           "ipAllow": {
             "type": "array",
-            "description": "IP 白名单,填写 IP 或网段。不为空时,只有名单里的 IP 可以访问",
+            "description": "旧字段:站点的 IP 白名单覆盖,填写 IP 或网段。不为空时,只有名单里的 IP 可以访问。修改时不传或为空表示恢复继承。新的调用方请用插件 ip-restriction",
             "example": [
               "203.0.113.0/24"
             ],
@@ -1813,7 +2568,7 @@
           },
           "ipDeny": {
             "type": "array",
-            "description": "IP 黑名单,填写 IP 或网段。同时在白名单里时,仍然不能访问",
+            "description": "旧字段:站点的 IP 黑名单覆盖,填写 IP 或网段。同时在白名单里时,仍然不能访问",
             "example": [
               "203.0.113.9"
             ],
@@ -1822,6 +2577,17 @@
             },
             "maxItems": 200,
             "minItems": 0
+          },
+          "preservePlugins": {
+            "type": "boolean",
+            "description": "修改站点时保留站点和原有规则的插件设置,只为新增的规则保存 initialPlugins。新的管理页面修改站点时应传 true。为 true 时不能使用旧的访问控制字段"
+          },
+          "initialPlugins": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PluginRequest"
+            },
+            "description": "新建站点时站点上的插件,以插件名为键,值与插件接口的请求体相同,只接受 OVERRIDE 和 DISABLED。没有列出的插件继承全局。与站点一起保存、一起下发。修改站点时不能使用"
           },
           "owner": {
             "type": "string",
@@ -1836,7 +2602,7 @@
           },
           "rules": {
             "type": "array",
-            "description": "转发规则,路径不能重复",
+            "description": "转发规则,路径不能重复。修改站点时,带 ruleId 的规则按编号对应原有的规则,不带的按完全相同的 path 对应,没有对应上的原有规则会被删除",
             "items": {
               "$ref": "#/components/schemas/RuleRequest"
             },
@@ -1897,7 +2663,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -1910,6 +2677,11 @@
       "RuleResponse": {
         "type": "object",
         "properties": {
+          "ruleId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "规则的编号。修改路径、调整顺序时不变,修改站点时用它对应这条规则"
+          },
           "path": {
             "type": "string",
             "description": "匹配的路径前缀"
@@ -1936,11 +2708,11 @@
           },
           "requireKey": {
             "type": "boolean",
-            "description": "访问时是否需要访问密钥,只用于 PROXY"
+            "description": "旧字段:规则这一层是否覆盖为需要访问密钥,只用于 PROXY。继承来的显示为 false"
           },
           "rateLimit": {
             "$ref": "#/components/schemas/RateLimitPayload",
-            "description": "限流,没有设置时不返回"
+            "description": "旧字段:规则这一层的限流覆盖,没有覆盖时不返回"
           },
           "readTimeout": {
             "type": "integer",
@@ -1982,14 +2754,14 @@
           },
           "ipAllow": {
             "type": "array",
-            "description": "IP 白名单,为空时不限制",
+            "description": "旧字段:站点这一层的 IP 白名单覆盖。继承来的和禁用的显示为空,最终结果见插件接口",
             "items": {
               "type": "string"
             }
           },
           "ipDeny": {
             "type": "array",
-            "description": "IP 黑名单",
+            "description": "旧字段:站点这一层的 IP 黑名单覆盖。继承来的和禁用的显示为空",
             "items": {
               "type": "string"
             }
@@ -2019,6 +2791,123 @@
             "type": "string",
             "format": "date-time",
             "description": "修改时间,只切换发布版本时不变"
+          }
+        }
+      },
+      "PluginConfigResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "插件名"
+          },
+          "scope": {
+            "type": "string",
+            "description": "层级",
+            "enum": [
+              "GLOBAL",
+              "SITE",
+              "RULE"
+            ]
+          },
+          "siteId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "站点编号,全局时不返回"
+          },
+          "ruleId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "规则编号,只用于规则"
+          },
+          "mode": {
+            "type": "string",
+            "description": "OVERRIDE 或 DISABLED",
+            "enum": [
+              "INHERIT",
+              "OVERRIDE",
+              "DISABLED"
+            ]
+          },
+          "enforced": {
+            "type": "boolean",
+            "description": "是否强制下级使用,只有全局可能为 true"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "本层填写的配置,DISABLED 时不返回"
+          },
+          "overriddenByEnforced": {
+            "type": "boolean",
+            "description": "是否被全局强制的设置覆盖、暂时不起作用。解除强制后恢复"
+          },
+          "globalDenyEnforced": {
+            "type": "boolean",
+            "description": "只用于 ip-restriction:全局黑名单是否强制。强制时,本层禁用也不能去掉全局黑名单"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "修改时间"
+          }
+        }
+      },
+      "ResponsePluginConfigResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PluginConfigResponse",
+            "description": "返回的内容,出错时为 null"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
           }
         }
       },
@@ -2136,7 +3025,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2226,13 +3116,284 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
             "type": "object",
             "additionalProperties": {},
             "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "EffectivePluginResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "插件名"
+          },
+          "mode": {
+            "type": "string",
+            "description": "规则自己的选择,没有设置时为 INHERIT",
+            "enum": [
+              "INHERIT",
+              "OVERRIDE",
+              "DISABLED"
+            ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "最终是否启用"
+          },
+          "source": {
+            "type": "string",
+            "description": "生效的配置来自哪一层,各层都没有设置时为 NONE",
+            "enum": [
+              "NONE",
+              "GLOBAL",
+              "SITE",
+              "RULE"
+            ]
+          },
+          "enforced": {
+            "type": "boolean",
+            "description": "是否被全局强制"
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "生效的配置,没有启用时不返回。普通用户看到的 ip-restriction 不包括全局黑名单的地址"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/IpSources",
+            "description": "只用于 ip-restriction:两个名单分别来自哪些层级"
+          },
+          "enforcedFields": {
+            "type": "array",
+            "description": "只用于 ip-restriction:全局黑名单强制时为 [\"deny\"],否则为空",
+            "items": {
+              "type": "string"
+            }
+          },
+          "globalDenyCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "只用于 ip-restriction:参与计算的全局黑名单条数"
+          }
+        }
+      },
+      "IpSources": {
+        "type": "object",
+        "properties": {
+          "allow": {
+            "type": "string",
+            "description": "决定白名单的层级,包括显式清空或禁用所在的层级。没有设置时为 NONE",
+            "enum": [
+              "NONE",
+              "GLOBAL",
+              "SITE",
+              "RULE"
+            ]
+          },
+          "deny": {
+            "type": "array",
+            "description": "参与合并并且提供了地址的层级,按合并的顺序",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "GLOBAL",
+                "SITE",
+                "RULE"
+              ]
+            }
+          }
+        }
+      },
+      "PluginChangeResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "插件名"
+          },
+          "impact": {
+            "type": "string",
+            "description": "对访客的影响:RELAXED 放宽,REVIEW 需要核对,TIGHTENED 收紧,CHANGED 其他变化",
+            "enum": [
+              "RELAXED",
+              "REVIEW",
+              "TIGHTENED",
+              "CHANGED"
+            ]
+          },
+          "before": {
+            "$ref": "#/components/schemas/EffectivePluginResponse",
+            "description": "变化前的生效结果"
+          },
+          "after": {
+            "$ref": "#/components/schemas/EffectivePluginResponse",
+            "description": "变化后的生效结果"
+          }
+        }
+      },
+      "PluginPreviewResponse": {
+        "type": "object",
+        "properties": {
+          "affectedSiteCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "生效结果有变化的站点数"
+          },
+          "affectedRuleCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "生效结果有变化的规则数"
+          },
+          "relaxedRuleCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "限制被放宽的规则数,例如关闭鉴权、提高限额、移除黑名单地址、允许新的跨域来源"
+          },
+          "reviewRuleCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "无法自动判断是否放宽、需要人工核对的规则数,例如替换了白名单里的网段"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "changes 是否没有列全"
+          },
+          "changes": {
+            "type": "array",
+            "description": "规则的变化,最多 20 条,放宽限制和需要核对的在前",
+            "items": {
+              "$ref": "#/components/schemas/RuleChangeResponse"
+            }
+          }
+        }
+      },
+      "ResponsePluginPreviewResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PluginPreviewResponse",
+            "description": "返回的内容,出错时为 null"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "RuleChangeResponse": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "站点编号"
+          },
+          "siteName": {
+            "type": "string",
+            "description": "站点名称"
+          },
+          "ruleId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "规则编号"
+          },
+          "path": {
+            "type": "string",
+            "description": "规则的路径"
+          },
+          "relaxed": {
+            "type": "boolean",
+            "description": "是否有限制被放宽"
+          },
+          "review": {
+            "type": "boolean",
+            "description": "是否需要人工核对"
+          },
+          "plugins": {
+            "type": "array",
+            "description": "生效结果有变化的插件",
+            "items": {
+              "$ref": "#/components/schemas/PluginChangeResponse"
+            }
+          },
+          "rateLimitByBefore": {
+            "type": "string",
+            "description": "变化前限流的计数方式,不限流时为 null",
+            "enum": [
+              "KEY",
+              "IP"
+            ]
+          },
+          "rateLimitByAfter": {
+            "type": "string",
+            "description": "变化后限流的计数方式,不限流时为 null",
+            "enum": [
+              "KEY",
+              "IP"
+            ]
+          },
+          "httpRedirectStatusBefore": {
+            "type": "integer",
+            "format": "int32",
+            "description": "变化前用 HTTP 访问已有证书的域名得到的状态码,不强制 HTTPS 时为 null"
+          },
+          "httpRedirectStatusAfter": {
+            "type": "integer",
+            "format": "int32",
+            "description": "变化后用 HTTP 访问已有证书的域名得到的状态码,不强制 HTTPS 时为 null"
           }
         }
       },
@@ -2316,7 +3477,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2406,7 +3568,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2514,7 +3677,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2601,7 +3765,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2661,7 +3826,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2754,7 +3920,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2814,7 +3981,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2904,7 +4072,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -2985,7 +4154,174 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "ResponseListPluginConfigResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回的内容,出错时为 null",
+            "items": {
+              "$ref": "#/components/schemas/PluginConfigResponse"
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "EffectivePluginsResponse": {
+        "type": "object",
+        "properties": {
+          "siteId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "站点编号"
+          },
+          "ruleId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "规则编号"
+          },
+          "path": {
+            "type": "string",
+            "description": "规则的路径"
+          },
+          "type": {
+            "type": "string",
+            "description": "规则的类型",
+            "enum": [
+              "PROXY",
+              "STATIC"
+            ]
+          },
+          "plugins": {
+            "type": "array",
+            "description": "适用于这条规则的全部插件",
+            "items": {
+              "$ref": "#/components/schemas/EffectivePluginResponse"
+            }
+          },
+          "rateLimitBy": {
+            "type": "string",
+            "description": "限流按什么计数:KEY 按访问密钥,IP 按访客 IP。不限流时为 null",
+            "enum": [
+              "KEY",
+              "IP"
+            ]
+          },
+          "httpRedirectStatus": {
+            "type": "integer",
+            "format": "int32",
+            "description": "域名有证书、强制 HTTPS 时,用 HTTP 访问得到的状态码:需要访问密钥时 426,否则 308。站点不强制 HTTPS 时为 null"
+          }
+        }
+      },
+      "ResponseEffectivePluginsResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EffectivePluginsResponse",
+            "description": "返回的内容,出错时为 null"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3045,7 +4381,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3105,7 +4442,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3135,6 +4473,410 @@
             "type": "string",
             "format": "date-time",
             "description": "创建时间"
+          }
+        }
+      },
+      "ResponseSearchResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SearchResponse",
+            "description": "返回的内容,出错时为 null"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "$ref": "#/components/schemas/SiteHits",
+            "description": "站点。名称、外部标识或任意一个域名包含关键字即可,一个站点只出现一次"
+          },
+          "upstreams": {
+            "$ref": "#/components/schemas/UpstreamHits",
+            "description": "后端。名称或任意一个地址包含关键字即可。所有用户都能搜索"
+          },
+          "users": {
+            "$ref": "#/components/schemas/UserHits",
+            "description": "用户,按用户名匹配。只有管理员有这一类,普通用户为 null"
+          }
+        }
+      },
+      "SiteHit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "编号"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "owner": {
+            "type": "string",
+            "description": "所有者的用户名"
+          },
+          "externalRef": {
+            "type": "string",
+            "description": "调用方自己的标识,没有设置时为 null"
+          },
+          "domainCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "站点全部域名的数量"
+          },
+          "matchedDomain": {
+            "type": "string",
+            "description": "按绑定顺序第一个包含关键字的域名。只有名称或外部标识匹配时为 null"
+          },
+          "matchedDomainCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "包含关键字的域名的数量。只有名称或外部标识匹配时为 0"
+          }
+        }
+      },
+      "SiteHits": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "找到的站点,最多 limit 个",
+            "items": {
+              "$ref": "#/components/schemas/SiteHit"
+            }
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "是否还有更多站点没有返回"
+          }
+        }
+      },
+      "UpstreamHit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "编号"
+          },
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "targets": {
+            "type": "array",
+            "description": "全部地址,格式为“主机:端口”",
+            "items": {
+              "type": "string"
+            }
+          },
+          "matchedTarget": {
+            "type": "string",
+            "description": "第一个包含关键字的地址。只有名称匹配时为 null"
+          }
+        }
+      },
+      "UpstreamHits": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "找到的后端,最多 limit 个",
+            "items": {
+              "$ref": "#/components/schemas/UpstreamHit"
+            }
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "是否还有更多后端没有返回"
+          }
+        }
+      },
+      "UserHits": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "找到的用户,最多 limit 个",
+            "items": {
+              "$ref": "#/components/schemas/UserResponse"
+            }
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "是否还有更多用户没有返回"
+          }
+        }
+      },
+      "FieldResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "字段名"
+          },
+          "type": {
+            "type": "string",
+            "description": "类型",
+            "enum": [
+              "INTEGER",
+              "BOOLEAN",
+              "ENUM",
+              "STRING_LIST",
+              "ENUM_LIST"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "说明"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "OVERRIDE 时是否必须填写"
+          },
+          "defaultValue": {
+            "description": "填写表单时的默认值,不会自动启用插件"
+          },
+          "minimum": {
+            "type": "integer",
+            "format": "int64",
+            "description": "整数的最小值"
+          },
+          "maximum": {
+            "type": "integer",
+            "format": "int64",
+            "description": "整数的最大值"
+          },
+          "maxItems": {
+            "type": "integer",
+            "format": "int32",
+            "description": "列表最多的项数"
+          },
+          "options": {
+            "type": "array",
+            "description": "ENUM 和 ENUM_LIST 可以选择的值",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PluginDefinitionResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "插件名,也是接口路径里的名称",
+            "example": "rate-limiting"
+          },
+          "title": {
+            "type": "string",
+            "description": "显示名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "说明"
+          },
+          "scopes": {
+            "type": "array",
+            "description": "当前用户可以设置的层级",
+            "items": {
+              "type": "string",
+              "enum": [
+                "GLOBAL",
+                "SITE",
+                "RULE"
+              ]
+            }
+          },
+          "ruleTypes": {
+            "type": "array",
+            "description": "适用的规则类型。不适用的规则不受上级设置影响,也不能直接设置",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PROXY",
+                "STATIC"
+              ]
+            }
+          },
+          "fields": {
+            "type": "array",
+            "description": "配置的字段,按它生成表单",
+            "items": {
+              "$ref": "#/components/schemas/FieldResponse"
+            }
+          }
+        }
+      },
+      "ResponseListPluginDefinitionResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "type": "array",
+            "description": "返回的内容,出错时为 null",
+            "items": {
+              "$ref": "#/components/schemas/PluginDefinitionResponse"
+            }
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
+          }
+        }
+      },
+      "ResponsePluginDefinitionResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "与 HTTP 状态码相同"
+          },
+          "message": {
+            "type": "string",
+            "description": "成功时为“成功”,出错时为原因"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PluginDefinitionResponse",
+            "description": "返回的内容,出错时为 null"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "用来在日志里查找这次请求,与响应头 X-Trace-Id 相同"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "机器可读的错误码,只在出错时有。含义见文档开头",
+            "enum": [
+              "BAD_REQUEST",
+              "UNAUTHORIZED",
+              "FORBIDDEN",
+              "NOT_FOUND",
+              "METHOD_NOT_ALLOWED",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "CONFLICT",
+              "VALIDATION_FAILED",
+              "INTERNAL_ERROR",
+              "SITE_NOT_FOUND",
+              "UPSTREAM_NOT_FOUND",
+              "DOMAIN_NOT_FOUND",
+              "DOMAIN_INVALID",
+              "DOMAIN_CONFLICT",
+              "DOMAIN_LIMIT_EXCEEDED",
+              "EXTERNAL_REF_CONFLICT",
+              "RETRY_COOLDOWN",
+              "NO_FAILED_CERTIFICATE",
+              "STATIC_RULE_REQUIRED",
+              "RELEASE_NOT_FOUND",
+              "PACKAGE_TOO_LARGE",
+              "PACKAGE_INVALID",
+              "KONG_REJECTED",
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "错误的结构化详情,只在部分错误里有。内容见文档开头"
           }
         }
       },
@@ -3244,7 +4986,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3323,7 +5066,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3383,7 +5127,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
@@ -3534,7 +5279,8 @@
               "PACKAGE_TOO_LARGE",
               "PACKAGE_INVALID",
               "KONG_REJECTED",
-              "KONG_UNAVAILABLE"
+              "KONG_UNAVAILABLE",
+              "CHANGE_QUEUE_TIMEOUT"
             ]
           },
           "details": {
