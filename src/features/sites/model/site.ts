@@ -8,6 +8,11 @@ export interface RateLimit {
 }
 
 interface RuleBase {
+  /**
+   * 规则的编号,由网关分配。修改站点时要原样带上:不带的规则改了路径就会变成新规则,原来的插件设置随旧规则删除。
+   * 新增的规则没有编号。
+   */
+  ruleId?: number;
   /** 匹配的路径前缀 */
   path: string;
   /** 不限流时为 null */
@@ -33,7 +38,11 @@ export interface StaticRule extends RuleBase {
   stripPrefix: boolean;
 }
 
-export type SiteRule = ProxyRule | StaticRule;
+/** 提交的规则。新增的没有编号 */
+export type SiteRuleInput = ProxyRule | StaticRule;
+
+/** 接口返回的规则,都有编号 */
+export type SiteRule = SiteRuleInput & { ruleId: number };
 
 export interface Site {
   id: number;
@@ -63,7 +72,7 @@ export interface SiteInput {
   forceHttps: boolean;
   ipAllow: string[];
   ipDeny: string[];
-  rules: SiteRule[];
+  rules: SiteRuleInput[];
   owner?: string;
   externalRef?: string;
 }
@@ -90,6 +99,29 @@ export function hasAccessControl(site: Pick<Site, 'ipAllow' | 'ipDeny' | 'rules'
     site.ipDeny.length > 0 ||
     site.rules.some((rule) => rule.rateLimit !== null || (rule.type === 'PROXY' && rule.requireKey))
   );
+}
+
+/**
+ * 站点的规则在打开表单之后是否增加或删除过。PUT 会删除没有列出的规则,连同它们的插件设置,
+ * 所以有增减时不能直接用表单里的内容覆盖。
+ */
+export function hasRuleSetChanged(
+  latest: readonly Pick<SiteRule, 'ruleId'>[],
+  loadedRuleIds: readonly number[],
+): boolean {
+  const latestIds = new Set(latest.map((rule) => rule.ruleId));
+  return (
+    latestIds.size !== loadedRuleIds.length ||
+    loadedRuleIds.some((ruleId) => !latestIds.has(ruleId))
+  );
+}
+
+/** 保存规则时发现规则已经被别人增加或删除 */
+export class SiteRulesChangedError extends Error {
+  constructor() {
+    super('site rules changed');
+    this.name = 'SiteRulesChangedError';
+  }
 }
 
 export interface RuleSummary {

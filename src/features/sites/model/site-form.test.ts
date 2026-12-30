@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Site } from './site';
+import { hasRuleSetChanged, type Site } from './site';
 import {
   buildNewSiteInput,
   buildRulesUpdateInput,
@@ -20,8 +20,16 @@ const SITE: Site = {
   ipAllow: [],
   ipDeny: ['198.51.100.0/24'],
   rules: [
-    { type: 'STATIC', path: '/', spaFallback: true, stripPrefix: false, rateLimit: null },
     {
+      ruleId: 11,
+      type: 'STATIC',
+      path: '/',
+      spaFallback: true,
+      stripPrefix: false,
+      rateLimit: null,
+    },
+    {
+      ruleId: 12,
       type: 'PROXY',
       path: '/api/',
       upstream: 'order-api',
@@ -112,6 +120,14 @@ describe('修改站点要提交全部内容', () => {
       rules: SITE.rules,
       ipDeny: SITE.ipDeny,
     });
+  });
+
+  it('规则的增减按编号判断,改路径和调顺序不算', () => {
+    const [first, second] = SITE.rules;
+    expect(hasRuleSetChanged([second!, { ...first!, path: '/moved' }], [11, 12])).toBe(false);
+    expect(hasRuleSetChanged([first!], [11, 12])).toBe(true);
+    expect(hasRuleSetChanged([first!, second!, { ...first!, ruleId: 13 }], [11, 12])).toBe(true);
+    expect(hasRuleSetChanged([first!, { ...second!, ruleId: 13 }], [11, 12])).toBe(true);
   });
 
   it('转交所有者', () => {

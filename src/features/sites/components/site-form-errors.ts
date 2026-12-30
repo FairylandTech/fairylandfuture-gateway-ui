@@ -1,7 +1,8 @@
 import type { FormInstance } from 'antd';
 
-import { isApiError, readDetailText } from '@/shared/api/api-error';
+import { hasErrorCode, isApiError, readDetailText } from '@/shared/api/api-error';
 
+import { SiteRulesChangedError } from '../model/site';
 import type { RuleFormValues } from '../model/site-form';
 
 export interface SiteFieldErrorText {
@@ -11,6 +12,17 @@ export interface SiteFieldErrorText {
   domainLimit: (message: string) => string;
   externalRefConflict: (siteId: string) => string;
   upstreamUnknown: (name: string) => string;
+}
+
+/**
+ * 规则在打开表单之后被别人增加或删除过。保存前自己能发现;
+ * 读取之后又被删除的,网关返回 VALIDATION_FAILED,details 里有那条规则的编号。
+ */
+export function isRulesChangedError(error: unknown): boolean {
+  return (
+    error instanceof SiteRulesChangedError ||
+    (hasErrorCode(error, 'VALIDATION_FAILED') && readDetailText(error, 'ruleId') !== undefined)
+  );
 }
 
 function asStringList(value: unknown): string[] {

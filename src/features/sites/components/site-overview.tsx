@@ -171,7 +171,7 @@ function RulesCard({ site }: { site: Site }) {
       <Table<SiteRule>
         size="middle"
         pagination={false}
-        rowKey="path"
+        rowKey="ruleId"
         dataSource={site.rules}
         scroll={{ x: 720 }}
         columns={[

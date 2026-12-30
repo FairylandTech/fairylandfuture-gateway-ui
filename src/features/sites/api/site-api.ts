@@ -3,7 +3,7 @@ import { apiRequest } from '@/shared/api/http-client';
 import { requireField } from '@/shared/api/response-fields';
 
 import type { DomainBindResult } from '../model/domain-bind';
-import type { RateLimit, Site, SiteInput, SiteRule } from '../model/site';
+import type { RateLimit, Site, SiteInput, SiteRule, SiteRuleInput } from '../model/site';
 
 type RuleResponse = ApiSchemas['RuleResponse'];
 type RuleRequest = ApiSchemas['RuleRequest'];
@@ -20,10 +20,12 @@ function toRateLimit(response: ApiSchemas['RateLimitPayload'] | undefined): Rate
 }
 
 function toRule(response: RuleResponse): SiteRule {
+  const ruleId = requireField(response.ruleId, 'rules.ruleId');
   const path = requireField(response.path, 'rules.path');
   const rateLimit = toRateLimit(response.rateLimit);
   if (requireField(response.type, 'rules.type') === 'PROXY') {
     return {
+      ruleId,
       type: 'PROXY',
       path,
       upstream: requireField(response.upstream, 'rules.upstream'),
@@ -34,6 +36,7 @@ function toRule(response: RuleResponse): SiteRule {
     };
   }
   return {
+    ruleId,
     type: 'STATIC',
     path,
     spaFallback: response.spaFallback ?? false,
@@ -74,7 +77,7 @@ function toRateLimitRequest(rateLimit: RateLimit): ApiSchemas['RateLimitPayload'
 }
 
 /** 只传当前类型用得到的字段:PROXY 不能带 spaFallback、stripPrefix,STATIC 不能带 upstream 等 */
-function toRuleRequest(rule: SiteRule): RuleRequest {
+function toRuleRequest(rule: SiteRuleInput): RuleRequest {
   const request: RuleRequest =
     rule.type === 'PROXY'
       ? {
@@ -90,6 +93,9 @@ function toRuleRequest(rule: SiteRule): RuleRequest {
           spaFallback: rule.spaFallback,
           stripPrefix: rule.stripPrefix,
         };
+  if (rule.ruleId !== undefined) {
+    request.ruleId = rule.ruleId;
+  }
   if (rule.type === 'PROXY' && rule.readTimeout !== null) {
     request.readTimeout = rule.readTimeout;
   }

@@ -21,6 +21,7 @@ export const KEYS: Record<string, MockUser> = {
 };
 
 interface MockRule {
+  ruleId: number;
   path: string;
   type: 'PROXY' | 'STATIC';
   upstream?: string;
@@ -154,8 +155,9 @@ function createState(): MockGatewayState {
       ipAllow: [],
       ipDeny: ['198.51.100.0/24'],
       rules: [
-        { path: '/', type: 'STATIC', spaFallback: true, stripPrefix: true },
+        { ruleId: 1, path: '/', type: 'STATIC', spaFallback: true, stripPrefix: true },
         {
+          ruleId: 2,
           path: '/api/',
           type: 'PROXY',
           upstream: 'order-api',
@@ -177,7 +179,7 @@ function createState(): MockGatewayState {
       forceHttps: true,
       ipAllow: [],
       ipDeny: [],
-      rules: [{ path: '/', type: 'STATIC', spaFallback: false, stripPrefix: true }],
+      rules: [{ ruleId: 3, path: '/', type: 'STATIC', spaFallback: false, stripPrefix: true }],
       currentRelease: null,
       externalRef: 'mkt-web',
       createdAt: '2026-11-01T01:00:00Z',
@@ -192,7 +194,14 @@ function createState(): MockGatewayState {
       ipAllow: ['203.0.113.0/24'],
       ipDeny: [],
       rules: [
-        { path: '/', type: 'PROXY', upstream: 'order-api', websocket: false, requireKey: false },
+        {
+          ruleId: 4,
+          path: '/',
+          type: 'PROXY',
+          upstream: 'order-api',
+          websocket: false,
+          requireKey: false,
+        },
       ],
       currentRelease: null,
       externalRef: 'orders-01',
@@ -417,6 +426,41 @@ function siteCertificates(state: MockGatewayState, sites: MockSite[]) {
   });
 }
 
+type MockRuleInput = Omit<MockRule, 'ruleId'> & { ruleId?: number };
+
+/**
+ * 提交的规则对应原有的规则,与 manager 的 RuleMatches 相同:先按编号,再按完全相同的路径,都没有的是新规则。
+ * 编号不属于这个站点时返回那个编号。
+ */
+function matchRules(
+  state: MockGatewayState,
+  existing: MockRule[],
+  inputs: MockRuleInput[],
+): { rules: MockRule[] } | { unknownRuleId: number } {
+  const used = new Set<number>();
+  for (const { ruleId } of inputs) {
+    if (ruleId !== undefined) {
+      if (used.has(ruleId) || !existing.some((rule) => rule.ruleId === ruleId)) {
+        return { unknownRuleId: ruleId };
+      }
+      used.add(ruleId);
+    }
+  }
+  let nextRuleId = Math.max(0, ...state.sites.flatMap((s) => s.rules.map((r) => r.ruleId))) + 1;
+  const rules = inputs.map((input): MockRule => {
+    if (input.ruleId !== undefined) {
+      return { ...input, ruleId: input.ruleId };
+    }
+    const samePath = existing.find((rule) => !used.has(rule.ruleId) && rule.path === input.path);
+    if (samePath) {
+      used.add(samePath.ruleId);
+      return { ...input, ruleId: samePath.ruleId };
+    }
+    return { ...input, ruleId: nextRuleId++ };
+  });
+  return { rules };
+}
+
 function isValidDomain(domain: string): boolean {
   return /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*$/.test(domain);
 }
@@ -594,8 +638,9 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
   if (path === '/sites' && method === 'POST') {
     const input = body() as Omit<
       MockSite,
-      'id' | 'createdAt' | 'updatedAt' | 'currentRelease' | 'owner' | 'externalRef'
+      'id' | 'createdAt' | 'updatedAt' | 'currentRelease' | 'owner' | 'externalRef' | 'rules'
     > & {
+      rules: MockRuleInput[];
       owner?: string;
       externalRef?: string;
     };
@@ -605,8 +650,13 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
     if (taken.length > 0) {
       return failure(route, 409, 'DOMAIN_CONFLICT', { domains: taken });
     }
+    const matched = matchRules(state, [], input.rules);
+    if ('unknownRuleId' in matched) {
+      return failure(route, 422, 'VALIDATION_FAILED');
+    }
     const site: MockSite = {
       ...input,
+      rules: matched.rules,
       id: Math.max(...state.sites.map((item) => item.id)) + 1,
       owner: input.owner ?? user.name,
       externalRef: input.externalRef ?? null,
@@ -627,7 +677,12 @@ async function handle(route: Route, state: MockGatewayState, user: MockUser): Pr
       return respond(route, site);
     }
     if (method === 'PUT') {
-      Object.assign(site, body(), { updatedAt: NOW });
+      const input = body() as { rules: MockRuleInput[] };
+      const matched = matchRules(state, site.rules, input.rules);
+      if ('unknownRuleId' in matched) {
+        return failure(route, 422, 'VALIDATION_FAILED', { ruleId: matched.unknownRuleId });
+      }
+      Object.assign(site, input, { rules: matched.rules, updatedAt: NOW });
       return respond(route, site);
     }
     if (method === 'DELETE') {

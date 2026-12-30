@@ -138,6 +138,10 @@ function RuleCard({ name, index, canRemove, onRemove, onRegisterUpstream }: Rule
         </Tooltip>
       }
     >
+      {/* 编号不能修改,但要登记:Form.List 里没有登记的字段,提交时不会带上 */}
+      <Form.Item name={[name, 'ruleId']} hidden>
+        <Input />
+      </Form.Item>
       {/* 路径的错误显示在卡片里,标题栏放不下 */}
       <Form.Item shouldUpdate noStyle>
         {() => {

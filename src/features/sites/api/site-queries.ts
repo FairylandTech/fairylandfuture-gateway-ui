@@ -91,6 +91,17 @@ export function useUpdateSiteMutation(siteId: number) {
   });
 }
 
+/** 不管缓存是否过期,重新读取站点 */
+export function useReloadSite(siteId: number): () => Promise<Site> {
+  const queryClient = useQueryClient();
+  return () =>
+    queryClient.query({
+      queryKey: SITE_QUERY_KEYS.detail(siteId),
+      queryFn: ({ signal }) => getSite(siteId, signal),
+      staleTime: 0,
+    });
+}
+
 export function useDeleteSiteMutation(siteId: number) {
   const queryClient = useQueryClient();
   return useMutation({

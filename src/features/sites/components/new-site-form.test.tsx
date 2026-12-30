@@ -24,6 +24,11 @@ function siteResponse(body: Record<string, unknown>) {
     createdAt: '2026-12-18T00:00:00Z',
     updatedAt: '2026-12-18T00:00:00Z',
     ...body,
+    // 规则的编号由网关分配
+    rules: (body.rules as Record<string, unknown>[]).map((rule, index) => ({
+      ruleId: index + 1,
+      ...rule,
+    })),
   };
 }
 

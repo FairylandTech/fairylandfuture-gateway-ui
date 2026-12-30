@@ -8,9 +8,9 @@ import { useUnsavedChangesPrompt } from '@/shared/hooks/use-unsaved-changes-prom
 import { ButtonLink } from '@/shared/ui/button-link';
 import { ErrorAlert } from '@/shared/ui/error-alert';
 
-import { useUpdateSiteMutation } from '../api/site-queries';
+import { useReloadSite, useUpdateSiteMutation } from '../api/site-queries';
 import { SiteHasNoDomainsError } from '../model/domain-bind';
-import type { Site } from '../model/site';
+import { hasRuleSetChanged, SiteRulesChangedError, type Site } from '../model/site';
 import {
   buildRulesUpdateInput,
   canUpdateSite,
@@ -19,8 +19,12 @@ import {
 } from '../model/site-form';
 import { AccessControlFields } from './access-control-fields';
 import { RulesCount, RulesEditor } from './rules-editor';
-import { applySiteErrorToFields } from './site-form-errors';
+import { applySiteErrorToFields, isRulesChangedError } from './site-form-errors';
 import styles from './site-form.module.css';
+
+function getRuleIds(site: Site): number[] {
+  return site.rules.map((rule) => rule.ruleId);
+}
 
 export interface SiteRulesFormProps {
   site: Site;
@@ -33,16 +37,31 @@ export function SiteRulesForm({ site }: SiteRulesFormProps) {
   const describeError = useApiErrorText();
   const [form] = Form.useForm<RulesFormValues>();
   const [initialValues] = useState(() => siteToRulesFormValues(site));
+  // 表单里的内容对应哪些规则。保存时与最新的比较,有增减就不能覆盖
+  const [loadedRuleIds, setLoadedRuleIds] = useState(() => getRuleIds(site));
   const [isDirty, setIsDirty] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
   const updateSite = useUpdateSiteMutation(site.id);
+  const reloadSite = useReloadSite(site.id);
   useUnsavedChangesPrompt(isDirty);
 
+  const showSite = (latest: Site) => {
+    form.setFieldsValue(siteToRulesFormValues(latest));
+    setLoadedRuleIds(getRuleIds(latest));
+    setIsDirty(false);
+  };
+
   const handleFinish = (values: RulesFormValues) => {
-    updateSite.mutate((latest) => buildRulesUpdateInput(latest, values), {
+    const buildInput = (latest: Site) => {
+      if (hasRuleSetChanged(latest.rules, loadedRuleIds)) {
+        throw new SiteRulesChangedError();
+      }
+      return buildRulesUpdateInput(latest, values);
+    };
+    updateSite.mutate(buildInput, {
       onSuccess: (saved) => {
         void message.success(t('rulesPage.saved'));
-        form.setFieldsValue(siteToRulesFormValues(saved));
-        setIsDirty(false);
+        showSite(saved);
       },
       onError: (error) => {
         applySiteErrorToFields(
@@ -61,6 +80,19 @@ export function SiteRulesForm({ site }: SiteRulesFormProps) {
     });
   };
 
+  const handleReload = async () => {
+    setIsReloading(true);
+    try {
+      showSite(await reloadSite());
+      updateSite.reset();
+    } catch (error) {
+      void message.error(describeError(error).message);
+    } finally {
+      setIsReloading(false);
+    }
+  };
+
+  const hasRulesChanged = isRulesChangedError(updateSite.error);
   const hasNoDomains = !canUpdateSite(site) || updateSite.error instanceof SiteHasNoDomainsError;
   const noDomainsAlert = (
     <Alert
@@ -93,7 +125,23 @@ export function SiteRulesForm({ site }: SiteRulesFormProps) {
     >
       <div className={styles.alerts}>
         {hasNoDomains ? noDomainsAlert : null}
-        {updateSite.error && !(updateSite.error instanceof SiteHasNoDomainsError) ? (
+        {hasRulesChanged ? (
+          <Alert
+            type="warning"
+            showIcon
+            role="alert"
+            title={t('rulesPage.changedTitle')}
+            description={t('rulesPage.changedDescription')}
+            action={
+              <Button size="small" loading={isReloading} onClick={() => void handleReload()}>
+                {t('rulesPage.reload')}
+              </Button>
+            }
+          />
+        ) : null}
+        {updateSite.error &&
+        !hasRulesChanged &&
+        !(updateSite.error instanceof SiteHasNoDomainsError) ? (
           <ErrorAlert error={updateSite.error} title={t('rulesPage.saveFailed')} />
         ) : null}
       </div>

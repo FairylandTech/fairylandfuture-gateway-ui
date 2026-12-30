@@ -1,9 +1,11 @@
 import { parseDomainLines } from './domain-name';
 import { parseIpLines } from './ip-address';
-import type { RateLimit, RuleType, Site, SiteInput, SiteRule } from './site';
+import type { RateLimit, RuleType, Site, SiteInput, SiteRuleInput } from './site';
 
 /** 表单里的一条规则。两种类型的字段都在,提交时只取当前类型用得到的 */
 export interface RuleFormValues {
+  /** 规则的编号。新增的规则没有。表单里要登记成隐藏字段,否则提交时会丢失 */
+  ruleId?: number;
   path: string;
   type: RuleType;
   upstream?: string;
@@ -60,8 +62,8 @@ export function createEmptyRule(path = '/'): RuleFormValues {
   };
 }
 
-export function ruleToFormValues(rule: SiteRule): RuleFormValues {
-  const base = createEmptyRule(rule.path);
+export function ruleToFormValues(rule: SiteRuleInput): RuleFormValues {
+  const base = { ...createEmptyRule(rule.path), ruleId: rule.ruleId };
   const rateLimit = rule.rateLimit ?? undefined;
   if (rule.type === 'PROXY') {
     return {
@@ -100,11 +102,12 @@ export function formValuesToRateLimit(values: RuleFormValues): RateLimit | null 
   };
 }
 
-export function formValuesToRule(values: RuleFormValues): SiteRule {
+export function formValuesToRule(values: RuleFormValues): SiteRuleInput {
   const path = values.path.trim();
   const rateLimit = formValuesToRateLimit(values);
   if (values.type === 'PROXY') {
     return {
+      ruleId: values.ruleId,
       type: 'PROXY',
       path,
       upstream: values.upstream ?? '',
@@ -115,6 +118,7 @@ export function formValuesToRule(values: RuleFormValues): SiteRule {
     };
   }
   return {
+    ruleId: values.ruleId,
     type: 'STATIC',
     path,
     spaFallback: values.spaFallback,
@@ -164,7 +168,7 @@ export function buildNewSiteInput(
 
 /**
  * PUT 要提交全部内容。用保存前重新读取的站点补齐表单里没有的部分:
- * 域名用最新的值(PUT 里没有列出的域名会被移除),规则保留读超时、限流和去掉前缀的设置。
+ * 域名用最新的值(PUT 里没有列出的域名会被移除),规则保留编号、读超时、限流和去掉前缀的设置。
  * owner 和 externalRef 不传,保持不变。
  */
 function baseUpdateInput(latest: Site): SiteInput {
