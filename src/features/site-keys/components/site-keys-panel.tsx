@@ -33,8 +33,10 @@ import styles from './site-keys-panel.module.css';
 
 export interface SiteKeysPanelProps {
   siteId: number;
-  /** 开启了“需要访问密钥”的规则的路径 */
-  keyRequiredPaths: string[];
+  /** 最终需要访问密钥的规则的路径,包括从站点继承的。还没有读到时为 undefined */
+  keyRequiredPaths: readonly string[] | undefined;
+  /** 读取失败,不知道哪些规则需要密钥 */
+  hasPathsError: boolean;
   /** 使用示例里的域名 */
   exampleDomain: string | undefined;
 }
@@ -45,7 +47,12 @@ interface CreatedKey {
 }
 
 /** 站点的访问密钥:列表、创建、删除。完整的密钥只在创建后显示一次 */
-export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteKeysPanelProps) {
+export function SiteKeysPanel({
+  siteId,
+  keyRequiredPaths,
+  hasPathsError,
+  exampleDomain,
+}: SiteKeysPanelProps) {
   const { t } = useTranslation('site-keys');
   const { modal, message } = App.useApp();
   const describeError = useApiErrorText();
@@ -109,7 +116,13 @@ export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteK
         description={
           <Flex vertical gap={4}>
             <span>
-              {keyRequiredPaths.length > 0 ? (
+              {keyRequiredPaths === undefined ? (
+                hasPathsError ? (
+                  t('usage.unknownRules')
+                ) : (
+                  t('usage.loadingRules')
+                )
+              ) : keyRequiredPaths.length > 0 ? (
                 <Trans
                   t={t}
                   i18nKey="usage.rules"
@@ -225,7 +238,7 @@ export function SiteKeysPanel({ siteId, keyRequiredPaths, exampleDomain }: SiteK
         secret={createdKey?.key ?? null}
         title={t('once.title', { name: createdKey?.name ?? '' })}
         secretLabel={t('once.label')}
-        example={buildSiteKeyExample(createdKey?.key ?? '', exampleDomain, keyRequiredPaths[0])}
+        example={buildSiteKeyExample(createdKey?.key ?? '', exampleDomain, keyRequiredPaths?.[0])}
         onClose={() => setCreatedKey(null)}
       />
     </Flex>

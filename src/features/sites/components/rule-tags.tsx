@@ -32,7 +32,10 @@ export interface AccessControlTagsProps {
   site: Pick<Site, 'ipAllow' | 'ipDeny' | 'rules'>;
 }
 
-/** 列表里的访问控制:IP 白名单、IP 黑名单、访问密钥、限流 */
+/**
+ * 列表里的访问控制:站点的 IP 名单,规则各自的访问密钥和限流。
+ * 站点列表的接口只给出这些,看不到继承来的和其他插件,表格下面有说明。
+ */
 export function AccessControlTags({ site }: AccessControlTagsProps) {
   const { t } = useTranslation('sites');
   const summary = summarizeRules(site.rules);
@@ -56,7 +59,7 @@ export interface RuleOptionTagsProps {
   rule: SiteRule;
 }
 
-/** 概览里一条规则的选项 */
+/** 概览里一条规则自己的选项。插件不在这里,它们可能来自站点或全局 */
 export function RuleOptionTags({ rule }: RuleOptionTagsProps) {
   const { t } = useTranslation('sites');
   const tags: string[] = [];
@@ -68,29 +71,12 @@ export function RuleOptionTags({ rule }: RuleOptionTagsProps) {
       tags.push(t('ruleOptions.stripPrefix'));
     }
   } else {
-    if (rule.requireKey) {
-      tags.push(t('ruleOptions.requireKey'));
-    }
     if (rule.websocket) {
       tags.push(t('ruleOptions.websocket'));
     }
     if (rule.readTimeout !== null) {
       tags.push(t('ruleOptions.readTimeout', { seconds: rule.readTimeout }));
     }
-  }
-  if (rule.rateLimit) {
-    const parts = [
-      rule.rateLimit.second !== null
-        ? t('ruleOptions.rateSecond', { count: rule.rateLimit.second })
-        : null,
-      rule.rateLimit.minute !== null
-        ? t('ruleOptions.rateMinute', { count: rule.rateLimit.minute })
-        : null,
-      rule.rateLimit.hour !== null
-        ? t('ruleOptions.rateHour', { count: rule.rateLimit.hour })
-        : null,
-    ].filter((part): part is string => part !== null);
-    tags.push(parts.join(' · '));
   }
   return (
     <Flex gap={4} wrap>

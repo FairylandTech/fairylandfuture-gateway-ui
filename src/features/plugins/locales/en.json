@@ -293,5 +293,19 @@
     "enforced": "Global {{plugin}} is now enforced",
     "released": "{{plugin}} is no longer enforced",
     "removed": "Global {{plugin}} removed"
+  },
+  "coverage": {
+    "none": "Off",
+    "all_one": "On its {{count, number}} rule",
+    "all_other": "On all {{count, number}} rules",
+    "some": "On {{count, number}} of {{total, number}} rules",
+    "from": "from {{sources}}",
+    "differs": "Rules have different settings",
+    "noKeys": "There are no access keys yet, so requests to these rules get 401.",
+    "sources": {
+      "GLOBAL": "the gateway",
+      "SITE": "the site",
+      "RULE": "the rule itself"
+    }
   }
 }

@@ -199,6 +199,25 @@ test('管理员强制全局的限流:先看到影响,确认后站点里标明被
   await expect(rule).toContainText('This rule');
 });
 
+test('在整个站点上设置访问密钥后,概览和访问密钥页都显示需要密钥', async ({ page }) => {
+  await mockGateway(page);
+  await open(page, '/sites/3/keys');
+  await expect(page.getByText(/No rule on this site requires a key yet/)).toBeVisible();
+
+  await page.getByRole('tab', { name: 'Plugins' }).click();
+  await siteTable(page).getByRole('button', { name: 'Set: Access key' }).click();
+  const drawer = page.getByRole('dialog');
+  await expect(drawer.getByText('This site has no access keys yet')).toBeVisible();
+  await drawer.getByRole('button', { name: 'Save' }).click();
+  await expect(drawer).toBeHidden();
+
+  await page.getByRole('tab', { name: 'Access keys' }).click();
+  await expect(page.getByText(/1 rule requires a key/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Overview' }).click();
+  await expect(page.getByText(/requests to these rules get 401/)).toBeVisible();
+  await expect(page.getByText('Allowed: 203.0.113.0/24')).toBeVisible();
+});
+
 test('有访问密钥的规则不能改为静态文件;删除规则前说明会一起删除插件', async ({ page }) => {
   const gateway = await mockGateway(page);
   await open(page, '/sites/1/rules');

@@ -1,9 +1,11 @@
 {
   "usage": {
-    "howTo": "只有设置了<strong>访问密钥</strong>插件的规则才检查访问密钥。调用方在请求头 <code>X-API-Key</code> 里带上它。",
+    "howTo": "访问密钥只在启用了<strong>访问密钥</strong>插件的规则上检查。调用方在请求头 <code>X-API-Key</code> 里带上它。",
     "rules_other": "本站点有 {{count, number}} 条规则需要密钥(<code>{{paths}}</code>)。",
     "noRules": "本站点还没有规则需要密钥,可以在“插件”里设置。",
-    "plaintext": "域名的证书签发之前也接受 HTTP,这时密钥会以明文传输。"
+    "plaintext": "域名的证书签发之前也接受 HTTP,这时密钥会以明文传输。",
+    "unknownRules": "暂时无法读取哪些规则需要密钥,请到“插件”里查看。",
+    "loadingRules": "正在读取哪些规则需要密钥…"
   },
   "list": {
     "title": "访问密钥",

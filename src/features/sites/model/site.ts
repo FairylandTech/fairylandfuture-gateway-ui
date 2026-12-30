@@ -111,7 +111,7 @@ export function hasStaticRule(site: Pick<Site, 'rules'>): boolean {
   return site.rules.some((rule) => rule.type === 'STATIC');
 }
 
-/** 站点设置了任何访问控制:IP 名单、访问密钥或限流 */
+/** 站点自己设置了 IP 名单,或者有规则自己设置了访问密钥或限流。看不到继承来的和其他插件 */
 export function hasAccessControl(site: Pick<Site, 'ipAllow' | 'ipDeny' | 'rules'>): boolean {
   return (
     site.ipAllow.length > 0 ||

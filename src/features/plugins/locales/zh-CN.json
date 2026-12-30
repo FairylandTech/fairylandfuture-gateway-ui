@@ -283,5 +283,18 @@
     "enforced": "已强制使用全局的{{plugin}}",
     "released": "已解除{{plugin}}的强制",
     "removed": "已删除全局的{{plugin}}"
+  },
+  "coverage": {
+    "none": "没有启用",
+    "all_other": "全部 {{count, number}} 条规则",
+    "some": "{{total, number}} 条规则中的 {{count, number}} 条",
+    "from": "来自{{sources}}",
+    "differs": "各条规则的设置不同",
+    "noKeys": "还没有访问密钥,这些规则的请求都会返回 401。",
+    "sources": {
+      "GLOBAL": "全局",
+      "SITE": "站点",
+      "RULE": "规则自己"
+    }
   }
 }

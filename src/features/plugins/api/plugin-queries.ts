@@ -1,6 +1,18 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+  type UseQueryResult,
+} from '@tanstack/react-query';
 
-import type { PluginPreviewInput, PluginScope, PluginSetting } from '../model/plugin';
+import type {
+  EffectivePlugins,
+  PluginPreviewInput,
+  PluginScope,
+  PluginSetting,
+} from '../model/plugin';
 import {
   deletePluginSetting,
   getEffectivePlugins,
@@ -68,10 +80,51 @@ export function useReadRulePluginSettings(
     });
 }
 
-export function useEffectivePluginsQuery(siteId: number, ruleId: number) {
-  return useQuery({
+function getEffectiveQueryOptions(siteId: number, ruleId: number) {
+  return queryOptions({
     queryKey: PLUGIN_QUERY_KEYS.ruleEffective(siteId, ruleId),
     queryFn: ({ signal }) => getEffectivePlugins(siteId, ruleId, signal),
+  });
+}
+
+export function useEffectivePluginsQuery(siteId: number, ruleId: number) {
+  return useQuery(getEffectiveQueryOptions(siteId, ruleId));
+}
+
+export interface SiteEffectivePlugins {
+  /** 全部规则都读到了才有 */
+  rules: EffectivePlugins[] | undefined;
+  error: unknown;
+  isFetching: boolean;
+  retry: () => void;
+}
+
+function combineRules(results: UseQueryResult<EffectivePlugins>[]): SiteEffectivePlugins {
+  const rules = results.flatMap(({ data }) => (data ? [data] : []));
+  return {
+    rules: rules.length === results.length ? rules : undefined,
+    error: results.find(({ isError }) => isError)?.error ?? null,
+    isFetching: results.some(({ isFetching }) => isFetching),
+    retry: () => {
+      for (const result of results) {
+        if (result.isError) {
+          void result.refetch();
+        }
+      }
+    },
+  };
+}
+
+/**
+ * 几条规则的最终结果。后端只能逐条查询,有几条规则就请求几次(最多 50 次),与“插件”标签页共用缓存。
+ */
+export function useSiteEffectivePlugins(
+  siteId: number,
+  ruleIds: readonly number[],
+): SiteEffectivePlugins {
+  return useQueries({
+    queries: ruleIds.map((ruleId) => getEffectiveQueryOptions(siteId, ruleId)),
+    combine: combineRules,
   });
 }
 

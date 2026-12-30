@@ -5,17 +5,17 @@
     "searchPlaceholder": "Search by name, domain or external ref",
     "ruleTypeLabel": "Filter by rule type",
     "ruleTypeAll": "All rule types",
-    "accessLabel": "Filter by access control",
+    "accessLabel": "Filter by access control set on the site",
     "accessAll": "Any access control",
-    "accessWith": "With access control",
-    "accessWithout": "Without access control",
+    "accessWith": "Has its own access control",
+    "accessWithout": "Nothing set on the site",
     "ownerLabel": "Filter by owner",
     "ownerAll": "All owners",
     "columns": {
       "name": "Name",
       "domains": "Domains",
       "rules": "Rules",
-      "access": "Access control",
+      "access": "Set on this site",
       "owner": "Owner",
       "modified": "Modified"
     },
@@ -34,7 +34,8 @@
     "emptyDescription": "A site binds one or more domains to rules. Each rule sends a path to an upstream, or serves static files you upload as a zip.",
     "noMatchTitle": "No sites match",
     "noMatchDescription": "Try a different search, or clear the filters.",
-    "errorTitle": "Couldn’t load sites"
+    "errorTitle": "Couldn’t load sites",
+    "accessNote": "“Set on this site” covers the site’s IP lists, and access keys and rate limits set on single rules. Open a site to see other plugins and inherited settings."
   },
   "form": {
     "newDescription": "A site is a set of domains plus a set of rules. Everything here can be changed after the site is created.",
@@ -115,10 +116,6 @@
     "pluginsLink": "Access keys, rate limits and the like are set on the <a>Plugins tab</a>.",
     "pluginsLinkLabel": "Plugins tab: rule {{index}}"
   },
-  "access": {
-    "allowlist": "IP allowlist",
-    "blocklist": "IP blocklist"
-  },
   "rulesPage": {
     "replaceNote": "Saving replaces all rules of this site at once. Plugin settings of existing rules stay as they are.",
     "unsaved": "Unsaved changes",
@@ -191,13 +188,6 @@
     "staticNoRelease": "No release yet",
     "accessCard": "Access control",
     "edit": "Edit",
-    "ipAllowEmpty": "Empty — any IP can connect",
-    "ipDenyEmpty": "Empty",
-    "accessKeys": "Access keys",
-    "rateLimit": "Rate limit",
-    "rateLimitSummary_one": "On {{count, number}} rule",
-    "rateLimitSummary_other": "On {{count, number}} rules",
-    "rateLimitNone": "Off",
     "https": "HTTP → HTTPS",
     "httpsOn": "Redirect on",
     "httpsOff": "Redirect off",
@@ -213,26 +203,20 @@
     "addDomains": "Add domains",
     "accessKeyCount_one": "{{count, number}} key",
     "accessKeyCount_other": "{{count, number}} keys",
-    "keyRequiredOn_one": "required on {{count, number}} rule",
-    "keyRequiredOn_other": "required on {{count, number}} rules",
-    "keyNotRequired": "not required by any rule",
     "attentionParts": {
       "failed": "{{count, number}} failed",
       "expired": "{{count, number}} expired",
       "waitingDns": "{{count, number}} waiting for DNS",
       "renewalFailing_one": "{{count, number}} that could not renew",
       "renewalFailing_other": "{{count, number}} that could not renew"
-    }
+    },
+    "createdKeys": "Access keys created"
   },
   "ruleOptions": {
     "spaFallback": "Single-page app",
     "stripPrefix": "Strips prefix",
     "websocket": "WebSocket",
-    "requireKey": "Access key required",
-    "readTimeout": "Read timeout {{seconds}} s",
-    "rateSecond": "{{count, number}} / s",
-    "rateMinute": "{{count, number}} / min",
-    "rateHour": "{{count, number}} / h"
+    "readTimeout": "Read timeout {{seconds}} s"
   },
   "domains": {
     "searchPlaceholder": "Search domains",

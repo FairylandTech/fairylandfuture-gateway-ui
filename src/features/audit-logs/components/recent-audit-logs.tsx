@@ -13,7 +13,7 @@ import { MonoText } from '@/shared/ui/mono-text';
 
 import { useRecentAuditLogsQuery } from '../api/audit-log-queries';
 import type { AuditLog } from '../model/audit-log';
-import { MethodTag, StatusCodeTag } from './audit-log-tags';
+import { MethodTag, PreviewTag, StatusCodeTag } from './audit-log-tags';
 import styles from './recent-audit-logs.module.css';
 
 /** 总览里显示的条数 */
@@ -71,6 +71,7 @@ export function RecentAuditLogs() {
                   <Flex align="center" gap={8}>
                     <MethodTag method={log.method} />
                     <MonoText>{log.path}</MonoText>
+                    <PreviewTag log={log} />
                   </Flex>
                 ),
               },

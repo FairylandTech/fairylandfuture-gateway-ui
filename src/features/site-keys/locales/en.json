@@ -1,10 +1,12 @@
 {
   "usage": {
-    "howTo": "Access keys are checked only on rules that have the <strong>Access key</strong> plugin. Callers send the key in the <code>X-API-Key</code> request header.",
+    "howTo": "Access keys are checked only on rules where the <strong>Access key</strong> plugin is on. Callers send the key in the <code>X-API-Key</code> request header.",
     "rules_one": "On this site: {{count, number}} rule requires a key (<code>{{paths}}</code>).",
     "rules_other": "On this site: {{count, number}} rules require a key (<code>{{paths}}</code>).",
     "noRules": "No rule on this site requires a key yet. Set it up under Plugins.",
-    "plaintext": "Until a domain has its certificate, it also answers over plain HTTP, and the key travels unencrypted."
+    "plaintext": "Until a domain has its certificate, it also answers over plain HTTP, and the key travels unencrypted.",
+    "unknownRules": "Can’t tell which rules require a key right now. Check under Plugins.",
+    "loadingRules": "Checking which rules require a key…"
   },
   "list": {
     "title": "Access keys",
